@@ -41,8 +41,7 @@ the authoritative definitions of all results.
   [ruslankhafizov.github.io/genetic-code-arithmetic](https://ruslankhafizov.github.io/genetic-code-arithmetic/)
 
 Up to release v2.2.8 the page was distributed with the main repository as
-`explainer.html`. From release v2.2.9 it is published here, and the former
-address redirects to this page.
+`explainer.html`; from release v2.2.9 it is published here.
 
 ## License
 
