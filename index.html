@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Arithmetic of the genetic code — a paper explainer</title>
-<meta name="description" content="Пошаговое объяснение препринта «Арифметическая структура стандартного генетического кода»: что считается, пул из 60 кодонов, группы по третьей букве, Октет I, назначения Key 0 и Key 1, сравнение с другими таблицами кода, контрольные расчёты и случайные коды.">
+<meta name="description" content="A step-by-step explainer of the preprint “Arithmetic structure of the standard genetic code”: what is counted, the 60-codon pool, groups by third letter, Octet I, the assignments Key 0 and Key 1, comparison with other code tables, control calculations and random codes. In English and Russian.">
 <link rel="icon" href="data:,">
 <style>
 /* Explainer site: plain CSS, no external fonts or libraries.
@@ -2474,13 +2474,12 @@ button.level__seg {
 {
  "source": {
   "public_repository": "https://github.com/RuslanKhafizov/genetic-code-arithmetic",
-  "release": "v2.2.3",
-  "commit": "8c2ef775e1839986280ff15b57ba53c086c065d4",
-  "commit_date": "2026-11-08",
-  "copied_on": "2026-11-12",
+  "release": "v2.2.12",
+  "commit": "033bdfda04e4abdb5c74e8d6372332f0007248fb",
+  "commit_date": "2026-12-08",
+  "copied_on": "2026-12-08",
   "preprint_doi": "10.5281/zenodo.20751290",
-  "software_concept_doi": "10.5281/zenodo.20360037",
-  "copied_on_controls": "2026-11-14"
+  "software_concept_doi": "10.5281/zenodo.20360037"
  },
  "files": {
   "amino_acids_nucleons.csv": {
@@ -2601,6 +2600,27 @@ button.level__seg {
    "bytes": 1057,
    "sha256": "510d49a67c5fa4bf19886970a5c015584bf076f93764abaeb0a7a71e9bee7249",
    "text": "Null_Model,Statistic,Tail,Observed,Null_Mean,Null_SD,Tail_Count,P_MC,CI_Low,CI_High,N_Trials,Seed,Observed_Positive_Count,All_Zero_Trials\nrelabel20,S2,>=,13,1.029906,1.2322626139079078,39,3.999996000004e-05,2.853109792119849e-05,5.331004651010948e-05,1000000,0,104,0\nrelabel20,S4sense,<=,4.818181818181818,9.149541303030317,0.8470502745167322,273,0.000273999726000274,0.0002424833807410754,0.0003073559658944106,1000000,0,104,0\nrelabel20,S4pos,<=,6.115384615384615,9.41951382960576,0.8027226025689582,1601,0.001601998398001602,0.0015245310842146162,0.0016812980595454362,1000000,0,104,0\nfixed_atg_met19,S2,>=,13,1.046275,1.2362261737360816,25,2.5999974000026e-05,1.6934510389084692e-05,3.690674160265706e-05,1000000,0,104,0\nfixed_atg_met19,S4sense,<=,4.818181818181818,9.138105500000254,0.843404160269634,267,0.000267999732000268,0.00023684046715954175,0.00030099892557327305,1000000,0,104,0\nfixed_atg_met19,S4pos,<=,6.115384615384615,9.41100891877127,0.7993214929500974,1530,0.001530998469001531,0.0014552853228221741,0.0016085443664229353,1000000,0,104,0\n"
+  },
+  "equal_size_permutations.csv": {
+   "origin": "public",
+   "role": "published-result",
+   "bytes": 762,
+   "sha256": "4bf53bf44d5c87db5a3da2ab18b18b626b686074eb29dccfe8d950e3d5cf1066",
+   "text": "Null_Model,Statistic,Tail,Observed,Null_Mean,Tail_Classes,N_Classes,Tail_Fraction,Permutations_Per_Class\nequal_size_fixed_atg_met,S1,event,1,1.0,252,252,1.0,1036800\nequal_size_fixed_atg_met,S2,>=,13,12.202380952380953,45,252,0.17857142857142858,1036800\nequal_size_fixed_atg_met,S3,>=,14,11.523809523809524,40,252,0.15873015873015872,1036800\nequal_size_fixed_atg_met,S4sense,<=,4.818181818181818,5.101160413660414,59,252,0.23412698412698413,1036800\nequal_size_fixed_atg_met,S4pos,<=,6.115384615384615,6.2981431730302475,76,252,0.30158730158730157,1036800\nequal_size_fixed_atg_met,S4a,<=,5.5606060606060606,5.512325637325637,108,252,0.42857142857142855,1036800\nequal_size_fixed_atg_met,S4b,<=,4.636363636363637,4.953132515632515,58,252,0.23015873015873015,1036800\n"
+  },
+  "group_weight_sensitivity.csv": {
+   "origin": "public",
+   "role": "published-result",
+   "bytes": 2718,
+   "sha256": "fbcacdbd2b7e1437ebb2c2e29dc0b95c874404edbd5007c791f1e606958eae7b",
+   "text": "Null_Model,Statistic,Group_Rule,Representative,N_Groups,N_Values,Tail,Observed,Null_Mean,Null_SD,Tail_Count,P_MC,CI_Low,CI_High,N_Trials,Seed,Observed_Positive_Count,All_Zero_Trials\nrelabel20,S2,identical_once,any,7,28,>=,8,0.788073,0.8840049367145684,97,9.7999902000098e-05,7.952262604240875e-05,0.00011831807278138778,1000000,0,20,0\nrelabel20,S4sense,identical_once,any,19,76,<=,5.618421052631579,9.272188842105203,0.6292750812193054,242,0.000242999757000243,0.00021337326893398242,0.0002744663158710356,1000000,0,63,0\nrelabel20,S4pos,identical_once,any,19,76,<=,6.777777777777778,9.533578640174307,0.6055531531554822,998,0.000998999001000999,0.0009380007389815661,0.0010618330375600274,1000000,0,63,0\nrelabel20,S4sense,proportional_once,largest,15,60,<=,5.366666666666666,9.38107221666637,0.6775450985907574,76,7.6999923000077e-05,6.0726954215499884e-05,9.511390594894735e-05,1000000,0,50,0\nrelabel20,S4pos,proportional_once,largest,15,60,<=,6.44,9.63698721204353,0.6688718943972307,303,0.000303999696000304,0.000270753938287297,0.0003390851778615452,1000000,0,50,0\nrelabel20,S4sense,proportional_once,smallest,15,60,<=,5.65,9.266152899999756,0.6917857935059156,413,0.000413999586000414,0.0003750500466337868,0.0004547882243973614,1000000,0,50,0\nrelabel20,S4pos,proportional_once,smallest,15,60,<=,6.78,9.518712558045554,0.6822729761896051,1774,0.001774998225001775,0.0016934136315881706,0.0018584141830322357,1000000,0,50,0\nfixed_atg_met19,S2,identical_once,any,7,28,>=,8,0.800396,0.8863865008364178,96,9.6999903000097e-05,7.862188222561987e-05,0.00011721882428106482,1000000,0,20,0\nfixed_atg_met19,S4sense,identical_once,any,19,76,<=,5.618421052631579,9.276454973683926,0.6284893170605174,235,0.000235999764000236,0.00020681644876048374,0.00026702318982475115,1000000,0,63,0\nfixed_atg_met19,S4pos,identical_once,any,19,76,<=,6.777777777777778,9.540007250320665,0.6053060975608842,998,0.000998999001000999,0.0009380007389815661,0.0010618330375600274,1000000,0,63,0\nfixed_atg_met19,S4sense,proportional_once,largest,15,60,<=,5.366666666666666,9.411051666666582,0.6730732293465621,63,6.3999936000064e-05,4.9246170694965896e-05,8.0594789347027e-05,1000000,0,50,0\nfixed_atg_met19,S4pos,proportional_once,largest,15,60,<=,6.44,9.668035536711962,0.6654251116173208,294,0.000294999705000295,0.0002622634289968659,0.0003295757562979695,1000000,0,50,0\nfixed_atg_met19,S4sense,proportional_once,smallest,15,60,<=,5.65,9.27521815000023,0.6837358058221193,374,0.000374999625000375,0.00033797397718621084,0.0004138645934775743,1000000,0,50,0\nfixed_atg_met19,S4pos,proportional_once,smallest,15,60,<=,6.78,9.528282357299021,0.6751608471803093,1590,0.001590998409001591,0.0015138002732360235,0.0016700289550357985,1000000,0,50,0\n"
+  },
+  "modulus_scan_sensitivity.csv": {
+   "origin": "public",
+   "role": "published-result",
+   "bytes": 2424,
+   "sha256": "253cb2b526f76087d168413816a2e84a363ed75d5e715d3d1ba7303922eec764",
+   "text": "Null_Model,Statistic,Moduli,N_Moduli,Tail,Observed_37,Tail_Count_37,P_Nominal_37,Best_Modulus,Observed_Best,Best_Tail_Count,P_Nominal_Best,Tail_Count,P_Corrected,CI_Low,CI_High,N_Trials,Seed\nrelabel20,S2,all_2_200,199,>=,13,39,3.999996000004e-05,37,13,39,3.999996000004e-05,3073,0.003073996926003074,0.0029664094907619065,0.0031834083437868223,1000000,0\nrelabel20,S4sense,all_2_200,199,<=,4.818181818181818,273,0.000273999726000274,25,2.893939393939394,16,1.6999983000016998e-05,2919,0.00291999708000292,0.002815154649922258,0.0030266643677912424,1000000,0\nrelabel20,S2,all_2_100,99,>=,13,39,3.999996000004e-05,37,13,39,3.999996000004e-05,1707,0.001707998292001708,0.0016279832332969206,0.0017898450960769903,1000000,0\nrelabel20,S4sense,all_2_100,99,<=,4.818181818181818,273,0.000273999726000274,25,2.893939393939394,16,1.6999983000016998e-05,1547,0.001547998452001548,0.0014718616355258627,0.0016259679231101487,1000000,0\nrelabel20,S2,prime_2_97,25,>=,13,39,3.999996000004e-05,37,13,39,3.999996000004e-05,500,0.000500999499000501,0.00045806172127235126,0.0005457758813475299,1000000,0\nrelabel20,S4sense,prime_2_97,25,<=,4.818181818181818,273,0.000273999726000274,37,4.818181818181818,273,0.000273999726000274,6273,0.006273993726006274,0.00612013935360556,0.0064296538957011595,1000000,0\nfixed_atg_met19,S2,all_2_200,199,>=,13,25,2.5999974000026e-05,37,13,25,2.5999974000026e-05,2115,0.002115997884002116,0.00202685079315229,0.0022069744016032654,1000000,0\nfixed_atg_met19,S4sense,all_2_200,199,<=,4.818181818181818,267,0.000267999732000268,25,2.893939393939394,16,1.6999983000016998e-05,2940,0.002940997059002941,0.0028357760801845542,0.003048042776188295,1000000,0\nfixed_atg_met19,S2,all_2_100,99,>=,13,25,2.5999974000026e-05,37,13,25,2.5999974000026e-05,1148,0.001148998851001149,0.0010835191179658812,0.001216313506142493,1000000,0\nfixed_atg_met19,S4sense,all_2_100,99,<=,4.818181818181818,267,0.000267999732000268,25,2.893939393939394,16,1.6999983000016998e-05,1574,0.001574998425001575,0.001498193495385222,0.00165363585581281,1000000,0\nfixed_atg_met19,S2,prime_2_97,25,>=,13,25,2.5999974000026e-05,37,13,25,2.5999974000026e-05,345,0.000345999654000346,0.00031047045905373776,0.00038336833441380305,1000000,0\nfixed_atg_met19,S4sense,prime_2_97,25,<=,4.818181818181818,267,0.000267999732000268,37,4.818181818181818,267,0.000267999732000268,6196,0.006196993803006197,0.006044086286573808,0.0063517075543152975,1000000,0\n"
   },
   "aux_amino_acid_formulas.csv": {
    "origin": "prototype",
@@ -3428,6 +3448,30 @@ button.level__seg {
       f.famAllN = famState.all.N;
     }
 
+    // The limit of balancing (step "family"). Every service codon lies in
+    // Octet II and in Purine, so T(Octet I) and N(Pyrimidine) do not depend
+    // on the assignment, and for any assignment K
+    //   [N_K(All) - T(Octet I)] + [N(Pyrimidine) - N_K(Purine)]
+    //     = 2 N(Pyrimidine) - T(Octet I).
+    // The first difference equals N_K(Octet II) - P(Octet I).
+    f.limSum = 2 * pyr.N - oct1.T;
+    function limitParts(assign) {
+      var allN = sum(model, all, assign).N;
+      var purN = sum(model, G["all:AG"].codons, assign).N;
+      var oct2N = sum(model, G["oct2:ACGT"].codons, assign).N;
+      return { first: allN - oct1.T, cross: oct2N - oct1.P, second: pyr.N - purN };
+    }
+    // Key 0, Key 1, the family at famT, and values chosen at random for each
+    // service codon separately.
+    var anyValues = {};
+    model.service.forEach(function (c, i) {
+      anyValues[c] = { P: 7 * i + 3, N: 11 * i + 5 };
+    });
+    var limitCases = [k0, k1, anyValues];
+    if (famT !== null) limitCases.push(assignFromParams(model, familyParams(model, famT)));
+    var limitKey1 = limitParts(k1);
+    var limitFam = famT !== null ? limitParts(assignFromParams(model, familyParams(model, famT))) : null;
+
     // Pairs of amino acids with the differences of the Trp-Ile pair.
     var nPairs = 0;
     var pairsN = [];
@@ -3533,10 +3577,31 @@ button.level__seg {
       familyFullBalance: famBalanced,
       familyDivisible: famDivisible,
       familyLinked: famLinked,
+      // The limit of balancing: the two differences always add up to limSum.
+      limitServiceOct2Pur: model.service.every(function (c) {
+        return G["oct2:ACGT"].codons.indexOf(c) >= 0 && G["all:AG"].codons.indexOf(c) >= 0;
+      }),
+      limitAlways: limitCases.every(function (assign) {
+        var p = limitParts(assign);
+        return p.first + p.second === f.limSum && p.first === p.cross;
+      }),
+      limitKey1: [limitKey1.first, limitKey1.second],
+      limitFam: limitFam ? [limitFam.first, limitFam.second] : null,
       // The differences of the Trp-Ile pair among all pairs of amino acids.
       pairsN: pairsN.sort(),
       pairsP: pairsP.sort(),
       leuIleSame: aa.Leucine.P === aa.Isoleucine.P && aa.Leucine.N === aa.Isoleucine.N,
+      // Pairs of amino acids with the same molecular formula (isomers).
+      sameFormula: (function () {
+        var out = [];
+        model.aaOrder.forEach(function (x, i) {
+          model.aaOrder.slice(i + 1).forEach(function (y) {
+            var same = model.hill.every(function (sym) { return model.formula[x][sym] === model.formula[y][sym]; });
+            if (same) out.push([x, y].sort().join("+"));
+          });
+        });
+        return out.sort();
+      })(),
     };
 
     // Values and structural facts of the Discussion chapters (js/discuss.js).
@@ -3579,7 +3644,8 @@ button.level__seg {
    Like js/model.js, nothing here is typed in as a result: every value is
    recomputed from the embedded input tables and then compared with the
    published control files (GCA.verify). The procedures follow reproduce.py,
-   controls.py, mc_significance.py and mc_sensitivity.py of the paper.
+   controls.py, mc_significance.py, mc_sensitivity.py and
+   equal_size_permutations.py of the paper.
    Runs in a browser (window.GCA) and in Node (globalThis.GCA). */
 (function (root) {
   "use strict";
@@ -3739,6 +3805,9 @@ button.level__seg {
       asymmetry: rowsOf("position_asymmetry_ncbi.csv"),
       mc: rowsOf("mc_significance.csv"),
       mcSens: rowsOf("mc_sensitivity.csv"),
+      groupWeight: rowsOf("group_weight_sensitivity.csv"),
+      modulusScan: rowsOf("modulus_scan_sensitivity.csv"),
+      equalSize: rowsOf("equal_size_permutations.csv"),
     };
     model.cache = { code: {}, metrics: {}, solve: {} };
   }
@@ -4180,15 +4249,16 @@ button.level__seg {
 
   // Key 1 without the premise of equal stop codons: every service codon has
   // its own non-negative value. The smallest total added contribution with
-  // Keto = Amino and the full-table sum divisible by 37, and the number of
-  // assignments that reach it.
+  // Keto = Amino and the full-table sum divisible by 37, the number of
+  // assignments that reach it, and what each half receives: its sum may be
+  // split freely among the service codons of that half.
   function freeStops(model, comp) {
     var pool = GCA.sum(model, model.groupByKey["all:ACGT"].codons, null)[comp];
     var keto = model.groupByKey["all:GT"].codons;
     var amino = model.groupByKey["all:AC"].codons;
     var d = GCA.sum(model, keto, null)[comp] - GCA.sum(model, amino, null)[comp];
-    var nK = keto.filter(function (c) { return model.isService[c]; }).length;
-    var nA = amino.filter(function (c) { return model.isService[c]; }).length;
+    var serviceK = keto.filter(function (c) { return model.isService[c]; }).sort();
+    var serviceA = amino.filter(function (c) { return model.isService[c]; }).sort();
     function ways(total, parts) {
       // compositions of `total` into `parts` non-negative integers
       var w = 1;
@@ -4199,9 +4269,59 @@ button.level__seg {
     for (var sK = Math.max(0, -d); sK < 2 * MOD + Math.abs(d); sK++) {
       var sA = d + sK;
       if (mod(pool + sK + sA, MOD) !== 0) continue;
-      return { added: sK + sA, total: pool + sK + sA, ways: ways(sK, nK) * ways(sA, nA) };
+      return {
+        added: sK + sA,
+        total: pool + sK + sA,
+        ways: ways(sK, serviceK.length) * ways(sA, serviceA.length),
+        keto: { added: sK, codons: serviceK },
+        amino: { added: sA, codons: serviceA },
+      };
     }
     return null;
+  }
+
+  /* ---------- peptide residues: what is lost ---------- */
+
+  // Values of the 33 groups of the pool (P, N, T and Δ) that are multiples
+  // of 37 for free molecules, and how many of them stay multiples of 37
+  // when every amino acid is replaced by its peptide residue.
+  function residueDivisibility(model) {
+    var free = repCode(model, "free");
+    var res = repCode(model, "peptide_residue");
+    var out = { before: 0, kept: 0 };
+    model.groups.forEach(function (g) {
+      var a = sumCode(model, g.codons, free);
+      var b = sumCode(model, g.codons, res);
+      QS.forEach(function (q) {
+        if (mod(a[q], MOD) !== 0) return;
+        out.before++;
+        if (mod(b[q], MOD) === 0) out.kept++;
+      });
+    });
+    return out;
+  }
+
+  // Neutron balance of Keto and Amino with non-negative values for the
+  // service codons, each codon with its own value. Keto receives x >= 0,
+  // Amino receives x + d, where d is the neutron difference of the two
+  // halves of the pool; the table then gains 2x + d neutrons. Can the
+  // neutron sum of the table reach the nucleon sum of Octet I?
+  function neutronBalance(model, repId) {
+    var code = repCode(model, repId);
+    var G = model.groupByKey;
+    var d = sumCode(model, G["all:GT"].codons, code).N - sumCode(model, G["all:AC"].codons, code).N;
+    var pool = sumCode(model, G["all:ACGT"].codons, code).N;
+    var need = sumCode(model, G["oct1:ACGT"].codons, code).T - pool;
+    var twoX = need - d;
+    var x = twoX / 2;
+    var inK = G["all:GT"].codons.some(function (c) { return model.isService[c]; });
+    var inA = G["all:AC"].codons.some(function (c) { return model.isService[c]; });
+    return {
+      d: d,
+      need: need,
+      least: Math.abs(d), // the fewest neutrons the balance adds
+      reachable: twoX >= 0 && twoX % 2 === 0 && x + d >= 0 && (inK || x === 0) && (inA || x + d === 0),
+    };
   }
 
   /* ---------- the random-code null model ----------
@@ -4308,6 +4428,7 @@ button.level__seg {
       where[g.sec + ":" + g.letters] = gi;
     });
     HEADLINE.forEach(function (key) { headline[where[key]] = 1; });
+    var repeated = repeatedGroups(W, nG, headline);
     var prob = {
       names: names,
       nG: nG,
@@ -4330,10 +4451,123 @@ button.level__seg {
         for (var x = 1; x < MOD; x++) if ((4 * x) % MOD === 1) return x;
         return null;
       })(),
+      repeated: repeated,
+      selections: repeated.selections,
     };
     prob.observed = mcScore(prob, names.map(function (n, i) { return i; }));
     model.cache.mc = prob;
     return prob;
+  }
+
+  // Repeated groups, as in mc_sensitivity.py. Groups of identical
+  // composition (the same number of codons of every amino acid, service
+  // codons left out) give the same values in every code; groups of
+  // proportional composition give proportional values. The distinct
+  // compositions are listed in the order of the groups. Each selection is a
+  // list of groups, one for every composition it counts:
+  //   0  S2 groups, identical ones once;
+  //   1  all groups, identical ones once;
+  //   2  all groups, proportional ones once, the largest of each class;
+  //   3  the same with the smallest of each class.
+  function repeatedGroups(W, nG, headline) {
+    var rows = [];
+    var rowIndex = {};
+    var g, b, k;
+    for (g = 0; g < nG; g++) {
+      var key = Array.prototype.join.call(W.subarray(g * 20, g * 20 + 20), ",");
+      if (!Object.prototype.hasOwnProperty.call(rowIndex, key)) {
+        rowIndex[key] = rows.length;
+        rows.push({ g: g, mult: 0, head: 0 });
+      }
+      rows[rowIndex[key]].mult++;
+      if (headline[g]) rows[rowIndex[key]].head++;
+    }
+    var classes = [];
+    var classIndex = {};
+    for (k = 0; k < rows.length; k++) {
+      var factor = 0;
+      for (b = 0; b < 20; b++) factor = gcd(factor, W[rows[k].g * 20 + b]);
+      var primitive = [];
+      for (b = 0; b < 20; b++) primitive.push(W[rows[k].g * 20 + b] / factor);
+      var pk = primitive.join(",");
+      if (!Object.prototype.hasOwnProperty.call(classIndex, pk)) {
+        classIndex[pk] = classes.length;
+        classes.push([]);
+      }
+      classes[classIndex[pk]].push({ factor: factor, k: k });
+    }
+    function groupsOf(list) {
+      return Int32Array.from(
+        list.sort(function (x, y) { return x - y; }).map(function (i) { return rows[i].g; })
+      );
+    }
+    function pickBy(better) {
+      return classes.map(function (members) {
+        return members.reduce(function (x, y) { return better(y.factor, x.factor) ? y : x; }).k;
+      });
+    }
+    var all = rows.map(function (row, i) { return i; });
+    var head = all.filter(function (i) { return rows[i].head > 0; });
+    return {
+      rows: rows.length,
+      headRows: head.length,
+      classes: classes.length,
+      headClasses: classes.filter(function (members) {
+        return members.some(function (m) { return rows[m.k].head > 0; });
+      }).length,
+      selections: [
+        groupsOf(head),
+        groupsOf(all),
+        groupsOf(pickBy(function (a, z) { return a > z; })),
+        groupsOf(pickBy(function (a, z) { return a < z; })),
+      ],
+    };
+  }
+
+  // The summaries of group_weight_sensitivity.csv: the statistic, the rule
+  // for repeated groups, the representative, and the selection of groups.
+  var MC_WEIGHTS = [
+    { id: "wS2", stat: "S2", rule: "identical_once", rep: "any", sel: 0 },
+    { id: "wSense", stat: "S4sense", rule: "identical_once", rep: "any", sel: 1 },
+    { id: "wPos", stat: "S4pos", rule: "identical_once", rep: "any", sel: 1 },
+    { id: "wSenseMax", stat: "S4sense", rule: "proportional_once", rep: "largest", sel: 2 },
+    { id: "wPosMax", stat: "S4pos", rule: "proportional_once", rep: "largest", sel: 2 },
+    { id: "wSenseMin", stat: "S4sense", rule: "proportional_once", rep: "smallest", sel: 3 },
+    { id: "wPosMin", stat: "S4pos", rule: "proportional_once", rep: "smallest", sel: 3 },
+  ];
+
+  // Zero count, distance sum and positive count of every selection, from the
+  // per-group values left by scoreInto.
+  function selectionInto(prob, out, sel) {
+    for (var s = 0; s < prob.selections.length; s++) {
+      var list = prob.selections[s];
+      var zeros = 0;
+      var total = 0;
+      for (var i = 0; i < list.length; i++) {
+        zeros += out.zg[list[i]];
+        total += out.dg[list[i]];
+      }
+      sel[3 * s] = zeros;
+      sel[3 * s + 1] = total;
+      sel[3 * s + 2] = 4 * list.length - zeros;
+    }
+    return sel;
+  }
+
+  // The value of a group-weight summary. All distances zero gives 0.
+  function weightValue(prob, w, sel) {
+    var at = 3 * w.sel;
+    if (w.stat === "S2") return sel[at];
+    if (w.stat === "S4sense") return sel[at + 1] / (4 * prob.selections[w.sel].length);
+    return sel[at + 2] ? sel[at + 1] / sel[at + 2] : 0;
+  }
+
+  // At least as extreme as the standard code (obs)?
+  function weightHit(w, sel, obs) {
+    var at = 3 * w.sel;
+    if (w.stat === "S2") return sel[at] >= obs[at];
+    if (w.stat === "S4sense") return sel[at + 1] <= obs[at + 1];
+    return sel[at + 2] === 0 || (obs[at + 2] > 0 && sel[at + 1] * obs[at + 2] <= obs[at + 1] * sel[at + 2]);
   }
 
   // All summaries of one code. perm[i] is the amino acid placed in block i.
@@ -4344,14 +4578,19 @@ button.level__seg {
       P[b] = prob.P[perm[b]];
       N[b] = prob.N[perm[b]];
     }
-    var out = {};
-    scoreInto(prob, P, N, new Int32Array(prob.nG), new Int32Array(prob.nG), out);
+    var out = { bp: new Int32Array(prob.nG), bn: new Int32Array(prob.nG) };
+    scoreInto(prob, P, N, out.bp, out.bn, out);
+    out.sel = selectionInto(prob, out, new Int32Array(3 * prob.selections.length));
     return out;
   }
 
+  // Leaves the group sums in bp, bn and, for every group, the number of its
+  // values divisible by 37 (out.zg) and the sum of its four distances (out.dg).
   function scoreInto(prob, P, N, bp, bn, out) {
     var nG = prob.nG;
     var W = prob.W;
+    var zg = out.zg || (out.zg = new Int32Array(nG));
+    var dg = out.dg || (out.dg = new Int32Array(nG));
     var g, b, p, n, base;
     for (g = 0; g < nG; g++) {
       p = 0;
@@ -4385,6 +4624,8 @@ button.level__seg {
       n = bn[g];
       var d1 = dist37(p), d2 = dist37(n), d3 = dist37(p + n), d4 = dist37(p - n);
       var zeros = (d1 === 0) + (d2 === 0) + (d3 === 0) + (d4 === 0);
+      zg[g] = zeros;
+      dg[g] = d1 + d2 + d3 + d4;
       sense += d1 + d2 + d3 + d4;
       positive += 4 - zeros;
       if (prob.headline[g]) s2 += zeros;
@@ -4436,11 +4677,14 @@ button.level__seg {
         S4b: new Int32Array(nV * 18 + 1),
       },
     };
-    MC_STATS.forEach(function (name) {
+    MC_STATS.concat(MC_WEIGHTS.map(function (w) { return w.id; })).forEach(function (name) {
       run.hits[name] = 0;
       run.sum[name] = 0;
       run.sq[name] = 0;
     });
+    // Trials in which every distance of a group-weight selection is zero.
+    run.empty = {};
+    MC_WEIGHTS.forEach(function (w) { run.empty[w.id] = 0; });
     var P = new Int32Array(20);
     var N = new Int32Array(20);
     var bp = new Int32Array(prob.nG);
@@ -4450,9 +4694,12 @@ button.level__seg {
     for (var i = 0; i < 20; i++) if (i !== prob.met) active.push(i);
     var shuffled = new Array(19);
     var out = {};
+    var sel = new Int32Array(3 * prob.selections.length);
+    var obsSel = obs.sel;
+    var nW = MC_WEIGHTS.length;
 
     run.advance = function (count) {
-      var hits = run.hits, sum = run.sum, sq = run.sq, hist = run.hist;
+      var hits = run.hits, sum = run.sum, sq = run.sq, hist = run.hist, empty = run.empty;
       for (var t = 0; t < count; t++) {
         var b;
         if (nullModel === "relabel20") {
@@ -4497,6 +4744,17 @@ button.level__seg {
         hist.S4sense[out.sense]++;
         hist.S4a[out.key0]++;
         hist.S4b[out.key1]++;
+
+        // The same code with repeated groups counted once.
+        selectionInto(prob, out, sel);
+        for (var j = 0; j < nW; j++) {
+          var w = MC_WEIGHTS[j];
+          var v = weightValue(prob, w, sel);
+          sum[w.id] += v;
+          sq[w.id] += v * v;
+          if (weightHit(w, sel, obsSel)) hits[w.id]++;
+          if (sel[3 * w.sel + 2] === 0) empty[w.id]++;
+        }
       }
       run.trials += count;
       return run;
@@ -4530,7 +4788,7 @@ button.level__seg {
   // Observed values of the summaries, as the result files print them.
   function mcObserved(prob) {
     var o = prob.observed;
-    return {
+    var out = {
       S1: o.S1,
       S2: o.S2,
       S3: o.S3,
@@ -4539,6 +4797,295 @@ button.level__seg {
       S4b: o.key1 / prob.nValues,
       S4pos: o.positive ? o.sense / o.positive : 0,
     };
+    MC_WEIGHTS.forEach(function (w) { out[w.id] = weightValue(prob, w, o.sel); });
+    return out;
+  }
+
+  // The group-weight summary of a row of group_weight_sensitivity.csv.
+  function weightOfRow(r) {
+    return MC_WEIGHTS.filter(function (w) {
+      return w.stat === r.Statistic && w.rule === r.Group_Rule && w.rep === r.Representative;
+    })[0];
+  }
+
+  /* ---------- the choice of the modulus ----------
+
+     S2 and the distance sum of S4sense of the standard code with 37
+     replaced by every modulus from 2 to 200, as in mc_sensitivity.py. The
+     correction itself needs the same values for a million random codes,
+     twice; the page takes it from the published table. */
+
+  var SCAN_FAMILIES = {
+    all_2_200: range(2, 200),
+    all_2_100: range(2, 100),
+    prime_2_97: sieve(97),
+  };
+
+  function range(a, b) {
+    var out = [];
+    for (var i = a; i <= b; i++) out.push(i);
+    return out;
+  }
+
+  function modulusValues(model) {
+    if (model.cache.scan) return model.cache.scan;
+    var prob = mcProblem(model);
+    var bp = prob.observed.bp;
+    var bn = prob.observed.bn;
+    var count = {};
+    var dist = {};
+    var distHead = {};
+    var uniform = {};
+    SCAN_FAMILIES.all_2_200.forEach(function (m) {
+      var c = 0;
+      var d = 0;
+      var h = 0;
+      for (var g = 0; g < prob.nG; g++) {
+        var values = [bp[g], bn[g], bp[g] + bn[g], bp[g] - bn[g]];
+        for (var q = 0; q < 4; q++) {
+          var r = mod(values[q], m);
+          var away = r + r <= m ? r : m - r;
+          if (prob.headline[g]) {
+            if (r === 0) c++;
+            h += away;
+          }
+          d += away;
+        }
+      }
+      count[m] = c;
+      dist[m] = d;
+      distHead[m] = h;
+      // the mean distance if the remainders were spread evenly over 0..m-1
+      var total = 0;
+      for (var s = 0; s < m; s++) total += s + s <= m ? s : m - s;
+      uniform[m] = total / m;
+    });
+    var scan = {
+      count: count,
+      dist: dist,
+      distHead: distHead,
+      uniform: uniform,
+      // the value of a summary at modulus m, as in the published table
+      value: function (stat, m) {
+        return stat === "S2" ? count[m] : dist[m] / prob.nValues;
+      },
+    };
+    model.cache.scan = scan;
+    return scan;
+  }
+
+  /* ---------- permutations among blocks of equal size ----------
+
+     Methionine stays at ATG; every other amino acid may move only to a block
+     with as many codons as its own (equal_size_permutations.py). Blocks of
+     one size that lie in exactly the same groups are interchangeable, so the
+     permutations fall into classes with equal sums. Every class is scored
+     once: an exact count, without random numbers. */
+
+  function equalSize(model) {
+    if (model.cache.equalSize) return model.cache.equalSize;
+    var prob = mcProblem(model);
+    var names = prob.names;
+    var nG = prob.nG;
+    var W = prob.W;
+    function signature(b) {
+      var s = [];
+      for (var g = 0; g < nG; g++) s.push(W[g * 20 + b]);
+      return s.join(",");
+    }
+    function factorial(n) {
+      return n <= 1 ? 1 : n * factorial(n - 1);
+    }
+    // Owners of each size and, within a size, the types of blocks: blocks
+    // that lie in the same groups.
+    var size = {};
+    model.all64.forEach(function (c) {
+      var product = model.codon[c].product;
+      if (product !== "STOP") size[product] = (size[product] || 0) + 1;
+    });
+    var sizes = {};
+    names.forEach(function (name, b) {
+      if (b === prob.met) return;
+      (sizes[size[name]] = sizes[size[name]] || []).push(b);
+    });
+    var perClass = 1;
+    var total = 1;
+    var parts = []; // per size: the list of its options
+    var structure = [];
+    Object.keys(sizes)
+      .map(Number)
+      .sort(function (a, z) { return a - z; })
+      .forEach(function (n) {
+        var owners = sizes[n];
+        var types = [];
+        var typeOf = {};
+        owners.forEach(function (b) {
+          var key = signature(b);
+          if (!Object.prototype.hasOwnProperty.call(typeOf, key)) {
+            typeOf[key] = types.length;
+            types.push([]);
+          }
+          types[typeOf[key]].push(b);
+        });
+        structure.push({
+          size: n,
+          owners: owners.map(function (b) { return names[b]; }),
+          types: types.map(function (list) { return list.map(function (b) { return names[b]; }); }),
+        });
+        types.forEach(function (list) { perClass *= factorial(list.length); });
+        total *= factorial(owners.length);
+        // Every way to divide the owners among the types: a placement maps
+        // each block of a type to the amino acid that takes it.
+        var options = [];
+        (function split(rest, t, placed) {
+          if (t === types.length) {
+            options.push(placed.slice());
+            return;
+          }
+          var want = types[t].length;
+          (function choose(start, chosen) {
+            if (chosen.length === want) {
+              var left = rest.filter(function (b) { return chosen.indexOf(b) < 0; });
+              chosen.forEach(function (b, i) { placed.push([types[t][i], b]); });
+              split(left, t + 1, placed);
+              placed.length -= want;
+              return;
+            }
+            for (var i = start; i < rest.length; i++) choose(i + 1, chosen.concat([rest[i]]));
+          })(0, []);
+        })(owners, 0, []);
+        parts.push(options);
+      });
+
+    var obs = prob.observed;
+    var STATS = ["S1", "S2", "S3", "S4sense", "S4pos", "S4a", "S4b"];
+    var tail = {};
+    STATS.forEach(function (s) { tail[s] = 0; });
+    var sums = { S1: 0, S2: 0, S3: 0, sense: 0, key0: 0, key1: 0, pos: 0 };
+    var s2Count = {};
+    var classes = 0;
+    var keyAlways = true;
+    var octetAlways = true;
+    var poolSame = true;
+    var ketoAminoSame = true;
+    var oct1Same = true;
+    var standardSeen = 0;
+    // Values of the nine S2 groups that never change from class to class.
+    var first = null;
+    var constant = [];
+    var P = new Int32Array(20);
+    var N = new Int32Array(20);
+    var bp = new Int32Array(nG);
+    var bn = new Int32Array(nG);
+    var out = {};
+    var perm = [];
+    function same(a, b) {
+      return a.length === b.length && a.every(function (x, i) { return x === b[i]; });
+    }
+    function quadOf(g) {
+      return [bp[g], bn[g], bp[g] + bn[g], bp[g] - bn[g]];
+    }
+    (function walk(k) {
+      if (k < parts.length) {
+        parts[k].forEach(function (placement) {
+          placement.forEach(function (pair) { perm[pair[0]] = pair[1]; });
+          walk(k + 1);
+        });
+        return;
+      }
+      perm[prob.met] = prob.met;
+      var identity = true;
+      for (var b = 0; b < 20; b++) {
+        P[b] = prob.P[perm[b]];
+        N[b] = prob.N[perm[b]];
+        if (perm[b] !== b) identity = false;
+      }
+      if (identity) standardSeen++;
+      scoreInto(prob, P, N, bp, bn, out);
+      classes++;
+      if (out.S1 === 1) tail.S1++;
+      if (out.S2 >= obs.S2) tail.S2++;
+      if (out.S3 >= obs.S3) tail.S3++;
+      if (out.sense <= obs.sense) tail.S4sense++;
+      if (out.positive === 0 || out.sense * obs.positive <= obs.sense * out.positive) tail.S4pos++;
+      if (out.key0 <= obs.key0) tail.S4a++;
+      if (out.key1 <= obs.key1) tail.S4b++;
+      sums.S1 += out.S1;
+      sums.S2 += out.S2;
+      sums.S3 += out.S3;
+      sums.sense += out.sense;
+      sums.key0 += out.key0;
+      sums.key1 += out.key1;
+      sums.pos += out.positive ? out.sense / out.positive : 0;
+      s2Count[out.S2] = (s2Count[out.S2] || 0) + 1;
+
+      if (!same(out.key, obs.key)) keyAlways = false;
+      var n1All = bn[prob.all] + prob.hasAtg[prob.all] * out.key[2] + prob.stopCount[prob.all] * out.key[3];
+      if (n1All !== bp[prob.oct1] + bn[prob.oct1]) octetAlways = false;
+      if (bp[prob.all] !== obs.bp[prob.all] || bn[prob.all] !== obs.bn[prob.all]) poolSame = false;
+      if (bp[prob.keto] - bp[prob.amino] !== obs.bp[prob.keto] - obs.bp[prob.amino] ||
+          bn[prob.keto] - bn[prob.amino] !== obs.bn[prob.keto] - obs.bn[prob.amino]) ketoAminoSame = false;
+      if (bp[prob.oct1] + bn[prob.oct1] !== obs.bp[prob.oct1] + obs.bn[prob.oct1]) oct1Same = false;
+
+      var values = [];
+      for (var g = 0; g < nG; g++) if (prob.headline[g]) values = values.concat(quadOf(g));
+      if (!first) {
+        first = values;
+        constant = values.map(function () { return true; });
+      } else {
+        values.forEach(function (v, i) { if (v !== first[i]) constant[i] = false; });
+      }
+    })(0);
+
+    // The values of the nine groups in the standard code, in the same order.
+    var standard = [];
+    for (var g = 0; g < nG; g++) {
+      if (prob.headline[g]) {
+        standard = standard.concat([obs.bp[g], obs.bn[g], obs.bp[g] + obs.bn[g], obs.bp[g] - obs.bn[g]]);
+      }
+    }
+    var nValues = prob.nValues;
+    var mean = {
+      S1: sums.S1 / classes,
+      S2: sums.S2 / classes,
+      S3: sums.S3 / classes,
+      S4sense: sums.sense / (nValues * classes),
+      S4pos: sums.pos / classes,
+      S4a: sums.key0 / (nValues * classes),
+      S4b: sums.key1 / (nValues * classes),
+    };
+    var observed = mcObserved(prob);
+    var stats = {};
+    STATS.forEach(function (s) {
+      stats[s] = {
+        tail: s === "S1" ? "event" : s === "S2" || s === "S3" ? ">=" : "<=",
+        observed: observed[s],
+        tailClasses: tail[s],
+        mean: mean[s],
+        // means that are an integer sum divided once are exact
+        exactMean: s !== "S4pos",
+      };
+    });
+    var result = {
+      classes: classes,
+      perClass: perClass,
+      total: total,
+      structure: structure,
+      standardSeen: standardSeen,
+      stats: stats,
+      s2Count: s2Count,
+      keyAlways: keyAlways,
+      octetAlways: octetAlways,
+      poolSame: poolSame,
+      ketoAminoSame: ketoAminoSame,
+      oct1Same: oct1Same,
+      s2Constant: constant.filter(Boolean).length,
+      s2Values: constant.length,
+      s2ConstantDivisible: constant.filter(function (c, i) { return c && standard[i] % MOD === 0; }).length,
+      s2Divisible: standard.filter(function (v) { return v % MOD === 0; }).length,
+    };
+    model.cache.equalSize = result;
+    return result;
   }
 
   /* ---------- comparison with the published control files ---------- */
@@ -4779,6 +5326,87 @@ button.level__seg {
     text(pairs, "rows", 6, C.mcSens.length);
     check("mcSens", "mc_sensitivity.csv", pairs);
 
+    // Tail counts of S2 and S4sense at the modulus 37, by null model.
+    var tail37 = {};
+    C.mcSens.forEach(function (r) { tail37[r.Null_Model + ":" + r.Statistic] = r.Tail_Count; });
+    function interval(pairs, what, r, hits, p) {
+      var est = mcEstimate(int(hits), int(r.N_Trials));
+      pairs.push({ what: what + p, expected: true, got: near(Number(r[p]), est.p) });
+      if (p === "P_Corrected" || p === "P_MC") {
+        pairs.push({ what: what + "CI_Low", expected: true, got: near(Number(r.CI_Low), est.low) });
+        pairs.push({ what: what + "CI_High", expected: true, got: near(Number(r.CI_High), est.high) });
+      }
+    }
+
+    // group_weight_sensitivity.csv: repeated groups counted once.
+    pairs = [];
+    C.groupWeight.forEach(function (r) {
+      var w = weightOfRow(r);
+      var what = r.Null_Model + " " + r.Statistic + " " + r.Group_Rule + " " + r.Representative + " ";
+      text(pairs, what + "summary", true, !!w);
+      if (!w) return;
+      var groups = prob.selections[w.sel].length;
+      text(pairs, what + "N_Groups", r.N_Groups, groups);
+      text(pairs, what + "N_Values", r.N_Values, 4 * groups);
+      text(pairs, what + "Tail", r.Tail, w.stat === "S2" ? ">=" : "<=");
+      pairs.push({ what: what + "Observed", expected: Number(r.Observed), got: observed[w.id] });
+      text(pairs, what + "Observed_Positive_Count", r.Observed_Positive_Count, prob.observed.sel[3 * w.sel + 2]);
+      text(pairs, what + "model", true, !!MC_MODELS[r.Null_Model]);
+      interval(pairs, what, r, r.Tail_Count, "P_MC");
+    });
+    text(pairs, "rows", 2 * MC_WEIGHTS.length, C.groupWeight.length);
+    check("groupWeight", "group_weight_sensitivity.csv", pairs);
+
+    // modulus_scan_sensitivity.csv: the values of the standard code are
+    // recomputed for the modulus 37 and for its best modulus; the tail at 37
+    // is the tail count of mc_sensitivity.csv.
+    pairs = [];
+    var scan = modulusValues(model);
+    C.modulusScan.forEach(function (r) {
+      var family = SCAN_FAMILIES[r.Moduli];
+      var what = r.Null_Model + " " + r.Statistic + " " + r.Moduli + " ";
+      text(pairs, what + "family", true, !!family && (r.Statistic === "S2" || r.Statistic === "S4sense"));
+      if (!family) return;
+      var best = int(r.Best_Modulus);
+      text(pairs, what + "N_Moduli", r.N_Moduli, family.length);
+      text(pairs, what + "Best_Modulus is in the family", true, family.indexOf(best) >= 0);
+      text(pairs, what + "Tail", r.Tail, r.Statistic === "S2" ? ">=" : "<=");
+      pairs.push({ what: what + "Observed_37", expected: Number(r.Observed_37), got: scan.value(r.Statistic, MOD) });
+      pairs.push({ what: what + "Observed_Best", expected: Number(r.Observed_Best), got: scan.value(r.Statistic, best) });
+      text(pairs, what + "Tail_Count_37", tail37[r.Null_Model + ":" + r.Statistic], r.Tail_Count_37);
+      if (best === MOD) text(pairs, what + "Best_Tail_Count", r.Tail_Count_37, r.Best_Tail_Count);
+      interval(pairs, what, r, r.Tail_Count_37, "P_Nominal_37");
+      interval(pairs, what, r, r.Best_Tail_Count, "P_Nominal_Best");
+      interval(pairs, what, r, r.Tail_Count, "P_Corrected");
+    });
+    text(pairs, "rows", 12, C.modulusScan.length);
+    check("modulusScan", "modulus_scan_sensitivity.csv", pairs);
+
+    // equal_size_permutations.csv: the 252 classes are counted here exactly.
+    pairs = [];
+    var eq = equalSize(model);
+    C.equalSize.forEach(function (r) {
+      var s = eq.stats[r.Statistic];
+      var what = r.Statistic + " ";
+      text(pairs, what + "summary", true, !!s);
+      if (!s) return;
+      text(pairs, what + "Null_Model", "equal_size_fixed_atg_met", r.Null_Model);
+      text(pairs, what + "Tail", s.tail, r.Tail);
+      pairs.push({ what: what + "Observed", expected: Number(r.Observed), got: s.observed });
+      text(pairs, what + "Tail_Classes", r.Tail_Classes, s.tailClasses);
+      text(pairs, what + "N_Classes", r.N_Classes, eq.classes);
+      pairs.push({ what: what + "Tail_Fraction", expected: Number(r.Tail_Fraction), got: s.tailClasses / eq.classes });
+      if (s.exactMean) pairs.push({ what: what + "Null_Mean", expected: Number(r.Null_Mean), got: s.mean });
+      else pairs.push({ what: what + "Null_Mean", expected: true, got: near(Number(r.Null_Mean), s.mean) });
+      text(pairs, what + "Permutations_Per_Class", r.Permutations_Per_Class, eq.perClass);
+    });
+    text(pairs, "rows", 7, C.equalSize.length);
+    text(pairs, "classes divide the permutations evenly", eq.total, eq.classes * eq.perClass);
+    text(pairs, "the standard code forms one class", 1, eq.standardSeen);
+    text(pairs, "Key 1 is the same in every class", true, eq.keyAlways);
+    text(pairs, "N_1(All) = T(Octet I) in every class", true, eq.octetAlways);
+    check("equalSize", "equal_size_permutations.csv", pairs);
+
     return out;
   }
 
@@ -4804,6 +5432,15 @@ button.level__seg {
       pairs.push({ what: w + "null mean", expected: true, got: near(Number(r.Null_Mean), run.mean(r.Statistic)) });
       pairs.push({ what: w + "null SD", expected: true, got: near(Number(r.Null_SD), run.sd(r.Statistic)) });
       pairs.push({ what: w + "all-zero trials", expected: int(r.All_Zero_Trials), got: run.allZero });
+    });
+    C.groupWeight.forEach(function (r) {
+      var x = weightOfRow(r);
+      if (!x || r.Null_Model !== run.nullModel || int(r.N_Trials) !== run.trials || int(r.Seed) !== run.seed) return;
+      var w = "group weights " + x.id + " ";
+      pairs.push({ what: w + "tail count", expected: int(r.Tail_Count), got: run.hits[x.id] });
+      pairs.push({ what: w + "null mean", expected: true, got: near(Number(r.Null_Mean), run.mean(x.id)) });
+      pairs.push({ what: w + "null SD", expected: true, got: near(Number(r.Null_SD), run.sd(x.id)) });
+      pairs.push({ what: w + "all-zero trials", expected: int(r.All_Zero_Trials), got: run.empty[x.id] });
     });
     return pairs;
   }
@@ -5134,6 +5771,18 @@ button.level__seg {
       }),
       halvesOff: mod(rep.N_Keto, MOD) !== 0 && mod(rep.N_Amino, MOD) !== 0 && rep.N_Keto - rep.N_Amino === f.kaN,
     };
+    // All 33 groups of the pool: none of the values that are multiples of 37
+    // stays one; and the neutron balance of Keto and Amino can no longer meet
+    // the nucleon sum of Octet I, whatever non-negative values the service
+    // codons get.
+    var resDiv = residueDivisibility(model);
+    var balFree = neutronBalance(model, "free");
+    var balRes = neutronBalance(model, "peptide_residue");
+    f.repDivFree = resDiv.before;
+    f.repBalanceLeast = balRes.least;
+    d.representation.noneKept = resDiv.before > 0 && resDiv.kept === 0;
+    d.representation.balanceBlocked =
+      balFree.reachable && !balRes.reachable && balRes.need === f.repDeficit && balRes.least > balRes.need;
 
     /* earlier counting schemes */
 
@@ -5175,10 +5824,20 @@ button.level__seg {
     f.freeNadded = freeN.added;
     f.freeNways = freeN.ways;
     f.freeP = freeP.total;
+    // What each half receives; within a half the sum may be split freely.
+    f.freeNketo = freeN.keto.added;
+    f.freeNamino = freeN.amino.added;
+    f.freePketo = freeP.keto.added;
+    f.freePamino = freeP.amino.added;
     d.outro = {
       equalStopsLink: f.k1AllN === oct1T,
       freeKeepsLink: freeN.total === oct1T,
       freeUnique: freeN.ways === 1,
+      freeAssignUnique: freeN.ways === 1 && freeP.ways === 1,
+      freeKetoCodons: freeN.keto.codons.join(","),
+      freeAminoCodons: freeN.amino.codons.join(","),
+      freeSameCodons: freeN.keto.codons.join(",") === freeP.keto.codons.join(",") &&
+        freeN.amino.codons.join(",") === freeP.amino.codons.join(","),
     };
 
     /* the random-code null model (published values and observed values) */
@@ -5253,6 +5912,171 @@ button.level__seg {
       // result; the paper notes that it is weaker after Key 1 is rederived.
       weakerAfterKey1: f.mcS4bTail > f.mcS4aTail && f.mcS4aTail > f.mcS4Tail,
     };
+
+    // Key 1 exists for every random code: the blocks of the service codons
+    // stay in place, so the coefficient of the start value in the combined
+    // congruence is the same in every code, and it is coprime with 37.
+    f.k1Coef = prob.hasAtg[prob.all] + prob.stopCount[prob.all];
+    d.mc.key1Always = gcd(f.k1Coef, MOD) === 1;
+
+    /* repeated groups counted once (group_weight_sensitivity.csv) */
+
+    var wPub = {};
+    model.control.groupWeight.forEach(function (r) {
+      var w = weightOfRow(r);
+      if (w) wPub[r.Null_Model + ":" + w.id] = r;
+    });
+    function wTail(nullModel, id) {
+      return int(wPub[nullModel + ":" + id].Tail_Count);
+    }
+    f.wGroups = prob.repeated.rows;
+    f.wS2Groups = prob.repeated.headRows;
+    f.wS2Values = 4 * prob.repeated.headRows;
+    f.wS2Obs = observed.wS2;
+    f.wClasses = prob.repeated.classes;
+    MC_WEIGHTS.forEach(function (w) {
+      f[w.id + "Tail"] = wTail("relabel20", w.id);
+    });
+    f.wTailMax = Math.max.apply(null, MC_WEIGHTS.map(function (w) { return wTail("relabel20", w.id); }));
+    // For S2 the second rule changes nothing: no two of its groups are
+    // proportional without being identical.
+    d.mc.weightS2SameUnderClasses = prob.repeated.headClasses === prob.repeated.headRows;
+    d.mc.weightsMetSameOrder = MC_WEIGHTS.every(function (w) {
+      var a = wTail("relabel20", w.id);
+      var b = wTail("fixed_atg_met19", w.id);
+      return a <= 2 * b && b <= 2 * a;
+    });
+
+    /* the correction for the choice of the modulus (modulus_scan_sensitivity.csv) */
+
+    var scan = modulusValues(model);
+    var scanPub = {};
+    model.control.modulusScan.forEach(function (r) {
+      scanPub[r.Null_Model + ":" + r.Statistic + ":" + r.Moduli] = r;
+    });
+    function scanRow(nullModel, stat, family) {
+      return scanPub[nullModel + ":" + stat + ":" + family];
+    }
+    function last(list) {
+      return list[list.length - 1];
+    }
+    f.scanMax = last(SCAN_FAMILIES.all_2_200);
+    f.scanMid = last(SCAN_FAMILIES.all_2_100);
+    f.scanPrimeMax = last(SCAN_FAMILIES.prime_2_97);
+    f.scanS2Corr = int(scanRow("relabel20", "S2", "all_2_200").Tail_Count);
+    f.scanSenseCorr = int(scanRow("relabel20", "S4sense", "all_2_200").Tail_Count);
+    f.scanS2Best = int(scanRow("relabel20", "S2", "all_2_200").Best_Modulus);
+    f.scanSenseBest = int(scanRow("relabel20", "S4sense", "all_2_200").Best_Modulus);
+    f.scanSenseBestObs = scan.value("S4sense", f.scanSenseBest);
+    f.scanSenseBestTail = int(scanRow("relabel20", "S4sense", "all_2_200").Best_Tail_Count);
+    f.scanS2Corr100 = int(scanRow("relabel20", "S2", "all_2_100").Tail_Count);
+    f.scanSenseCorr100 = int(scanRow("relabel20", "S4sense", "all_2_100").Tail_Count);
+    f.scanS2CorrPrime = int(scanRow("relabel20", "S2", "prime_2_97").Tail_Count);
+    f.scanSenseCorrPrime = int(scanRow("relabel20", "S4sense", "prime_2_97").Tail_Count);
+    f.scanSenseBestPrime = int(scanRow("relabel20", "S4sense", "prime_2_97").Best_Modulus);
+    f.scanMetS2Corr = int(scanRow("fixed_atg_met19", "S2", "all_2_200").Tail_Count);
+    f.scanMetSenseCorr = int(scanRow("fixed_atg_met19", "S4sense", "all_2_200").Tail_Count);
+    // All four quantities of the eleven groups of Octet I are multiples of
+    // the best modulus by distance.
+    var oct1Groups = model.groups.filter(function (g) { return g.sec === "oct1"; });
+    f.nOct1Groups = oct1Groups.length;
+    d.mc.oct1AllMultiples = oct1Groups.every(function (g) {
+      var s = GCA.sum(model, g.codons, null);
+      return QS.every(function (q) { return s[q] % f.scanSenseBest === 0; });
+    });
+    // The same from the values alone (step "modControl"): the greatest
+    // common divisor of the 44 quantities of the groups of Octet I.
+    f.oct1Gcd = oct1Groups.reduce(function (acc, g) {
+      var s = GCA.sum(model, g.codons, null);
+      return QS.reduce(function (a, q) { return gcd(a, s[q]); }, acc);
+    }, 0);
+    // Composite moduli (step "modControl"): the mean distance at that modulus
+    // and at 37, over the 33 groups and over the nine main ones, also as a
+    // share of the mean for evenly spread remainders.
+    var cm = f.oct1Gcd;
+    f.cmAll25 = scan.dist[cm] / prob.nValues;
+    f.cmAll37 = scan.dist[MOD] / prob.nValues;
+    f.cmNine25 = scan.distHead[cm] / prob.nHeadline;
+    f.cmNine37 = scan.distHead[MOD] / prob.nHeadline;
+    f.cmAll25Ratio = f.cmAll25 / scan.uniform[cm];
+    f.cmAll37Ratio = f.cmAll37 / scan.uniform[MOD];
+    f.cmNine25Ratio = f.cmNine25 / scan.uniform[cm];
+    f.cmNine37Ratio = f.cmNine37 / scan.uniform[MOD];
+    d.mc.scanSameBest = ["relabel20", "fixed_atg_met19"].every(function (m) {
+      return int(scanRow(m, "S2", "all_2_200").Best_Modulus) === f.scanS2Best &&
+        int(scanRow(m, "S4sense", "all_2_200").Best_Modulus) === f.scanSenseBest;
+    });
+    // "About three thousandths."
+    d.mc.scanAboutThree = [f.scanS2Corr, f.scanSenseCorr].every(function (b) {
+      return b >= 0.0025 * f.mcTrials && b <= 0.0035 * f.mcTrials;
+    });
+    d.mc.scanMetSameOrder = Object.keys(SCAN_FAMILIES).every(function (fam) {
+      return ["S2", "S4sense"].every(function (stat) {
+        var a = int(scanRow("relabel20", stat, fam).Tail_Count);
+        var b = int(scanRow("fixed_atg_met19", stat, fam).Tail_Count);
+        return a <= 2 * b && b <= 2 * a;
+      });
+    });
+
+    /* permutations among blocks of equal size (equal_size_permutations.csv) */
+
+    var eq = equalSize(model);
+    f.eqClasses = eq.classes;
+    f.eqPerClass = eq.perClass;
+    f.eqS1Tail = eq.stats.S1.tailClasses;
+    f.eqS2Tail = eq.stats.S2.tailClasses;
+    f.eqS3Tail = eq.stats.S3.tailClasses;
+    f.eqSenseTail = eq.stats.S4sense.tailClasses;
+    f.eqPosTail = eq.stats.S4pos.tailClasses;
+    f.eqKey0Tail = eq.stats.S4a.tailClasses;
+    f.eqKey1Tail = eq.stats.S4b.tailClasses;
+    f.eqS2Const = eq.s2Constant;
+    f.eqS2Values = eq.s2Values;
+    f.eqS2ConstDiv = eq.s2ConstantDivisible;
+    f.eqS2Div = eq.s2Divisible;
+    var s2Seen = Object.keys(eq.s2Count).map(Number).sort(function (a, b) { return a - b; });
+    f.eqS2Min = s2Seen[0];
+    f.eqS2Max = last(s2Seen);
+    function ofSize(n) {
+      return eq.structure.filter(function (s) { return s.size === n; })[0];
+    }
+    var two = ofSize(2);
+    var six = ofSize(6);
+    f.eqTwo = two.owners.length;
+    // the two-codon blocks whose codons end in C and T
+    f.eqTwoCT = two.types.filter(function (list) {
+      return model.all64.some(function (c) { return model.codon[c].product === list[0] && c[2] === "C"; });
+    })[0].length;
+    f.eqSix = six.owners.length;
+    var oct1Codons = G["oct1:ACGT"].codons;
+    d.eq = {
+      // amino acids that are alone in their size (methionine is fixed anyway)
+      stay: eq.structure
+        .filter(function (s) { return s.owners.length === 1; })
+        .map(function (s) { return s.owners[0]; })
+        .sort(),
+      sixAlone: six.types
+        .filter(function (list) { return list.length === 1; })
+        .map(function (list) { return list[0]; }),
+      s2Seen: s2Seen,
+      keyAlways: eq.keyAlways,
+      octetAlways: eq.octetAlways,
+      poolSame: eq.poolSame,
+      ketoAminoSame: eq.ketoAminoSame,
+      oct1Same: eq.oct1Same,
+      // the standard code is in no rare tail: at least 15% of the classes
+      // are no weaker by every summary
+      noRareTail: Object.keys(eq.stats).every(function (s) {
+        return eq.stats[s].tailClasses >= 0.15 * eq.classes;
+      }),
+      // Octet I holds four codons of every amino acid with four or six
+      // codons, and none of the others.
+      oct1FourEach: model.aaOrder.every(function (name) {
+        var size = model.all64.filter(function (c) { return model.codon[c].product === name; }).length;
+        var inOct1 = oct1Codons.filter(function (c) { return model.codon[c].product === name; }).length;
+        return inOct1 === (size === 4 || size === 6 ? 4 : 0);
+      }),
+    };
   }
 
   GCA.extendModel = extendModel;
@@ -5282,6 +6106,13 @@ button.level__seg {
   GCA.mcEstimate = mcEstimate;
   GCA.mcObserved = mcObserved;
   GCA.mcCompare = mcCompare;
+  GCA.MC_WEIGHTS = MC_WEIGHTS;
+  GCA.weightOfRow = weightOfRow;
+  GCA.SCAN_FAMILIES = SCAN_FAMILIES;
+  GCA.modulusValues = modulusValues;
+  GCA.equalSize = equalSize;
+  GCA.residueDivisibility = residueDivisibility;
+  GCA.neutronBalance = neutronBalance;
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
@@ -5713,7 +6544,31 @@ button.level__seg {
       mcMismatch: "Полный расчёт завершён, но есть расхождение с опубликованными значениями.",
       mcHist: "Распределение по посчитанным кодам. {stat}",
       mcHistObs: "стандартный код: {v}",
-      mcSumNote: "«Не слабее стандартного» — число случайных кодов из {{big mcTrials}}, у которых сводка не хуже, чем у стандартного кода. Оценка вероятности равна (это число + 1) / ({{big mcTrials}} + 1). Все оценки номинальные: каждая относится к одной сводке.",
+      mcSumNote: "«Не слабее стандартного» — число случайных кодов из {{big mcTrials}}, у которых сводка не хуже, чем у стандартного кода. Оценка вероятности равна (это число + 1) / ({{big mcTrials}} + 1). Все оценки в этой таблице номинальные: каждая относится к одной сводке, а модуль 37 задан заранее. Поправка на выбор модуля — на шаге {{step mcModulus}}.",
+      mcStat_wS2: "Число делимостей, одинаковые группы один раз",
+      mcStat_wSense: "Среднее расстояние, одинаковые группы один раз",
+      mcStat_wPos: "То же без точных попаданий",
+      mcStat_wSenseMax: "Среднее расстояние, пропорциональные группы один раз, наибольшая",
+      mcStat_wPosMax: "То же без точных попаданий",
+      mcStat_wSenseMin: "Среднее расстояние, пропорциональные группы один раз, наименьшая",
+      mcStat_wPosMin: "То же без точных попаданий",
+      msColModuli: "Модули",
+      msColBest: "Лучший модуль стандартного кода",
+      msColTail: "Не слабее с поправкой",
+      msFam_all_2_200: "от 2 до {{scanMax}}",
+      msFam_all_2_100: "от 2 до {{scanMid}}",
+      msFam_prime_2_97: "простые до {{scanPrimeMax}}",
+      msMatch: "Значения сводок стандартного кода пересчитаны здесь при каждом модуле; при 37 и при лучшем модуле они совпадают с опубликованными.",
+      msMismatch: "Значения сводок стандартного кода, пересчитанные здесь, расходятся с опубликованными.",
+      msNote: "Основная модель. «Не слабее с поправкой» — число случайных кодов из {{big mcTrials}}, которые при своём лучшем модуле выглядят не менее необычно, чем стандартный код при своём. Оценка равна (это число + 1) / ({{big mcTrials}} + 1).",
+      eqLine: "Перебор на этой странице: классов — {k}, перестановок в каждом — {n}.",
+      eqColMean: "Среднее по классам",
+      eqColTail: "Не слабее стандартного, классов из {n}",
+      eqS2Item: "{v} — в {k}",
+      eqS2Dist: "Число делимостей в девяти главных группах по классам: {list}.",
+      eqMatch: "Перебор совпал с опубликованной таблицей.",
+      eqMismatch: "Перебор расходится с опубликованной таблицей.",
+      eqNote: "Во всех классах метионин закреплён за ATG. Классы равновероятны: в каждом одно и то же число перестановок.",
 
       ruTitle: "Преобразование Румера: в первых двух буквах T ↔ G, C ↔ A",
       ruOk: "Каждая клетка Октета I переходит в клетку Октета II",
@@ -5736,6 +6591,9 @@ button.level__seg {
       vcf_asymmetry: "разности Кето − Амино на трёх позициях для всех таблиц",
       vcf_mc: "случайные коды: наблюдаемые значения шести сводок; оценка и интервал — по опубликованному счётчику",
       vcf_mcSens: "случайные коды, дополнительные проверки: наблюдаемые значения; оценка и интервал — по опубликованному счётчику",
+      vcf_groupWeight: "случайные коды, повторяющиеся группы один раз: число групп и наблюдаемые значения; оценка и интервал — по опубликованному счётчику",
+      vcf_modulusScan: "поправка на выбор модуля: значения стандартного кода при 37 и при лучшем модуле, счётчик при 37, оценки по опубликованным счётчикам",
+      vcf_equalSize: "перестановки внутри одного размера: перебор всех классов на странице",
       vMcNote: "Счётчики случайных кодов при загрузке страницы не пересчитываются: это миллион кодов на каждую модель. Их можно пересчитать на шагах главы {{chapter mc}}; полный расчёт сверяется с опубликованными счётчиками автоматически.",
 
       aboutTitle: "О странице",
@@ -6165,7 +7023,31 @@ button.level__seg {
       mcMismatch: "Full run finished, but there is a mismatch with the published values.",
       mcHist: "Distribution over the codes counted so far. {stat}",
       mcHistObs: "standard code: {v}",
-      mcSumNote: "“No weaker than the standard code” is the number of random codes out of {{big mcTrials}} whose summary is at least as strong as that of the standard code. The estimated probability is (this number + 1) / ({{big mcTrials}} + 1). All estimates are nominal: each refers to a single summary.",
+      mcSumNote: "“No weaker than the standard code” is the number of random codes out of {{big mcTrials}} whose summary is at least as strong as that of the standard code. The estimated probability is (this number + 1) / ({{big mcTrials}} + 1). All estimates in this table are nominal: each refers to a single summary, and the modulus 37 is set in advance. The correction for the choice of modulus is at step {{step mcModulus}}.",
+      mcStat_wS2: "Number of divisibilities, identical groups once",
+      mcStat_wSense: "Mean distance, identical groups once",
+      mcStat_wPos: "The same without exact hits",
+      mcStat_wSenseMax: "Mean distance, proportional groups once, the largest",
+      mcStat_wPosMax: "The same without exact hits",
+      mcStat_wSenseMin: "Mean distance, proportional groups once, the smallest",
+      mcStat_wPosMin: "The same without exact hits",
+      msColModuli: "Moduli",
+      msColBest: "Best modulus of the standard code",
+      msColTail: "No weaker, corrected",
+      msFam_all_2_200: "2 to {{scanMax}}",
+      msFam_all_2_100: "2 to {{scanMid}}",
+      msFam_prime_2_97: "primes up to {{scanPrimeMax}}",
+      msMatch: "The values of the standard code's summaries are recomputed here under every modulus; at 37 and at the best modulus they match the published ones.",
+      msMismatch: "The values of the standard code's summaries recomputed here differ from the published ones.",
+      msNote: "Main model. “No weaker, corrected” is the number of random codes out of {{big mcTrials}} that, under their own best modulus, look at least as unusual as the standard code under its own. The estimate is (this number + 1) / ({{big mcTrials}} + 1).",
+      eqLine: "Counted on this page: {k} classes of {n} permutations each.",
+      eqColMean: "Mean over the classes",
+      eqColTail: "No weaker than the standard code, classes of {n}",
+      eqS2Item: "{v} in {k}",
+      eqS2Dist: "Number of divisibilities in the nine main groups across the classes: {list}.",
+      eqMatch: "The count matches the published table.",
+      eqMismatch: "The count differs from the published table.",
+      eqNote: "In every class methionine is fixed at ATG. The classes are equally likely: each holds the same number of permutations.",
 
       ruTitle: "Rumer's transformation: T ↔ G, C ↔ A in the first two letters",
       ruOk: "Every cell of Octet I turns into a cell of Octet II",
@@ -6188,6 +7070,9 @@ button.level__seg {
       vcf_asymmetry: "Keto − Amino differences at three positions for all tables",
       vcf_mc: "random codes: observed values of six summaries; estimate and interval from the published count",
       vcf_mcSens: "random codes, additional checks: observed values; estimate and interval from the published count",
+      vcf_groupWeight: "random codes, repeated groups once: numbers of groups and observed values; estimate and interval from the published count",
+      vcf_modulusScan: "correction for the choice of modulus: values of the standard code at 37 and at the best modulus, the count at 37, estimates from the published counts",
+      vcf_equalSize: "permutations within one size: every class counted on the page",
       vMcNote: "The random-code counts are not recomputed when the page loads: that is a million codes per model. They can be recomputed at the steps of chapter {{chapter mc}}; a full run is checked against the published counts automatically.",
 
       aboutTitle: "About this page",
@@ -6478,12 +7363,12 @@ button.level__seg {
           body: {
             ru: [
               "Числа, кратные 37, можно представить как деления линейки. Полоска под таблицей показывает, на сколько единиц сумма отстоит от ближайшего деления: нейтронная сумма пула стоит точно на делении, протонная — на одну единицу левее.",
-              "Число 37 взято из более ранних работ, где изучалась делимость нуклонных сумм на 37 (Щербак; Щербак и Макуков; Панов и Филатов). В статье оно служит заранее выбранным критерием.",
+              "Число 37 взято из более ранних работ, где изучалась делимость нуклонных сумм на 37 (Щербак; Щербак и Макуков; Панов и Филатов). Эти работы нашли его на самом стандартном коде. В статье оно служит заранее выбранным критерием, а отдельная проверка учитывает и сам выбор модуля (глава {{chapter mc}}).",
               "Насколько такие попадания редки, статья оценивает отдельно — сравнением со случайными перестановками аминокислот и с другими природными вариантами кода. Об этом — главы {{chapter ncbi}} и {{chapter mc}}.",
             ],
             en: [
               "Multiples of 37 can be pictured as the marks of a ruler. The strip below the table shows how many units a sum lies from the nearest mark: the neutron sum of the pool sits exactly on a mark, the proton sum one unit to the left.",
-              "The number 37 comes from earlier work on the divisibility of nucleon sums by 37 (Shcherbak; Shcherbak and Makukov; Panov and Filatov). In the paper it serves as the criterion chosen in advance.",
+              "The number 37 comes from earlier work on the divisibility of nucleon sums by 37 (Shcherbak; Shcherbak and Makukov; Panov and Filatov). That work found it in the standard code itself. In the paper it serves as the criterion chosen in advance, and a separate check also accounts for the choice of the modulus (chapter {{chapter mc}}).",
               "How rare such hits are is assessed separately in the paper — by comparison with random permutations of amino acids and with other natural variants of the code. See chapters {{chapter ncbi}} and {{chapter mc}}.",
             ],
           },
@@ -6803,12 +7688,12 @@ button.level__seg {
           body: {
             ru: [
               "Метионин попадает в Октет II. Возьмём нуклонные суммы T его четырёх групп по одной третьей букве. У пиримидиновых групп C и T — {{k0_oct2_C_T}} = {{dec k0_oct2_C_T}}: отклонение {{res k0_oct2_C_T}}. У пуриновых — {{k0_oct2_A_T}} = {{dec k0_oct2_A_T}} у группы A и {{k0_oct2_G_T}} = {{dec k0_oct2_G_T}} у группы G: отклонение {{res k0_oct2_A_T}}.",
-              "Значения групп C, T и A — те же, что в пуле: в группах C и T служебных кодонов нет, а в группе A это два стоп-кодона с нулевым вкладом. От назначения зависит только группа G: в пуле её сумма равна {{se_oct2_G_T}} = {{dec se_oct2_G_T}}, и вклад ATG меняет отклонение с {{res se_oct2_G_T}} на {{res k0_oct2_G_T}}.",
+              "Значения групп C, T и A — те же, что в пуле: в группах C и T служебных кодонов нет, а в группе A это два стоп-кодона с нулевым вкладом. При Key 0 от пула отличается только группа G: в пуле её сумма равна {{se_oct2_G_T}} = {{dec se_oct2_G_T}}, и вклад ATG меняет отклонение с {{res se_oct2_G_T}} на {{res k0_oct2_G_T}}.",
               "После этого отклонения двух пуриновых групп совпадают и зеркальны отклонениям пиримидиновых.",
             ],
             en: [
               "Methionine lands in Octet II. Take the nucleon sums T of its four groups by a single third letter. The pyrimidine groups C and T have {{k0_oct2_C_T}} = {{dec k0_oct2_C_T}}: a deviation of {{res k0_oct2_C_T}}. The purine groups have {{k0_oct2_A_T}} = {{dec k0_oct2_A_T}} for group A and {{k0_oct2_G_T}} = {{dec k0_oct2_G_T}} for group G: a deviation of {{res k0_oct2_A_T}}.",
-              "The values of groups C, T and A are the same as in the pool: groups C and T hold no service codons, and in group A these are two stop codons with zero contribution. Only group G depends on the assignment: its pool sum is {{se_oct2_G_T}} = {{dec se_oct2_G_T}}, and the contribution of ATG moves the deviation from {{res se_oct2_G_T}} to {{res k0_oct2_G_T}}.",
+              "The values of groups C, T and A are the same as in the pool: groups C and T hold no service codons, and in group A these are two stop codons with zero contribution. At Key 0 only group G differs from the pool: its pool sum is {{se_oct2_G_T}} = {{dec se_oct2_G_T}}, and the contribution of ATG moves the deviation from {{res se_oct2_G_T}} to {{res k0_oct2_G_T}}.",
               "After that the deviations of the two purine groups coincide and mirror those of the pyrimidine groups.",
             ],
           },
@@ -6828,13 +7713,13 @@ button.level__seg {
               "Сложим группы Октета II попарно. Если в паре одна пиримидиновая и одна пуриновая группа, отклонения гасятся, и сумма T делится на 37: {{k0_oct2_GT_T}} = {{dec k0_oct2_GT_T}} у Кето и Сильных, {{k0_oct2_AC_T}} = {{dec k0_oct2_AC_T}} у Амино и Слабых. Весь Октет II: {{k0_oct2_ACGT_T}} = {{dec k0_oct2_ACGT_T}}.",
               "У Пуринов и Пиримидинов внутри Октета II обе группы одного типа, и отклонения не гасятся, а удваиваются.",
               "Каждая половина Октета I имеет T = {{se_oct1_GT_T}} = {{dec se_oct1_GT_T}} (шаг {{step octetScale}}). Прибавляя её, получаем полные половины таблицы: {{k0_all_GT_T}} = {{dec k0_all_GT_T}} у Кето и Сильных, {{k0_all_AC_T}} = {{dec k0_all_AC_T}} у Амино и Слабых. Вся таблица: {{k0AllT}} = {{dec k0AllT}}.",
-              "Все эти делимости следуют из двух вещей — зеркальных отклонений в Октете II и делимости Октета I — и отдельными результатами не считаются.",
+              "Все эти делимости следуют из двух вещей — зеркальных отклонений в Октете II и делимости Октета I — и отдельными результатами не считаются. Сами суммы Октета I и Октета II по кодонам, {{se_oct1_ACGT_T}} и {{k0_oct2_ACGT_T}}, раньше приводили Мишич, а также Панов и Филатов (глава {{chapter prior}}).",
             ],
             en: [
               "Add the groups of Octet II in pairs. If a pair has one pyrimidine and one purine group, the deviations cancel and the sum T is divisible by 37: {{k0_oct2_GT_T}} = {{dec k0_oct2_GT_T}} for Keto and Strong, {{k0_oct2_AC_T}} = {{dec k0_oct2_AC_T}} for Amino and Weak. The whole of Octet II: {{k0_oct2_ACGT_T}} = {{dec k0_oct2_ACGT_T}}.",
               "For Purine and Pyrimidine inside Octet II both groups are of the same kind, and the deviations do not cancel but double.",
               "Each half of Octet I has T = {{se_oct1_GT_T}} = {{dec se_oct1_GT_T}} (step {{step octetScale}}). Adding it gives the full halves of the table: {{k0_all_GT_T}} = {{dec k0_all_GT_T}} for Keto and Strong, {{k0_all_AC_T}} = {{dec k0_all_AC_T}} for Amino and Weak. The whole table: {{k0AllT}} = {{dec k0AllT}}.",
-              "All these divisibilities follow from two things — the mirrored deviations in Octet II and the divisibility of Octet I — and are not counted as separate results.",
+              "All these divisibilities follow from two things — the mirrored deviations in Octet II and the divisibility of Octet I — and are not counted as separate results. The sums of Octet I and Octet II over codons themselves, {{se_oct1_ACGT_T}} and {{k0_oct2_ACGT_T}}, were given earlier by Mišić and by Panov and Filatov (chapter {{chapter prior}}).",
             ],
           },
           scene: {
@@ -7012,12 +7897,12 @@ button.level__seg {
             ru: [
               "В пуле служебных кодонов нет. Поэтому вклад клетки TA в разность Кето − Амино равен нулю: стоп-кодоны TAA и TAG в пул не входят, а TAT и TAC — оба тирозин — сокращаются при вычитании. От клетки AT в разности остаётся только ATA (изолейцин, половина Амино), от клетки TG — только TGG (триптофан, половина Кето).",
               "Поэтому разность половин Кето и Амино равна разности двух молекул — триптофана и изолейцина. По нейтронам: {{TrpN}} − {{IleN}} = {{tiN}}. По протонам: {{TrpP}} − {{IleP}} = {{tiP}}.",
-              "Само сведение к одной паре следует из устройства таблицы. Числа {{tiN}} и {{tiP}} — свойства двух молекул.",
+              "Само сведение к одной паре следует из устройства таблицы. Числа {{tiN}} и {{tiP}} — свойства двух молекул. Пару выделяет именно таблица, а не эти числа: среди {{nPairs}} пар аминокислот такие же разности даёт ещё только пара триптофан — лейцин. Лейцин и изолейцин — единственная пара структурных изомеров среди {{nAA}} аминокислот: состав у них одинаковый, а значит, одинаковы и числа протонов и нейтронов.",
             ],
             en: [
               "The pool contains no service codons. So cell TA contributes nothing to the Keto − Amino difference: the stop codons TAA and TAG are not in the pool, and TAT and TAC — both tyrosine — cancel in the subtraction. Of cell AT only ATA remains in the difference (isoleucine, the Amino half); of cell TG only TGG (tryptophan, the Keto half).",
               "So the difference between the Keto and Amino halves equals the difference between two molecules — tryptophan and isoleucine. In neutrons: {{TrpN}} − {{IleN}} = {{tiN}}. In protons: {{TrpP}} − {{IleP}} = {{tiP}}.",
-              "The reduction to a single pair follows from the layout of the table. The numbers {{tiN}} and {{tiP}} are properties of the two molecules.",
+              "The reduction to a single pair follows from the layout of the table. The numbers {{tiN}} and {{tiP}} are properties of the two molecules. It is the table, not these numbers, that singles out the pair: among the {{nPairs}} pairs of amino acids only the tryptophan–leucine pair gives the same differences. Leucine and isoleucine are the only pair of structural isomers among the {{nAA}} amino acids: they have the same composition and hence the same numbers of protons and neutrons.",
             ],
           },
           scene: {
@@ -7356,12 +8241,14 @@ button.level__seg {
             ru: [
               "Можно ли подобрать значения так, чтобы сравнялись все шесть половин? Статья рассматривает семейство назначений с одним параметром t: стоп-кодон получает ({{k1StopP}} + t, {{k1StopN}} + t), ATG — ({{k1StartP}} + t, t). При любом t половины Кето и Амино равны, а Δ одинаково на всех трёх осях.",
               "Подвигайте ползунок. При t = 0 это Key 1. При t = {{famT}} по P и N сравниваются все шесть половин — но суммы всей таблицы, P = {{famAllP}} и N = {{famAllN}}, перестают делиться на 37, и теряется равенство нейтронной суммы с суммой Октета I.",
+              "Дело не в выборе семейства. Все четыре служебных кодона лежат и в Октете II, и в Пуринах, поэтому сумма Октета I, {{se_oct1_ACGT_T}}, и нейтронная сумма Пиримидинов, {{se_all_CT_N}}, от назначения не зависят. Возьмём две разности: нейтронная сумма таблицы минус сумма Октета I (это то же, что нейтроны Октета II минус протоны Октета I) и нейтронная сумма Пиримидинов минус нейтронная сумма Пуринов. При любом назначении они в сумме дают 2 · {{se_all_CT_N}} − {{se_oct1_ACGT_T}} = {{limSum}}. При Key 1 первая разность равна нулю, и Пиримидины тяжелее Пуринов на {{limSum}} нейтронов; при t = {{famT}} — наоборот. Выровнять Пурины и Пиримидины по нейтронам, сохранив равенство с Октетом I, нельзя ни при каком назначении.",
               "Делимость обеих сумм возвращается только при t, кратном 37, а наименьший суммарный вклад служебных кодонов — при t = 0. Так Key 1 совмещает равенство двух осей с делимостью и оставляет третью ось невыровненной.",
               "Это же семейство получается, если вместо делимости потребовать равенства Δ у Пуринов и Пиримидинов; наименьшее назначение тогда — снова Key 1. Совпадение двух путей не является независимым подтверждением: оба опираются на одни и те же свойства пула.",
             ],
             en: [
               "Can the values be chosen so that all six halves become equal? The paper considers a family of assignments with one parameter t: a stop codon gets ({{k1StopP}} + t, {{k1StopN}} + t) and ATG gets ({{k1StartP}} + t, t). For any t the Keto and Amino halves are equal, and Δ is the same on all three axes.",
               "Move the slider. At t = 0 this is Key 1. At t = {{famT}} all six halves become equal in P and N — but the sums of the whole table, P = {{famAllP}} and N = {{famAllN}}, stop being divisible by 37, and the equality of the neutron sum with the sum of Octet I is lost.",
+              "This is not a matter of the family. All four service codons lie both in Octet II and in Purine, so the sum of Octet I, {{se_oct1_ACGT_T}}, and the neutron sum of Pyrimidine, {{se_all_CT_N}}, do not depend on the assignment. Take two differences: the neutron sum of the table minus the sum of Octet I (the same as the neutrons of Octet II minus the protons of Octet I), and the neutron sum of Pyrimidine minus that of Purine. For any assignment they add up to 2 · {{se_all_CT_N}} − {{se_oct1_ACGT_T}} = {{limSum}}. At Key 1 the first difference is zero, and Pyrimidine is heavier than Purine by {{limSum}} neutrons; at t = {{famT}} it is the other way round. No assignment balances Purine and Pyrimidine in neutrons while keeping the equality with Octet I.",
               "Divisibility of both sums returns only when t is a multiple of 37, and the smallest total contribution of the service codons is at t = 0. So Key 1 combines the balance of two axes with divisibility and leaves the third axis unbalanced.",
               "The same family arises if, instead of divisibility, one requires equal Δ for Purine and Pyrimidine; the smallest assignment is then Key 1 again. The agreement of the two routes is not an independent confirmation: both rest on the same properties of the pool.",
             ],
@@ -7775,12 +8662,14 @@ button.level__seg {
               "Долю сравнивают с ориентиром 1/p — столько чисел делилось бы на p при равномерном распределении остатков. Наборов три: значения {{nIndep}} групп без служебных кодонов, все группы при Key 0 и все группы при Key 1. Во всех трёх впереди 37: оно делит {{ps37k_ind}} из {{psm_ind}} значений в первом наборе, {{ps37k_k0}} из {{psm_k0}} при Key 0 и {{ps37k_k1}} из {{psm_k1}} при Key 1 — в {{f2 psr_ind}}, {{f2 psr_k0}} и {{f2 psr_k1}} раза больше ориентира.",
               "Первое место 37 видно уже в первом наборе, где назначений нет вовсе, и при Key 0, где делимость на 37 не задавалась. Оно не создано подбором Key 1.",
               "Это описательный показатель, а не вероятность. У больших простых чисел он меняется крупными шагами, а значения групп связаны сложением и удвоением. В первом наборе следом за 37 идут {{rival1}} и {{rival2}}. Но если убрать повторы вида v, 2v, 4v («нечётные ядра» значений), то при Key 0 число 37 делит {{coresK0}} разных ядер, а {{rival1}} и {{rival2}} — по одному: само число {{rivalCore1}} (Δ групп C и T в Октете II) и {{rivalCore2}} = {{rivalCore2q}} · {{rival2}} (к нему сводятся протонные суммы пиримидиновых групп).",
+              "Для составных модулей картина иная. Все четыре величины Октета I кратны 100 (шаг {{step octet1}}), а его половины и четверти — точные доли (шаг {{step octetScale}}). Поэтому все четыре величины каждой из {{nOct1Groups}} групп Октета I кратны {{oct1Gcd}}. Среднее расстояние до ближайшего кратного по {{nGroups}} группам пула при модуле {{oct1Gcd}} равно {{f2 cmAll25}} — это {{f2 cmAll25Ratio}} от среднего при равномерных остатках; при модуле 37 — {{f2 cmAll37}}, или {{f2 cmAll37Ratio}}. На девяти главных группах соотношение обратное: {{f2 cmNine25}} при {{oct1Gcd}} и {{f2 cmNine37}} при 37, то есть {{f2 cmNine25Ratio}} и {{f2 cmNine37Ratio}} от среднего при равномерных остатках. Сравнение со случайными кодами при переборе модулей — на шаге {{step mcModulus}}.",
             ],
             en: [
               "The number 37 comes from earlier work. Does it stand out among other primes? The paper scans all {{nPrimes}} primes up to {{primeLimit}} and counts, for each, the share of distinct values of the group sums that it divides. Equal values are counted once.",
               "The share is compared with the benchmark 1/p — the share of numbers divisible by p if remainders were spread evenly. There are three sets: the values of the {{nIndep}} groups without service codons, all groups at Key 0, and all groups at Key 1. In all three 37 comes first: it divides {{ps37k_ind}} of {{psm_ind}} values in the first set, {{ps37k_k0}} of {{psm_k0}} at Key 0 and {{ps37k_k1}} of {{psm_k1}} at Key 1 — {{f2 psr_ind}}, {{f2 psr_k0}} and {{f2 psr_k1}} times the benchmark.",
               "The lead of 37 is already there in the first set, which involves no assignments at all, and at Key 0, where divisibility by 37 was not imposed. It is not produced by the choice of Key 1.",
               "This is a descriptive measure, not a probability. For large primes it moves in coarse steps, and the values of the groups are linked by addition and doubling. In the first set {{rival1}} and {{rival2}} come next after 37. But once repeats of the form v, 2v, 4v are removed (the “odd cores” of the values), at Key 0 the number 37 divides {{coresK0}} different cores, while {{rival1}} and {{rival2}} divide one each: the number {{rivalCore1}} itself (Δ of groups C and T in Octet II) and {{rivalCore2}} = {{rivalCore2q}} · {{rival2}} (to which the proton sums of the pyrimidine groups reduce).",
+              "Composite moduli give a different picture. All four quantities of Octet I are multiples of 100 (step {{step octet1}}), and its halves and quarters are exact shares (step {{step octetScale}}). So all four quantities of each of the {{nOct1Groups}} groups of Octet I are multiples of {{oct1Gcd}}. The mean distance to the nearest multiple over the {{nGroups}} groups of the pool is {{f2 cmAll25}} for the modulus {{oct1Gcd}} — {{f2 cmAll25Ratio}} of the mean for evenly spread remainders — and {{f2 cmAll37}}, or {{f2 cmAll37Ratio}}, for 37. Over the nine main groups the relation is reversed: {{f2 cmNine25}} for {{oct1Gcd}} and {{f2 cmNine37}} for 37, that is, {{f2 cmNine25Ratio}} and {{f2 cmNine37Ratio}} of the mean for evenly spread remainders. The comparison with random codes over a scan of moduli is at step {{step mcModulus}}.",
             ],
           },
           scene: { cell: "T", sets: "service", readout: "primeBars", panel: "all" },
@@ -7795,13 +8684,15 @@ button.level__seg {
             ru: [
               "Аминокислоты в статье считаются как свободные нейтральные молекулы. В белке аминокислота теряет молекулу воды: в остатке на {{waterP}} протонов и {{waterN}} нейтронов меньше. Переключите представление над таблицей — числа в клетках изменятся.",
               "Такая замена сдвигает числа всех аминокислот на одну и ту же величину. Разности сохраняются, если в сравниваемых суммах поровну слагаемых. Разность триптофана и изолейцина остаётся {{tiN}} и {{tiP}}; разности половин Кето и Амино — тоже, потому что в каждой половине пула по {{ketoCount}} кодонов.",
-              "Абсолютные суммы меняются. Нейтронная сумма пула становится {{repPoolN}} = {{dec repPoolN}}, протонная — {{repPoolP}} = {{dec repPoolP}}. Нейтронные суммы Кето и Амино равны {{repKetoN}} и {{repAminoN}}: разность прежняя, но ни одна из них больше не кратна 37. Разрыв между суммой Октета I и нейтронной суммой пула — {{repDeficit}} вместо {{deficit}}.",
+              "Абсолютные суммы меняются. Нейтронная сумма пула становится {{repPoolN}} = {{dec repPoolN}}, протонная — {{repPoolP}} = {{dec repPoolP}}. Нейтронные суммы Кето и Амино равны {{repKetoN}} и {{repAminoN}}: разность прежняя, но ни одна из них больше не кратна 37. Так со всеми группами пула: из {{repDivFree}} их величин, кратных 37, кратной не остаётся ни одна.",
+              "Разрыв между суммой Октета I и нейтронной суммой пула — {{repDeficit}} вместо {{deficit}}. Закрыть его служебными кодонами, сохранив равенство Кето и Амино, уже нельзя: чтобы половины сравнялись, Амино должна получить на {{repBalanceLeast}} нейтронов больше, чем Кето, а это больше всего разрыва. Так при любых неотрицательных значениях служебных кодонов.",
               "Цвиттер-ион — форма молекулы с перенесённым внутри неё протоном — состоит из тех же атомов, поэтому его числа совпадают с исходными. Итог: абсолютные делимости относятся к принятому представлению. Устойчивы разности между группами с равным числом кодонов, и только при одинаковом сдвиге для всех аминокислот.",
             ],
             en: [
               "The paper counts amino acids as free neutral molecules. In a protein an amino acid loses a molecule of water: a residue has {{waterP}} protons and {{waterN}} neutrons fewer. Switch the representation above the table — the numbers in the cells change.",
               "This replacement shifts the numbers of all amino acids by the same amount. Differences are preserved when the sums being compared have equally many terms. The difference of tryptophan and isoleucine stays {{tiN}} and {{tiP}}; so do the differences of the Keto and Amino halves, because each half of the pool has {{ketoCount}} codons.",
-              "Absolute sums change. The neutron sum of the pool becomes {{repPoolN}} = {{dec repPoolN}}, the proton sum {{repPoolP}} = {{dec repPoolP}}. The neutron sums of Keto and Amino are {{repKetoN}} and {{repAminoN}}: the difference is the same, but neither is a multiple of 37 any more. The gap between the sum of Octet I and the neutron sum of the pool is {{repDeficit}} instead of {{deficit}}.",
+              "Absolute sums change. The neutron sum of the pool becomes {{repPoolN}} = {{dec repPoolN}}, the proton sum {{repPoolP}} = {{dec repPoolP}}. The neutron sums of Keto and Amino are {{repKetoN}} and {{repAminoN}}: the difference is the same, but neither is a multiple of 37 any more. So it is with all groups of the pool: of their {{repDivFree}} values that are multiples of 37, none stays one.",
+              "The gap between the sum of Octet I and the neutron sum of the pool is {{repDeficit}} instead of {{deficit}}. It can no longer be closed by the service codons while keeping Keto and Amino equal: for the halves to be equal, Amino must receive {{repBalanceLeast}} neutrons more than Keto, which is more than the whole gap. This holds for any non-negative values of the service codons.",
               "A zwitterion — the form of the molecule with a proton moved inside it — consists of the same atoms, so its numbers coincide with the original ones. In sum: the absolute divisibilities belong to the adopted representation. What is stable are differences between groups with equal numbers of codons, and only under the same shift for all amino acids.",
             ],
           },
@@ -7879,14 +8770,14 @@ button.level__seg {
           body: {
             ru: [
               "Первая сводка — число точных попаданий. Возьмём девять главных групп пула: весь пул, шесть половин по третьей букве и два октета. У каждой четыре величины, всего {{mcS2Total}}. В стандартном коде на 37 делятся {{mcS2Obs}} из них; в случайных кодах в среднем — {{f2 mcS2Mean}}.",
-              "Из миллиона случайных кодов не меньше {{mcS2Obs}} делимостей набрали {{mcS2Tail}}: примерно один код из {{big mcS2OneIn}}.",
+              "Из миллиона случайных кодов не меньше {{mcS2Obs}} делимостей набрали {{mcS2Tail}}: примерно один код из {{big mcS2OneIn}}. Модуль 37 здесь задан заранее, и его выбор в этой оценке не учтён; поправка — на шаге {{step mcModulus}}.",
               "{{mcS2Obs}} делимостей — это не {{mcS2Obs}} независимых событий. Величины связаны: T = P + N, Δ = P − N, суммы близнецов равны, суммы частей дают целое. С учётом этих связей они сводятся к делимости пяти величин: нейтронной суммы пула, нейтронной суммы Кето, протонной суммы Амино, Δ Пиримидинов и нуклонной суммы Октета I. Но те же связи действуют и в каждом случайном коде, поэтому сравнение их уже учитывает.",
               "Ещё одна сводка проверяет одно составное событие: кратны 37 сразу и нейтронная сумма пула, и нуклонная сумма Октета I. Среди миллиона случайных кодов так вышло {{mcS1Tail}} раз.",
               "Расчёт можно повторить прямо здесь, кнопками под таблицей. Генератор случайных чисел и его начальное значение те же, что в статье, поэтому полный расчёт идёт по тем же случайным кодам и сверяется с опубликованными счётчиками.",
             ],
             en: [
               "The first summary is the number of exact hits. Take the nine main groups of the pool: the whole pool, the six halves by third letter and the two octets. Each has four quantities, {{mcS2Total}} in all. In the standard code {{mcS2Obs}} of them are divisible by 37; in random codes the average is {{f2 mcS2Mean}}.",
-              "Of a million random codes, {{mcS2Tail}} reached at least {{mcS2Obs}} divisibilities: about one code in {{big mcS2OneIn}}.",
+              "Of a million random codes, {{mcS2Tail}} reached at least {{mcS2Obs}} divisibilities: about one code in {{big mcS2OneIn}}. The modulus 37 is set in advance here, and this estimate does not account for its choice; the correction is at step {{step mcModulus}}.",
               "{{mcS2Obs}} divisibilities are not {{mcS2Obs}} independent events. The quantities are linked: T = P + N, Δ = P − N, twin groups have equal sums, and the sums of parts give the whole. Taking these links into account, they reduce to the divisibility of five quantities: the neutron sum of the pool, the neutron sum of Keto, the proton sum of Amino, Δ of Pyrimidine and the nucleon sum of Octet I. But the same links hold in every random code, so the comparison already accounts for them.",
               "One more summary tests a single compound event: both the neutron sum of the pool and the nucleon sum of Octet I are multiples of 37. Among a million random codes this happened {{mcS1Tail}} times.",
               "The calculation can be repeated right here, with the buttons below the table. The random number generator and its seed are the same as in the paper, so a full run goes through the same random codes and is checked against the published counts.",
@@ -7932,13 +8823,13 @@ button.level__seg {
           body: {
             ru: [
               "Счёт точных попаданий не замечает сумм, которые стоят рядом с делением — на единицу или две в стороне. Третья сводка измеряет близость. Для каждой из {{nGroups}} групп пула и каждой из четырёх величин берём расстояние до ближайшего числа, кратного 37 (от 0 до 18), и усредняем все {{mcDistCount}} расстояния.",
-              "У стандартного кода среднее расстояние {{f2 mcS4Obs}}, у случайных кодов — {{f2 mcS4Mean}}. Случайных кодов, которые оказались так же близко или ближе, — {{mcS4Tail}} из миллиона.",
+              "У стандартного кода среднее расстояние {{f2 mcS4Obs}}, у случайных кодов — {{f2 mcS4Mean}}. Случайных кодов, которые оказались так же близко или ближе, — {{mcS4Tail}} из миллиона. Поправка на выбор модуля и здесь — на шаге {{step mcModulus}}.",
               "Может быть, всё дело в точных попаданиях, которые входят в среднее нулями? Дополнительная проверка, сделанная после основных, убирает нулевые расстояния и усредняет остальные: {{f2 mcPosObs}} у стандартного кода против {{f2 mcPosMean}} у случайных. Случайных кодов, у которых это среднее не больше, — {{mcPosTail}} из миллиона. Значит, и те суммы, которые на 37 не делятся, стоят в среднем ближе к делениям, чем обычно.",
               "Число делимостей и среднее расстояние связаны между собой: точные попадания входят в среднее с нулевым расстоянием. Это разные стороны одной структуры, а не независимые подтверждения.",
             ],
             en: [
               "Counting exact hits misses the sums that sit next to a mark — one or two units away. The third summary measures closeness. For each of the {{nGroups}} groups of the pool and each of the four quantities take the distance to the nearest multiple of 37 (from 0 to 18), and average all {{mcDistCount}} distances.",
-              "The mean distance is {{f2 mcS4Obs}} for the standard code and {{f2 mcS4Mean}} for random codes. {{mcS4Tail}} codes in a million came as close or closer.",
+              "The mean distance is {{f2 mcS4Obs}} for the standard code and {{f2 mcS4Mean}} for random codes. {{mcS4Tail}} codes in a million came as close or closer. The correction for the choice of modulus is again at step {{step mcModulus}}.",
               "Could it all be due to the exact hits, which enter the mean as zeros? An additional check, made after the main ones, drops the zero distances and averages the rest: {{f2 mcPosObs}} for the standard code against {{f2 mcPosMean}} for random ones. {{mcPosTail}} codes in a million were no farther from the marks. So the sums that are not divisible by 37 also lie, on average, closer to the marks than usual.",
               "The number of divisibilities and the mean distance are related: exact hits enter the mean with zero distance. These are different sides of one structure, not independent confirmations.",
             ],
@@ -7950,50 +8841,153 @@ button.level__seg {
         {
           id: "12-5",
           key: "mcMet",
-          level: "key0",
-          levelSwitch: true,
-          kind: { ru: "статистическое сравнение: дополнительные модели", en: "statistical comparison: additional models" },
-          title: {
-            ru: "Метионин на месте, служебные кодоны в счёте",
-            en: "Methionine in place, service codons counted",
-          },
+          level: "pool",
+          kind: { ru: "статистическое сравнение: дополнительная модель", en: "statistical comparison: an additional model" },
+          title: { ru: "Метионин на своём месте", en: "Methionine in its place" },
           body: {
             ru: [
-              "В основной модели вместе с ATG из пула выпадает случайная аминокислота. Дополнительная модель закрепляет метионин за ATG и переставляет остальные {{nAAinPool}} аминокислот. Результат почти тот же: случайных кодов с не меньшим числом делимостей — {{mcMetS2Tail}} из миллиона, так же близких к делениям — {{mcMetS4Tail}}.",
-              "Что будет, если вернуть служебные кодоны в счёт? При Key 0 стоп-кодоны дают ноль, а ATG считается как та аминокислота, которая досталась его блоку. Среднее расстояние у стандартного кода {{f2 mcS4aObs}}, у случайных — {{f2 mcS4aMean}}; так же близких случайных кодов — {{mcS4aTail}} из миллиона.",
-              "При Key 1 сравнение устроено строже. Для каждого случайного кода заново выводится его собственное наименьшее назначение — по тем же условиям равенства и делимости. Поэтому делимости, которые создаёт сама процедура, появляются и в случайных кодах. Среднее расстояние {{f2 mcS4bObs}} против {{f2 mcS4bMean}}; так же близок примерно один случайный код из {{mcS4bOneIn}}.",
-              "Отличие от случайных кодов сильнее всего в пуле без служебных кодонов. После повторного вывода Key 1 оно заметно слабее.",
+              "В основной модели вместе с ATG из пула выпадает та аминокислота, которая попала в его блок, — у каждого случайного кода своя. Поэтому набор аминокислот в пуле меняется от кода к коду.",
+              "Дополнительная модель закрепляет метионин за ATG и переставляет между остальными блоками только {{nAAinPool}} других аминокислот. Набор аминокислот в пуле тогда такой же, как у стандартного кода.",
+              "Результат почти тот же. Не меньше делимостей — у {{mcMetS2Tail}} случайных кодов из миллиона, так же близки к делениям — {{mcMetS4Tail}}, а без учёта точных попаданий — {{mcMetPosTail}}. Нетипичность сохраняется и при закреплённом наборе аминокислот пула.",
             ],
             en: [
-              "In the main model a random amino acid drops out of the pool together with ATG. An additional model fixes methionine at ATG and permutes the other {{nAAinPool}} amino acids. The result is almost the same: {{mcMetS2Tail}} codes in a million reach as many divisibilities, and {{mcMetS4Tail}} are as close to the marks.",
-              "What if the service codons are counted again? At Key 0 stop codons give zero, and ATG counts as the amino acid that landed in its block. The mean distance is {{f2 mcS4aObs}} for the standard code and {{f2 mcS4aMean}} for random codes; {{mcS4aTail}} codes in a million are as close.",
-              "At Key 1 the comparison is stricter. For every random code its own smallest assignment is derived anew — by the same conditions of balance and divisibility. So the divisibilities produced by the procedure itself appear in random codes too. The mean distance is {{f2 mcS4bObs}} against {{f2 mcS4bMean}}; about one random code in {{mcS4bOneIn}} is as close.",
-              "The difference from random codes is strongest in the pool without service codons. After Key 1 is rederived it is clearly weaker.",
+              "In the main model the amino acid that lands in the block of ATG drops out of the pool together with ATG — a different one in each random code. So the set of amino acids in the pool changes from code to code.",
+              "An additional model fixes methionine at ATG and permutes only the other {{nAAinPool}} amino acids among the remaining blocks. The set of amino acids in the pool is then the same as in the standard code.",
+              "The result is almost the same. {{mcMetS2Tail}} random codes in a million reach as many divisibilities, {{mcMetS4Tail}} are as close to the marks, and {{mcMetPosTail}} are as close when exact hits are left out. The atypicality persists when the set of amino acids of the pool is fixed.",
             ],
           },
           scene: {
-            cell: "N", sets: "service", readout: "mcRun", stats: ["S4a", "S4b"], met: ["S2", "S4sense"], hist: "S4b",
-            panel: "all",
+            cell: "N", sets: "pool", readout: "mcRun", stats: ["S2", "S4sense", "S4pos"], met: ["S2", "S4sense", "S4pos"],
+            hist: "S2", panel: "all",
           },
         },
         {
           id: "12-6",
+          key: "mcWeights",
+          level: "pool",
+          kind: {
+            ru: "статистическое сравнение: проверка, сделанная после основных",
+            en: "statistical comparison: a check made after the main ones",
+          },
+          title: { ru: "Повторяющиеся группы — один раз", en: "Repeated groups counted once" },
+          body: {
+            ru: [
+              "Некоторые группы повторяют друг друга по составу. Группы-близнецы дают одинаковые величины, как и группы C и T во всём коде и в Октете II. Шесть половин Октета I совпадают между собой, четыре его четверти — тоже, и их величины — точные доли величин всего октета. Пиримидины объединяют группы C и T, поэтому их величины ровно вдвое больше — во всём коде и в Октете II. Эти совпадения задаёт устройство таблицы, и они есть в каждом случайном коде. Но в сводках одно и то же соотношение учитывается по нескольку раз.",
+              "Дополнительная проверка учитывает такие группы один раз — по двум правилам. По первому один раз считаются группы одинакового состава: из {{nGroups}} групп остаются {{wGroups}}, а из девяти главных — {{wS2Groups}}. Из их {{wS2Values}} величин у стандартного кода на 37 делятся {{wS2Obs}}. По второму правилу один раз считаются и группы пропорционального состава: остаются {{wClasses}} групп, и из пропорциональных берётся либо наибольшая, либо наименьшая. Для числа делимостей второе правило ничего не меняет.",
+              "Не меньше {{wS2Obs}} делимостей набрали {{wS2Tail}} случайных кодов из миллиона. Не дальше от делений, чем стандартный код, оказались {{wSenseTail}} по первому правилу, {{wSenseMaxTail}} и {{wSenseMinTail}} по второму — с наибольшей и с наименьшей группой. Без учёта точных попаданий — {{wPosTail}}, {{wPosMaxTail}} и {{wPosMinTail}}. При закреплённом метионине числа того же порядка.",
+              "Нетипичность сохраняется и при однократном учёте повторяющихся групп. Другие схемы весов не проверялись. Эти сводки считаются на тех же случайных кодах, что и основные, поэтому полный расчёт в браузере сверяет с опубликованными и их счётчики.",
+            ],
+            en: [
+              "Some groups repeat one another in composition. Twin groups give equal values, and so do groups C and T in the whole code and in Octet II. The six halves of Octet I coincide with one another, and so do its four quarters; their values are exact shares of the values of the whole octet. Pyrimidine joins groups C and T, so its values are exactly twice theirs — in the whole code and in Octet II. These coincidences are set by the layout of the table and hold in every random code. But in the summaries one and the same relation is counted several times.",
+              "An additional check counts such groups once — by two rules. Under the first, groups of identical composition are counted once: {{wGroups}} of the {{nGroups}} groups remain, and {{wS2Groups}} of the nine main ones. Of their {{wS2Values}} values, {{wS2Obs}} are divisible by 37 in the standard code. Under the second rule, groups of proportional composition are counted once as well: {{wClasses}} groups remain, and of proportional groups either the largest or the smallest is taken. For the number of divisibilities the second rule changes nothing.",
+              "{{wS2Tail}} random codes in a million reached at least {{wS2Obs}} divisibilities. No farther from the marks than the standard code were {{wSenseTail}} under the first rule, and {{wSenseMaxTail}} and {{wSenseMinTail}} under the second — with the largest and with the smallest group. With exact hits left out: {{wPosTail}}, {{wPosMaxTail}} and {{wPosMinTail}}. With methionine fixed, the numbers are of the same order.",
+              "The atypicality persists when repeated groups are counted once. Other weighting schemes were not examined. These summaries are computed on the same random codes as the main ones, so a full run in the browser checks their counts against the published ones too.",
+            ],
+          },
+          scene: {
+            cell: "N", sets: "pool", readout: "mcRun",
+            stats: ["wS2", "wSense", "wPos", "wSenseMax", "wPosMax", "wSenseMin", "wPosMin"], panel: "all",
+          },
+        },
+        {
+          id: "12-7",
+          key: "mcModulus",
+          level: "pool",
+          kind: {
+            ru: "статистическое сравнение: проверка, сделанная после основных",
+            en: "statistical comparison: a check made after the main ones",
+          },
+          title: { ru: "Поправка на выбор модуля", en: "Correcting for the choice of modulus" },
+          body: {
+            ru: [
+              "Модуль 37 задан заранее, и оценки предыдущих шагов его выбора не учитывают. Дополнительная проверка модуль не закрепляет: в сводках числа делимостей и среднего расстояния число 37 заменяется каждым модулем от 2 до {{scanMax}}.",
+              "При каждом модуле можно посчитать, какая доля кодов выглядит не менее необычно, чем данный код. Лучший модуль кода — тот, при котором эта доля наименьшая. Его находят у каждого кода — и у стандартного, и у каждого случайного. Поправленная оценка считает случайные коды, которые при своём лучшем модуле выглядят не менее необычно, чем стандартный код при своём.",
+              "По числу делимостей лучшим модулем стандартного кода остаётся 37; с поправкой не слабее него {{scanS2Corr}} случайных кодов из миллиона. По среднему расстоянию лучшим оказывается {{scanSenseBest}}: все четыре величины {{nOct1Groups}} групп Октета I кратны {{scanSenseBest}} (шаг {{step modControl}}). С поправкой не слабее — {{scanSenseCorr}} из миллиона. Обе оценки — около трёх тысячных.",
+              "При модулях от 2 до {{scanMid}} поправленные результаты — {{scanS2Corr100}} и {{scanSenseCorr100}} из миллиона, при простых модулях до {{scanPrimeMax}} — {{scanS2CorrPrime}} и {{scanSenseCorrPrime}}; при закреплённом метионине — того же порядка. Поправка учитывает только выбор модуля, но не выбор групп, пула, представления молекул и самих сводок.",
+              "Этот расчёт страница не повторяет: каждый из миллиона кодов пришлось бы проверить при каждом модуле, и всё это дважды. Страница пересчитывает значения сводок стандартного кода при каждом модуле и сверяет с опубликованной таблицей значения при 37 и при лучшем модуле.",
+            ],
+            en: [
+              "The modulus 37 is set in advance, and the estimates of the previous steps do not account for its choice. An additional check does not fix the modulus: in the summaries of the number of divisibilities and of the mean distance, 37 is replaced by every modulus from 2 to {{scanMax}}.",
+              "For each modulus one can count what share of codes looks at least as unusual as a given code. The best modulus of a code is the one with the smallest share. It is found for every code — the standard one and each random one. The corrected estimate counts the random codes that, under their own best modulus, look at least as unusual as the standard code under its own.",
+              "By the number of divisibilities the best modulus of the standard code is still 37; with the correction, {{scanS2Corr}} random codes in a million are no weaker. By the mean distance the best one is {{scanSenseBest}}: all four quantities of the {{nOct1Groups}} groups of Octet I are multiples of {{scanSenseBest}} (step {{step modControl}}). With the correction, {{scanSenseCorr}} in a million are no weaker. Both estimates are about three in a thousand.",
+              "With moduli from 2 to {{scanMid}} the corrected results are {{scanS2Corr100}} and {{scanSenseCorr100}} in a million; with prime moduli up to {{scanPrimeMax}}, {{scanS2CorrPrime}} and {{scanSenseCorrPrime}}; with methionine fixed, of the same order. The correction accounts only for the choice of modulus, not for the choice of groups, pool, molecular representation or the summaries themselves.",
+              "The page does not repeat this calculation: every one of the million codes would have to be checked under every modulus, and all of it twice. The page recomputes the values of the standard code's summaries under every modulus and checks those at 37 and at the best modulus against the published table.",
+            ],
+          },
+          scene: { cell: "T", sets: "octet", readout: "mcModulus", panel: "all" },
+        },
+        {
+          id: "12-8",
+          key: "mcKeys",
+          level: "key0",
+          levelSwitch: true,
+          kind: { ru: "статистическое сравнение: полная таблица", en: "statistical comparison: the full table" },
+          title: { ru: "Служебные кодоны в счёте", en: "Service codons counted" },
+          body: {
+            ru: [
+              "Что будет, если вернуть служебные кодоны в счёт? При Key 0 стоп-кодоны дают ноль, а ATG считается как та аминокислота, которая досталась его блоку. Среднее расстояние у стандартного кода {{f2 mcS4aObs}}, у случайных — {{f2 mcS4aMean}}; так же близких случайных кодов — {{mcS4aTail}} из миллиона.",
+              "При Key 1 сравнение устроено строже. Для каждого случайного кода заново выводится его собственное наименьшее назначение — по тем же условиям равенства и делимости. Поэтому делимости, которые создаёт сама процедура, появляются и в случайных кодах. Среднее расстояние {{f2 mcS4bObs}} против {{f2 mcS4bMean}}; так же близок примерно один случайный код из {{mcS4bOneIn}}.",
+              "Такое назначение находится у каждого случайного кода. Стоп-кодоны и ATG остаются на своих местах, по два в каждой половине. Если прибавить по единице каждому из них, половины останутся равными, а сумма таблицы вырастет на {{k1Coef}} (глава {{chapter key1}}). Числа {{k1Coef}} и 37 взаимно просты, поэтому такими шагами достигается любой остаток от деления на 37, и наименьшее неотрицательное назначение есть всегда. Ни один код не отброшен. У некоторых таблиц NCBI служебные кодоны расположены иначе, и совместного решения нет (глава {{chapter ncbi}}).",
+              "Отличие от случайных кодов сильнее всего в пуле без служебных кодонов. После повторного вывода Key 1 оно заметно слабее.",
+            ],
+            en: [
+              "What if the service codons are counted again? At Key 0 stop codons give zero, and ATG counts as the amino acid that landed in its block. The mean distance is {{f2 mcS4aObs}} for the standard code and {{f2 mcS4aMean}} for random codes; {{mcS4aTail}} codes in a million are as close.",
+              "At Key 1 the comparison is stricter. For every random code its own smallest assignment is derived anew — by the same conditions of balance and divisibility. So the divisibilities produced by the procedure itself appear in random codes too. The mean distance is {{f2 mcS4bObs}} against {{f2 mcS4bMean}}; about one random code in {{mcS4bOneIn}} is as close.",
+              "Such an assignment exists for every random code. The stop codons and ATG keep their places, two in each half. Adding one unit to each of them keeps the halves equal and raises the sum of the table by {{k1Coef}} (chapter {{chapter key1}}). The numbers {{k1Coef}} and 37 are coprime, so such steps reach any remainder on division by 37, and the smallest non-negative assignment always exists. No code is discarded. In some NCBI tables the service codons are placed differently, and there is no joint solution (chapter {{chapter ncbi}}).",
+              "The difference from random codes is strongest in the pool without service codons. After Key 1 is rederived it is clearly weaker.",
+            ],
+          },
+          scene: {
+            cell: "N", sets: "service", readout: "mcRun", stats: ["S4a", "S4b"], hist: "S4b", panel: "all",
+          },
+        },
+        {
+          id: "12-9",
+          key: "mcEqual",
+          level: "pool",
+          kind: {
+            ru: "статистическое сравнение: проверка, сделанная после основных",
+            en: "statistical comparison: a check made after the main ones",
+          },
+          title: { ru: "Перестановки внутри одного размера", en: "Permutations within one size" },
+          body: {
+            ru: [
+              "Ещё одна проверка сужает перестановки. Метионин закреплён за ATG, а каждая другая аминокислота может перейти только в блок того же размера: двухкодоновая — в двухкодоновый, шестикодоновая — в шестикодоновый. Изолейцин и триптофан остаются на месте: других аминокислот с блоками того же размера нет.",
+              "Групповые суммы тогда зависят лишь от двух выборов: какие {{eqTwoCT}} из {{eqTwo}} двухкодоновых аминокислот займут блоки с третьей буквой C или T и какая из {{eqSix}} шестикодоновых займёт блок серина. Остальные перестановки сумм не меняют. Поэтому все перестановки делятся на {{eqClasses}} равновероятных класса, по {{big eqPerClass}} в каждом, и вероятности считаются точно — перебором классов, без случайных чисел. Страница перебирает их сама и сверяет с опубликованной таблицей.",
+              "Во всех классах одинаковы протонная и нейтронная суммы всего пула, разности Кето и Амино, назначение Key 1 и нуклонная сумма Октета I: в Октет I входят по четыре кодона каждой аминокислоты с четырьмя или шестью кодонами. Значит, при любой такой перестановке сохраняется и равенство нейтронной суммы таблицы при Key 1 с суммой Октета I. Из {{eqS2Values}} величин девяти главных групп постоянны {{eqS2Const}}, в том числе {{eqS2ConstDiv}} из {{eqS2Div}} делимостей стандартного кода. Число делимостей в классах — {{eqS2Min}}, {{mcS2Obs}} или {{eqS2Max}}.",
+              "Не слабее стандартного кода оказываются {{eqS2Tail}} из {{eqClasses}} классов по числу делимостей, {{eqSenseTail}} — по среднему расстоянию и {{eqPosTail}} — по среднему без точных попаданий. По группам без служебных кодонов, при Key 0 и при Key 1 — {{eqS3Tail}}, {{eqKey0Tail}} и {{eqKey1Tail}}; составное событие выполняется во всех классах. При таких перестановках стандартный код не выделяется ни по одной сводке.",
+              "Обе модели с закреплённым метионином различаются лишь одним: разрешены ли перестановки между блоками разного размера, которые меняют число кодонов у аминокислот. Значит, редкость, найденная на предыдущих шагах, зависит от таких перестановок.",
+            ],
+            en: [
+              "One more check narrows the permutations. Methionine is fixed at ATG, and every other amino acid may move only to a block of the same size: a two-codon one to a two-codon block, a six-codon one to a six-codon block. Isoleucine and tryptophan stay in place: no other amino acid has a block of the same size.",
+              "The group sums then depend on just two choices: which {{eqTwoCT}} of the {{eqTwo}} two-codon amino acids take the blocks with third letter C or T, and which of the {{eqSix}} six-codon ones takes the block of serine. The other permutations do not change the sums. So all permutations fall into {{eqClasses}} equally likely classes of {{big eqPerClass}} each, and the probabilities are computed exactly — by going through the classes, without random numbers. The page goes through them itself and checks the result against the published table.",
+              "In all classes the proton and neutron sums of the entire pool, the Keto and Amino differences, the assignment Key 1 and the nucleon sum of Octet I are the same: Octet I holds four codons of every amino acid with four or six codons. Hence under any such permutation the neutron sum of the table at Key 1 still equals the sum of Octet I. Of the {{eqS2Values}} values of the nine main groups, {{eqS2Const}} are constant, including {{eqS2ConstDiv}} of the {{eqS2Div}} divisibilities of the standard code. The number of divisibilities in the classes is {{eqS2Min}}, {{mcS2Obs}} or {{eqS2Max}}.",
+              "No weaker than the standard code are {{eqS2Tail}} of the {{eqClasses}} classes by the number of divisibilities, {{eqSenseTail}} by the mean distance and {{eqPosTail}} by the mean without exact hits. By the groups without service codons, at Key 0 and at Key 1: {{eqS3Tail}}, {{eqKey0Tail}} and {{eqKey1Tail}}; the compound event holds in all classes. Under such permutations the standard code does not stand out by any summary.",
+              "The two models with methionine fixed differ in one thing only: whether permutations between blocks of different sizes, which change the number of codons of the amino acids, are allowed. So the rarity found in the previous steps depends on such permutations.",
+            ],
+          },
+          scene: { cell: "N", sets: "pool", readout: "eqSize", panel: "all" },
+        },
+        {
+          id: "12-10",
           key: "mcLimits",
           level: "pool",
           kind: { ru: "границы вывода", en: "limits of the result" },
           title: { ru: "Что значат эти оценки", en: "What these estimates mean" },
           body: {
             ru: [
-              "Все оценки — номинальные: каждая относится к одной сводке. Поправка на то, что сводок несколько, не делалась. Перемножать оценки нельзя — сводки зависят друг от друга.",
-              "Число 37 взято из прежних работ, но сами сводки выбраны после изучения наблюдаемой структуры. Анализ не был объявлен заранее и носит исследовательский характер.",
-              "Оценки относятся к одной модели: блоки стандартного кода закреплены, реальные аминокислоты переставляются между ними. Они не оценивают вероятность возникновения природного кода и не указывают на биологический механизм.",
-              "Расчёты статьи повторены независимой программой с другим начальным значением генератора: наблюдаемые значения совпадают точно, оценки — в пределах ожидаемой погрешности. Расчёт на этой странице — ещё одна независимая реализация; при том же начальном значении полный расчёт сверяется с опубликованными счётчиками.",
+              "При перестановках между всеми блоками стандартный код выделяется прежде всего свойствами пула: точных делимостей больше, а среднее расстояние до кратных 37 меньше, чем обычно у случайных кодов. Это сохраняется при закреплённом метионине, при однократном учёте повторяющихся групп и с поправкой на выбор модуля. При перестановках только внутри одного размера блоков стандартный код не выделяется.",
+              "Все оценки, кроме поправленных на выбор модуля, номинальные: каждая относится к одной сводке, а другой поправки на то, что сводок и проверок несколько, не делалось. Перемножать оценки нельзя — сводки зависят друг от друга.",
+              "Число 37 взято из прежних работ, но эти работы нашли его на самом стандартном коде. Сами сводки выбраны после изучения наблюдаемой структуры. Анализ не был объявлен заранее и носит исследовательский характер.",
+              "Оценки относятся к рассмотренным моделям: блоки стандартного кода закреплены, реальные аминокислоты переставляются между ними. Они не оценивают вероятность возникновения природного кода и не указывают на биологический механизм.",
+              "Расчёты статьи повторены независимыми программами: наблюдаемые значения совпадают точно, а оценки Монте-Карло при другом начальном значении генератора — в пределах ожидаемой погрешности. Расчёт на этой странице — ещё одна независимая реализация: при том же начальном значении полный расчёт сверяется с опубликованными счётчиками, а перебор классов одного размера — с опубликованной таблицей.",
             ],
             en: [
-              "All estimates are nominal: each refers to a single summary. No correction was made for there being several summaries. The estimates must not be multiplied — the summaries depend on one another.",
-              "The number 37 comes from earlier work, but the summaries themselves were chosen after the observed structure had been studied. The analysis was not announced in advance and is exploratory.",
-              "The estimates refer to one model: the blocks of the standard code are fixed, and the real amino acids are permuted among them. They do not estimate the probability that the natural code arose, and they do not point to a biological mechanism.",
-              "The calculations of the paper were repeated by an independent program with a different seed: the observed values agree exactly, the estimates within the expected error. The calculation on this page is one more independent implementation; with the same seed a full run is checked against the published counts.",
+              "With permutations among all blocks, the standard code stands out above all by the properties of the pool: there are more exact divisibilities, and the mean distance to multiples of 37 is smaller than is usual for random codes. This persists with methionine fixed, with repeated groups counted once and with the correction for the choice of modulus. With permutations only within one block size, the standard code does not stand out.",
+              "All estimates except those corrected for the choice of modulus are nominal: each refers to a single summary, and no other correction was made for there being several summaries and checks. The estimates must not be multiplied — the summaries depend on one another.",
+              "The number 37 comes from earlier work, but that work found it in the standard code itself. The summaries themselves were chosen after the observed structure had been studied. The analysis was not announced in advance and is exploratory.",
+              "The estimates refer to the models considered: the blocks of the standard code are fixed, and the real amino acids are permuted among them. They do not estimate the probability that the natural code arose, and they do not point to a biological mechanism.",
+              "The calculations of the paper were repeated by independent programs: the observed values agree exactly, and the Monte Carlo estimates with a different seed agree within the expected error. The calculation on this page is one more independent implementation: with the same seed a full run is checked against the published counts, and the count of the equal-size classes against the published table.",
             ],
           },
           scene: { cell: "N", sets: "pool", readout: "mcSummary", panel: "all" },
@@ -8038,15 +9032,15 @@ button.level__seg {
           title: { ru: "Число 37 в прежних работах", en: "The number 37 in earlier work" },
           body: {
             ru: [
-              "Щербак и Макуков отметили, что число 37 раз за разом оказывается делителем нуклонных сумм аминокислот в разных группировках кодонов. Панов и Филатов пересмотрели и расширили этот анализ.",
-              "В этих работах применяется и другой способ счёта — сокращённый: аминокислота учитывается один раз в каждой клетке таблицы, которая её кодирует, сколько бы кодонов у неё там ни было. При таком счёте Октет I даёт {{conOct1}} = {{dec conOct1}}, а Октет II при нуле у стоп-кодонов — {{conOct2}} = {{dec conOct2}}.",
-              "Панов и Филатов считали и по кодонам — так, как на этой странице. Их суммы совпадают с Key 0: Октет I — {{se_oct1_ACGT_T}} = {{dec se_oct1_ACGT_T}}, Октет II — {{k0_oct2_ACGT_T}} = {{dec k0_oct2_ACGT_T}}. Они же предложили другой вариант: приписать каждому стоп-кодону {{pfStopT}} нуклона. Тогда сумма Октета II равна {{pfOct2T}} = {{dec pfOct2T}}.",
+              "Сначала Щербак, а затем Щербак и Макуков отметили, что число 37 раз за разом оказывается делителем нуклонных сумм аминокислот в разных группировках кодонов. Панов и Филатов пересмотрели и расширили этот анализ.",
+              "В этих работах применяется и другой способ счёта — сокращённый: аминокислота учитывается один раз в каждой клетке таблицы, которая её кодирует, сколько бы кодонов у неё там ни было. При таком счёте Щербак получил для Октета I {{conOct1}} = {{dec conOct1}}. Для Октета II при нуле у стоп-кодонов из приведённого там же баланса общих частей и боковых цепей следует {{conOct2}} = {{dec conOct2}}.",
+              "Панов и Филатов считали и по кодонам — так, как на этой странице. Их суммы совпадают с Key 0: Октет I — {{se_oct1_ACGT_T}} = {{dec se_oct1_ACGT_T}}, Октет II — {{k0_oct2_ACGT_T}} = {{dec k0_oct2_ACGT_T}}. Те же суммы раньше привела Мишич. Панов и Филатов предложили и другой вариант: приписать каждому стоп-кодону {{pfStopT}} нуклона. Тогда сумма Октета II равна {{pfOct2T}} = {{dec pfOct2T}}.",
               "Для Октета I два способа счёта связаны просто: в каждой клетке четыре кодона одной аминокислоты, и сумма по кодонам вчетверо больше сокращённой. Для Октета II такого общего множителя нет.",
             ],
             en: [
-              "Shcherbak and Makukov noted that the number 37 turns up again and again as a divisor of nucleon sums of amino acids in various groupings of codons. Panov and Filatov revisited and extended this analysis.",
-              "These studies also use another way of counting — a contracted one: an amino acid is counted once in each cell of the table that codes for it, however many codons it has there. Counted this way, Octet I gives {{conOct1}} = {{dec conOct1}}, and Octet II, with zero for stop codons, gives {{conOct2}} = {{dec conOct2}}.",
-              "Panov and Filatov also counted by codons — as on this page. Their sums coincide with Key 0: Octet I, {{se_oct1_ACGT_T}} = {{dec se_oct1_ACGT_T}}; Octet II, {{k0_oct2_ACGT_T}} = {{dec k0_oct2_ACGT_T}}. They also proposed another option: to assign {{pfStopT}} nucleons to each stop codon. The sum of Octet II is then {{pfOct2T}} = {{dec pfOct2T}}.",
+              "First Shcherbak, and then Shcherbak and Makukov, noted that the number 37 turns up again and again as a divisor of nucleon sums of amino acids in various groupings of codons. Panov and Filatov revisited and extended this analysis.",
+              "These studies also use another way of counting — a contracted one: an amino acid is counted once in each cell of the table that codes for it, however many codons it has there. Counting this way, Shcherbak obtained {{conOct1}} = {{dec conOct1}} for Octet I. For Octet II, with zero for stop codons, the balance of common parts and side chains given in the same work implies {{conOct2}} = {{dec conOct2}}.",
+              "Panov and Filatov also counted by codons — as on this page. Their sums coincide with Key 0: Octet I, {{se_oct1_ACGT_T}} = {{dec se_oct1_ACGT_T}}; Octet II, {{k0_oct2_ACGT_T}} = {{dec k0_oct2_ACGT_T}}. The same sums were given earlier by Mišić. Panov and Filatov also proposed another option: to assign {{pfStopT}} nucleons to each stop codon. The sum of Octet II is then {{pfOct2T}} = {{dec pfOct2T}}.",
               "For Octet I the two ways of counting are simply related: every cell holds four codons of one amino acid, and the sum over codons is four times the contracted one. Octet II has no such common factor.",
             ],
           },
@@ -8067,10 +9061,10 @@ button.level__seg {
               "Статья опирается на эти работы, но делает несколько других выборов.",
               {
                 list: [
-                  "<b>Молекулы целиком.</b> В прежних работах аминокислоту часто делят на общую для всех часть ({{blockT}} нуклона) и боковую цепь, и многие суммы берутся только по боковым цепям. Пролин при этом требует особого приёма: его общая часть содержит {{proBlock}} нуклона, и один нуклон условно переносят из боковой цепи: {{proSide}} + {{proBlock}} = {{proSideKey}} + {{blockT}} = {{ProT}}. Статья считает молекулы целиком, и такого вопроса не возникает.",
-                  "<b>Один способ счёта</b> — по кодонам — и одна система групп: октеты Румера и оси третьей буквы.",
-                  "<b>Протоны и нейтроны раздельно.</b> Прежние результаты, которые разбирает статья, относятся к полному числу нуклонов T. Раздельный счёт показывает связи, которых в T не видно.",
-                  "<b>Служебные кодоны.</b> Их значения не выбираются заранее, а выводятся из условий (глава {{chapter key1}}). Стоп-кодон при Key 1 получает {{k1StopP}} + {{k1StopN}} = {{k1StopT}} нуклона — столько же, сколько в варианте Панова и Филатова. Но назначения разные: там ATG остаётся метионином ({{MetT}} нуклонов), а при Key 1 у ATG {{k1StartT}} нуклон, и протоны с нейтронами заданы по отдельности.",
+                  "<b>Молекулы целиком.</b> В прежних работах аминокислоту часто делят на общую для всех часть ({{blockT}} нуклона) и боковую цепь, и многие суммы берутся только по боковым цепям. Пролин при этом требует особого приёма: его общая часть содержит {{proBlock}} нуклона, и Щербак условно переносит один нуклон из боковой цепи; в совместной работе с Макуковым этот приём назван activation key. Полное число нуклонов пролина не меняется: {{proSide}} + {{proBlock}} = {{proSideKey}} + {{blockT}} = {{ProT}}. Статья считает молекулы целиком, и такого вопроса не возникает.",
+                  "<b>Один способ счёта и одна система групп.</b> Прежние работы считают и по кодонам, и сокращённо и параллельно пользуются несколькими схемами группировки кодонов. Негади, например, считал атомы водорода в боковых цепях отдельно для октетов Румера и для четырёх групп с одинаковой третьей буквой; четыре аминокислоты при этом учитывались в заряженной форме. Статья считает только по кодонам и в одной системе групп: октеты Румера и оси третьей буквы.",
+                  "<b>Протоны и нейтроны раздельно.</b> Прежние результаты, которые разбирает статья, относятся к полному числу нуклонов T или к его делению на общую часть и боковую цепь. Раздельные суммы протонов и нейтронов боковых цепей приводил Ракочевич, а Мишич предложила повторить свой анализ, заменив число нуклонов числом протонов. Статья последовательно считает P, N и разность Δ = P − N; это показывает связи, которых в одной сумме T не видно.",
+                  "<b>Служебные кодоны.</b> У Щербака и в его совместной работе с Макуковым стоп-кодоны дают ноль, а ATG считается кодоном метионина — как при Key 0. В статье значения служебных кодонов не выбираются заранее, а выводятся из условий (глава {{chapter key1}}). Стоп-кодон при Key 1 получает {{k1StopP}} + {{k1StopN}} = {{k1StopT}} нуклона — столько же, сколько в варианте Панова и Филатова. Но назначения разные: там ATG остаётся метионином ({{MetT}} нуклонов), а при Key 1 у ATG {{k1StartT}} нуклон, и протоны с нейтронами заданы по отдельности.",
                   "<b>Другие коды.</b> Прежние работы рассматривают вариант, в котором TGA читается как цистеин. Статья сравнивает стандартный код со всеми {{nNcbiAlt}} другими таблицами реестра (глава {{chapter ncbi}}).",
                 ],
               },
@@ -8079,10 +9073,10 @@ button.level__seg {
               "The paper builds on these studies but makes several different choices.",
               {
                 list: [
-                  "<b>Whole molecules.</b> Earlier work often splits an amino acid into a part common to all ({{blockT}} nucleons) and a side chain, and many sums are taken over side chains only. Proline then needs a special device: its common part has {{proBlock}} nucleons, and one nucleon is notionally moved from the side chain: {{proSide}} + {{proBlock}} = {{proSideKey}} + {{blockT}} = {{ProT}}. The paper counts whole molecules, and the question does not arise.",
-                  "<b>One way of counting</b> — by codons — and one system of groups: Rumer's octets and the axes of the third letter.",
-                  "<b>Protons and neutrons separately.</b> The earlier results discussed in the paper refer to the total nucleon number T. Counting separately shows links that cannot be seen in T.",
-                  "<b>Service codons.</b> Their values are not chosen in advance but derived from conditions (chapter {{chapter key1}}). A stop codon at Key 1 gets {{k1StopP}} + {{k1StopN}} = {{k1StopT}} nucleons — as many as in the option of Panov and Filatov. But the assignments differ: there ATG remains methionine ({{MetT}} nucleons), while at Key 1 ATG has {{k1StartT}} nucleon, and protons and neutrons are set separately.",
+                  "<b>Whole molecules.</b> Earlier work often splits an amino acid into a part common to all ({{blockT}} nucleons) and a side chain, and many sums are taken over side chains only. Proline then needs a special device: its common part has {{proBlock}} nucleons, and Shcherbak notionally moves one nucleon from the side chain; in joint work with Makukov this device was called the activation key. The total nucleon number of proline does not change: {{proSide}} + {{proBlock}} = {{proSideKey}} + {{blockT}} = {{ProT}}. The paper counts whole molecules, and the question does not arise.",
+                  "<b>One way of counting and one system of groups.</b> Earlier work counts both by codons and in the contracted way, and uses several schemes for grouping codons side by side. Négadi, for example, counted hydrogen atoms in side chains separately for Rumer's octets and for the four groups with the same third letter, taking four amino acids in charged form. The paper counts only by codons and in one system of groups: Rumer's octets and the axes of the third letter.",
+                  "<b>Protons and neutrons separately.</b> The earlier results discussed in the paper refer to the total nucleon number T or to its split into the common part and the side chain. Rakočević gave separate proton and neutron sums for the side chains, and Mišić proposed repeating her own analysis with proton counts in place of nucleon counts. The paper consistently counts P, N and the difference Δ = P − N; this shows links that cannot be seen in the sum T alone.",
+                  "<b>Service codons.</b> In Shcherbak's calculations and his joint work with Makukov stop codons give zero, and ATG counts as a codon of methionine — as at Key 0. In the paper the values of the service codons are not chosen in advance but derived from conditions (chapter {{chapter key1}}). A stop codon at Key 1 gets {{k1StopP}} + {{k1StopN}} = {{k1StopT}} nucleons — as many as in the option of Panov and Filatov. But the assignments differ: there ATG remains methionine ({{MetT}} nucleons), while at Key 1 ATG has {{k1StartT}} nucleon, and protons and neutrons are set separately.",
                   "<b>Other codes.</b> Earlier work considers a variant in which TGA reads as cysteine. The paper compares the standard code with all {{nNcbiAlt}} other tables of the registry (chapter {{chapter ncbi}}).",
                 ],
               },
@@ -8131,14 +9125,14 @@ button.level__seg {
           title: { ru: "Границы подсчёта", en: "Limits of the counting" },
           body: {
             ru: [
-              "Все результаты относятся к таблице кода при явно заданных правилах подсчёта. Каждый кодон учитывается один раз, поэтому вес аминокислоты — это число её кодонов в группе. Такие суммы не описывают состав какого-либо белка или клетки: там важно, как часто используется каждый кодон.",
+              "Все результаты относятся к таблице кода при явно заданных правилах подсчёта. Каждый кодон учитывается один раз, поэтому вес аминокислоты — это число её кодонов в группе. Такие суммы не описывают состав какого-либо белка или клетки: состав белка задаёт его последовательность, а суммарный состав белков клетки зависит ещё и от количества каждого белка.",
               "Пул без служебных кодонов — аналитический объект. Исключение ATG отделяет результаты от выбора назначений, но не отрицает, что ATG кодирует метионин.",
-              "Числа относятся к принятому представлению молекул и к выбранным изотопам. Замена изотопа меняет N и T, но не P. При переходе к остаткам в белке часть делимостей абсолютных сумм теряется, а разности между равными по размеру группами сохраняются (шаг {{step repControl}}). Устойчивость разностей не означает, что вся структура не зависит от представления.",
+              "Числа относятся к принятому представлению молекул и к выбранным изотопам. Замена изотопа меняет N и T, но не P. При переходе к остаткам в белке ни одна из {{repDivFree}} величин групп пула, кратных 37, кратной не остаётся. Нейтронный баланс Кето и Амино при неотрицательных значениях служебных кодонов тогда несовместим с равенством нейтронной суммы таблицы и суммы Октета I (шаг {{step repControl}}). Разности между равными по размеру группами сохраняются, но это не значит, что вся структура не зависит от представления.",
             ],
             en: [
-              "All results refer to the code table under explicitly stated counting rules. Each codon is counted once, so the weight of an amino acid is the number of its codons in a group. Such sums do not describe the composition of any protein or cell: there it matters how often each codon is used.",
+              "All results refer to the code table under explicitly stated counting rules. Each codon is counted once, so the weight of an amino acid is the number of its codons in a group. Such sums do not describe the composition of any protein or cell: the composition of a protein is set by its sequence, and the total composition of a cell's proteins also depends on the amount of each protein.",
               "The pool without service codons is an analytical object. Leaving out ATG separates the results from the choice of assignments, but does not deny that ATG codes for methionine.",
-              "The numbers refer to the adopted representation of the molecules and to the chosen isotopes. Replacing an isotope changes N and T but not P. On passing to residues in a protein some divisibilities of absolute sums are lost, while differences between groups of equal size are kept (step {{step repControl}}). The stability of the differences does not mean that the whole structure is independent of the representation.",
+              "The numbers refer to the adopted representation of the molecules and to the chosen isotopes. Replacing an isotope changes N and T but not P. On passing to residues in a protein none of the {{repDivFree}} values of the groups of the pool that are multiples of 37 stays one. The neutron balance of Keto and Amino with non-negative values of the service codons then cannot be reconciled with the equality of the neutron sum of the table and the sum of Octet I (step {{step repControl}}). Differences between groups of equal size are kept, but this does not mean that the whole structure is independent of the representation.",
             ],
           },
           scene: { cell: "N", sets: "pool", readout: "none", panel: ["all:ACGT"] },
@@ -8152,15 +9146,19 @@ button.level__seg {
           body: {
             ru: [
               "Сравнение со случайными кодами оценивает расстановку аминокислот при закреплённом устройстве кода. Оно не описывает, как возникло само это устройство.",
-              "Сводки выбраны после изучения наблюдаемой структуры. Их номинальные оценки не отвечают на вопрос, насколько вероятно найти какую-нибудь арифметическую закономерность, если искать по разным группам, модулям и показателям.",
-              "Повторяющиеся соотношения получают в сводках дополнительный вес. Насколько выводы устойчивы к другим весам и к другим моделям случайных кодов — отдельный вопрос.",
+              "Модуль 37 взят из прежних работ, но эти работы нашли его на самом стандартном коде, а сводки выбраны после изучения наблюдаемой структуры. Номинальные оценки не отвечают на вопрос, насколько вероятно найти какую-нибудь арифметическую закономерность, если искать по разным группам, модулям и показателям. Поправка на выбор модуля от 2 до {{scanMax}} даёт для числа делимостей и среднего расстояния {{scanS2Corr}} и {{scanSenseCorr}} кодов из миллиона (шаг {{step mcModulus}}); поиск по группам и показателям в неё не входит.",
+              "Повторяющиеся соотношения получают в сводках дополнительный вес. Если группы одинакового или пропорционального состава учитывать один раз, нетипичность сохраняется (шаг {{step mcWeights}}); другие схемы весов не проверялись.",
+              "Если метионин закреплён, а аминокислоты переставляются только между блоками одинакового размера, число делимостей в девяти главных группах не меньше стандартного в {{eqS2Tail}} из {{eqClasses}} классов, а среднее расстояние не больше стандартного — в {{eqSenseTail}} (шаг {{step mcEqual}}). Редкость обоих показателей зависит от того, разрешены ли перестановки между блоками разного размера.",
               "Сравнение с таблицами NCBI ограничено самим реестром и правилами учёта кодонов с двойной ролью. Вероятностного смысла у числа совпадений нет, а после назначений разные коды могут давать один и тот же профиль групп.",
+              "Статья называет и следующий шаг. В модели Фриленда и Хёрста ошибки трансляции обходятся стандартному коду в среднем дешевле, чем большинству случайных кодов с теми же блоками. Можно проверить, остаётся ли близость к кратным 37 такой же редкой, если сравнивать стандартный код только с заданной долей случайных кодов с наименьшей стоимостью ошибок.",
             ],
             en: [
               "The comparison with random codes assesses the placement of amino acids for a fixed layout of the code. It does not describe how that layout itself arose.",
-              "The summaries were chosen after the observed structure had been studied. Their nominal estimates do not answer how likely it is to find some arithmetic regularity when searching over various groups, moduli and measures.",
-              "Repeated relations receive extra weight in the summaries. How stable the conclusions are under other weights and other models of random codes is a separate question.",
+              "The modulus 37 comes from earlier work, but that work found it in the standard code itself, and the summaries were chosen after the observed structure had been studied. The nominal estimates do not answer how likely it is to find some arithmetic regularity when searching over various groups, moduli and measures. The correction for the choice of modulus from 2 to {{scanMax}} gives {{scanS2Corr}} and {{scanSenseCorr}} codes in a million for the number of divisibilities and the mean distance (step {{step mcModulus}}); the search over groups and measures is not included in it.",
+              "Repeated relations receive extra weight in the summaries. When groups of identical or proportional composition are counted once, the atypicality persists (step {{step mcWeights}}); other weighting schemes were not examined.",
+              "With methionine fixed and the amino acids permuted only among blocks of equal size, the number of divisibilities in the nine main groups is at least the standard one in {{eqS2Tail}} of the {{eqClasses}} classes, and the mean distance is at most the standard one in {{eqSenseTail}} (step {{step mcEqual}}). The rarity of both measures depends on whether permutations between blocks of different sizes are allowed.",
               "The comparison with the NCBI tables is limited to the registry itself and to the rules for double-role codons. The number of matches has no probabilistic meaning, and after the assignments different codes can give one and the same group profile.",
+              "The paper also names a next step. In the model of Freeland and Hurst, translation errors cost the standard code less on average than most random codes with the same blocks. One can test whether the closeness to multiples of 37 remains equally rare when the standard code is compared only with a fixed share of random codes with the lowest error cost.",
             ],
           },
           scene: { cell: "N", sets: "pool", readout: "mcSummary", panel: "all" },
@@ -8174,12 +9172,12 @@ button.level__seg {
           body: {
             ru: [
               "Единственность Key 1 — это единственность наименьшего решения при принятых условиях: одинаковые значения у трёх стоп-кодонов, целые неотрицательные числа, равенство Кето и Амино, делимость полных сумм P и N на 37. Единственность минимума не означает, что сами условия — единственно возможные.",
-              "От условия одинаковых стоп-кодонов зависит и главное совпадение — равенство нейтронной суммы таблицы и суммы Октета I. Если разрешить стоп-кодонам разные значения, оставив остальные условия, наименьшая нейтронная сумма всей таблицы равна {{freeN}} = {{dec freeN}}, а не {{k1AllN}}, и распределить нейтроны между служебными кодонами можно {{freeNways}} способами.",
+              "От условия одинаковых стоп-кодонов зависит и главное совпадение — равенство нейтронной суммы таблицы и суммы Октета I. Если разрешить стоп-кодонам разные значения, оставив остальные условия, наименьшая нейтронная сумма всей таблицы равна {{freeN}} = {{dec freeN}}, а не {{k1AllN}}. И назначения отдельным кодонам перестают быть единственными: {{freeNamino}} нейтронов и {{freePamino}} протонов можно как угодно разделить между TAA и TGA, а один протон — между ATG и TAG.",
               "Назначения имеют формальный арифметический смысл и не описывают состав реальных продуктов служебных кодонов. Равенства, заложенные в условия или следующие из них, не служат подтверждением самих условий.",
             ],
             en: [
               "The uniqueness of Key 1 is the uniqueness of the smallest solution under the adopted conditions: equal values for the three stop codons, non-negative integers, equality of Keto and Amino, and divisibility of the full sums P and N by 37. The uniqueness of the minimum does not mean that the conditions themselves are the only possible ones.",
-              "The main coincidence — the equality of the neutron sum of the table and the sum of Octet I — also depends on the condition of equal stop codons. If the stop codons may have different values and the other conditions are kept, the smallest neutron sum of the whole table is {{freeN}} = {{dec freeN}}, not {{k1AllN}}, and the neutrons can be split among the service codons in {{freeNways}} ways.",
+              "The main coincidence — the equality of the neutron sum of the table and the sum of Octet I — also depends on the condition of equal stop codons. If the stop codons may have different values and the other conditions are kept, the smallest neutron sum of the whole table is {{freeN}} = {{dec freeN}}, not {{k1AllN}}. And the assignments to individual codons are no longer unique: {{freeNamino}} neutrons and {{freePamino}} protons can be split in any way between TAA and TGA, and one proton between ATG and TAG.",
               "The assignments have a formal arithmetic meaning and do not describe the composition of real products of the service codons. Equalities built into the conditions, or following from them, do not confirm the conditions themselves.",
             ],
           },
@@ -8206,12 +9204,15 @@ button.level__seg {
                 },
               },
               {
-                ok: "outro.freeUnique",
+                ok: "outro.freeAssignUnique",
                 title: {
-                  ru: "Разные значения стоп-кодонов: наименьшее назначение нейтронов единственно",
-                  en: "Different stop-codon values: the smallest neutron assignment is unique",
+                  ru: "Разные значения стоп-кодонов: назначения отдельным кодонам единственны",
+                  en: "Different stop-codon values: the assignments to individual codons are unique",
                 },
-                detail: { ru: "способов распределить нейтроны: {{freeNways}}", en: "ways to split the neutrons: {{freeNways}}" },
+                detail: {
+                  ru: "{{freeNamino}} нейтронов и {{freePamino}} протонов делятся между TAA и TGA как угодно, один протон — между ATG и TAG",
+                  en: "{{freeNamino}} neutrons and {{freePamino}} protons are split freely between TAA and TGA, one proton between ATG and TAG",
+                },
               },
             ],
           },
@@ -8271,15 +9272,22 @@ button.level__seg {
                 [
                   { ru: "Представление молекул", en: "Representation of molecules" },
                   {
-                    ru: "Проверенные делимости абсолютных сумм теряются при переходе к остаткам в белке; разности между равными по размеру группами сохраняются.",
-                    en: "The divisibilities of absolute sums that were checked are lost on passing to residues in a protein; differences between groups of equal size are kept.",
+                    ru: "При переходе к остаткам в белке ни одна из {{repDivFree}} кратных 37 величин групп пула кратной не остаётся; разности между равными по размеру группами сохраняются.",
+                    en: "On passing to residues in a protein none of the {{repDivFree}} values of the groups of the pool that are multiples of 37 stays one; differences between groups of equal size are kept.",
                   },
                 ],
                 [
-                  { ru: "Случайные коды", en: "Random codes" },
+                  { ru: "Случайные коды: перестановки между всеми блоками", en: "Random codes: permutations among all blocks" },
                   {
-                    ru: "Не меньше делимостей в главных группах — у {{mcS2Tail}} кодов из миллиона; так же близки к делениям — {{mcS4Tail}}. Оценки номинальные.",
-                    en: "{{mcS2Tail}} codes in a million reach as many divisibilities in the main groups; {{mcS4Tail}} are as close to the marks. The estimates are nominal.",
+                    ru: "Не меньше делимостей в главных группах — у {{mcS2Tail}} кодов из миллиона; так же близки к делениям — {{mcS4Tail}}. Это номинальные оценки. С поправкой на выбор модуля — {{scanS2Corr}} и {{scanSenseCorr}} из миллиона; лучший модуль стандартного кода по числу делимостей — 37, по среднему расстоянию — {{scanSenseBest}}. Нетипичность сохраняется при закреплённом метионине и при однократном учёте повторяющихся групп.",
+                    en: "{{mcS2Tail}} codes in a million reach as many divisibilities in the main groups; {{mcS4Tail}} are as close to the marks. These are nominal estimates. Corrected for the choice of modulus: {{scanS2Corr}} and {{scanSenseCorr}} in a million; the best modulus of the standard code is 37 by the number of divisibilities and {{scanSenseBest}} by the mean distance. The atypicality persists with methionine fixed and with repeated groups counted once.",
+                  },
+                ],
+                [
+                  { ru: "Случайные коды: перестановки внутри одного размера", en: "Random codes: permutations within one size" },
+                  {
+                    ru: "Стандартный код не выделяется ни по одной сводке: по числу делимостей не слабее его {{eqS2Tail}} из {{eqClasses}} классов, по среднему расстоянию — {{eqSenseTail}}.",
+                    en: "The standard code does not stand out by any summary: {{eqS2Tail}} of the {{eqClasses}} classes are no weaker by the number of divisibilities, {{eqSenseTail}} by the mean distance.",
                   },
                 ],
               ],
@@ -10202,8 +11210,19 @@ button.level__seg {
     paintMcLive();
   }
 
+  // A summary with repeated groups counted once, or undefined.
+  function mcWeight(stat) {
+    return GCA.MC_WEIGHTS.filter(function (w) { return w.id === stat; })[0];
+  }
+
   // The published record of a summary.
   function mcPublished(stat, nullModel) {
+    var w = mcWeight(stat);
+    if (w) {
+      return M.control.groupWeight.filter(function (r) {
+        return r.Null_Model === nullModel && GCA.weightOfRow(r) === w;
+      })[0];
+    }
     var rows = nullModel === "relabel20" && stat !== "S4pos" ? M.control.mc : M.control.mcSens;
     return rows.filter(function (r) {
       return r.Statistic === stat && (r.Null_Model === undefined || r.Null_Model === nullModel);
@@ -10223,6 +11242,7 @@ button.level__seg {
     if (stat === "S1") return t("yes");
     if (stat === "S2") return t("mcOf", { k: o.S2, n: PROB.nHeadline });
     if (stat === "S3") return t("mcOf", { k: o.S3, n: PROB.nIndep });
+    if (stat === "wS2") return t("mcOf", { k: o.wS2, n: 4 * PROB.selections[mcWeight(stat).sel].length });
     return fmtFixed(o[stat], 2);
   }
 
@@ -10412,6 +11432,70 @@ button.level__seg {
     );
   }
 
+  function verdictHTML(ok, yes, no) {
+    return (
+      '<p class="verdict ' + (ok ? "is-ok" : "is-no") + '" role="status">' + icon(ok) + "<span>" + t(ok ? yes : no) +
+      "</span></p>"
+    );
+  }
+
+  // The correction for the choice of modulus: the published table (main
+  // model) and the values of the standard code recomputed for every modulus.
+  function wMcModulus() {
+    var scan = GCA.modulusValues(M);
+    var ok = M.control.modulusScan.every(function (r) {
+      return (
+        scan.value(r.Statistic, 37) === Number(r.Observed_37) &&
+        scan.value(r.Statistic, Number(r.Best_Modulus)) === Number(r.Observed_Best)
+      );
+    });
+    var html =
+      '<div class="w"><p class="w__line">' + t("mcPub", { n: fmtBig(F.mcTrials) }) + "</p>" +
+      '<div class="tscroll"><table class="tbl tbl--mc"><thead><tr><th scope="col">' + t("msColModuli") +
+      '</th><th scope="col">' + t("msColBest") + '</th><th scope="col">' + t("msColTail") + "</th></tr></thead><tbody>";
+    ["S2", "S4sense"].forEach(function (stat) {
+      html += '<tr class="is-head"><th scope="rowgroup" colspan="3">' + t("mcStat_" + stat) + "</th></tr>";
+      M.control.modulusScan.forEach(function (r) {
+        if (r.Null_Model !== "relabel20" || r.Statistic !== stat) return;
+        var est = GCA.mcEstimate(Number(r.Tail_Count), Number(r.N_Trials));
+        html +=
+          '<tr><th scope="row">' + t("msFam_" + r.Moduli) + "</th><td>" + r.Best_Modulus + '</td><td><span class="num">' +
+          fmtBig(Number(r.Tail_Count)) + '</span><span class="dec">' + t("mcPValue", { p: fmtFixed(est.p, 4) }) +
+          "</span></td></tr>";
+      });
+    });
+    return (
+      html + "</tbody></table></div>" + verdictHTML(ok, "msMatch", "msMismatch") +
+      '<p class="w__note">' + t("msNote") + "</p></div>"
+    );
+  }
+
+  // Permutations among blocks of equal size: every class is counted here.
+  function wEqSize() {
+    var eq = GCA.equalSize(M);
+    var check = V.controls.filter(function (c) { return c.id === "control:equalSize"; })[0];
+    var ok = !!check && check.compared > 0 && check.matched === check.compared;
+    var html =
+      '<div class="w"><p class="w__line">' + t("eqLine", { k: eq.classes, n: fmtBig(eq.perClass) }) + "</p>" +
+      '<div class="tscroll"><table class="tbl tbl--mc"><thead><tr><th scope="col">' + t("mcColStat") +
+      '</th><th scope="col">' + t("mcColObs") + '</th><th scope="col">' + t("eqColMean") + '</th><th scope="col">' +
+      t("eqColTail", { n: eq.classes }) + "</th></tr></thead><tbody>";
+    ["S1", "S2", "S3", "S4sense", "S4pos", "S4a", "S4b"].forEach(function (stat) {
+      var s = eq.stats[stat];
+      html +=
+        '<tr><th scope="row">' + t("mcStat_" + stat) + "</th><td>" + mcObsText(stat) + "</td><td>" +
+        mcMeanText(stat, s.mean) + '</td><td><span class="num">' + s.tailClasses + "</span></td></tr>";
+    });
+    var seen = Object.keys(eq.s2Count)
+      .map(Number)
+      .sort(function (a, b) { return a - b; })
+      .map(function (v) { return t("eqS2Item", { v: v, k: eq.s2Count[v] }); });
+    return (
+      html + "</tbody></table></div>" + '<p class="w__line">' + t("eqS2Dist", { list: seen.join(", ") }) + "</p>" +
+      verdictHTML(ok, "eqMatch", "eqMismatch") + '<p class="w__note">' + t("eqNote") + "</p></div>"
+    );
+  }
+
   /* ---------- earlier work, limits ---------- */
 
   function wRumer() {
@@ -10504,6 +11588,8 @@ button.level__seg {
       case "mcOne": html = wMcOne(st, lv); break;
       case "mcRun": html = wMcRun(st); break;
       case "mcSummary": html = wMcSummary(); break;
+      case "mcModulus": html = wMcModulus(); break;
+      case "eqSize": html = wEqSize(); break;
       case "rumer": html = wRumer(); break;
       case "counting": html = wCounting(); break;
       case "conds": html = wConds(st); break;
@@ -10663,6 +11749,9 @@ button.level__seg {
     var ok = overallOk();
     var vars = { m: fmtBig(V.matched), n: fmtBig(V.compared) };
     var btn = $("verifyBtn");
+    // The button stays hidden while every value matches; on a mismatch it
+    // appears together with the warning that points to it.
+    btn.hidden = ok;
     btn.className = "verify " + (ok ? "is-ok" : "is-no");
     btn.innerHTML =
       icon(ok) + '<span class="verify__full">' + t(ok ? "verifyOk" : "verifyFail", vars) + "</span>" +
@@ -10786,10 +11875,14 @@ button.level__seg {
         })
       ).then(renderVerify);
     }
-    // Over http(s) the files of data/ can be read and compared as well.
-    if (/^https?:$/.test(root.location.protocol) && root.fetch) {
-      names.forEach(function (n) {
-        root
+    // On a local HTTP server the files of data/ next to the page can be read
+    // and compared as well. The published copy has no data/ folder, so the
+    // check is limited to local addresses, and one file is tried first: the
+    // others are read only if it is there.
+    var local = /^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$/.test(root.location.hostname);
+    if (/^https?:$/.test(root.location.protocol) && local && root.fetch && names.length) {
+      var readFile = function (n) {
+        return root
           .fetch("data/" + n, { cache: "no-store" })
           .then(function (response) {
             if (!response.ok) throw new Error("not found");
@@ -10798,11 +11891,19 @@ button.level__seg {
           .then(function (text) {
             integrity.file[n] = text.replace(/\r\n/g, "\n") === GCA.DATA.files[n].text ? "same" : "diff";
             renderVerify();
-          })
-          .catch(function () {
-            integrity.file[n] = "na";
           });
-      });
+      };
+      readFile(names[0])
+        .then(function () {
+          names.slice(1).forEach(function (n) {
+            readFile(n).catch(function () {
+              integrity.file[n] = "na";
+            });
+          });
+        })
+        .catch(function () {
+          integrity.file[names[0]] = "na";
+        });
     }
   }
 

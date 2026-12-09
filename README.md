@@ -19,12 +19,18 @@ switches it to Russian. It is a single self-contained file, `index.html`:
 the texts, data, styles and program are inside, and no external libraries
 are loaded, so a saved copy also works offline. On opening, the page
 recomputes the group sums and the deterministic controls from copies of the
-input datasets of release v2.2.3 of the main repository and checks them
+input datasets of release v2.2.12 of the main repository and checks them
 against copies of the published CSV files; if any value disagrees, it shows
 a warning. In Chapter 12, readers can rerun the Monte Carlo calculation of
 `mc_significance.py` and `mc_sensitivity.py` and compare the resulting
 counts with the published ones. The page uses the same pseudo-random number
-generator and the same seed, so a full run reproduces them exactly.
+generator and the same seed, so a full run reproduces them exactly. The
+page also repeats the exact count over the classes of permutations among
+blocks of equal size (`equal_size_permutations.py`). A full run also
+reproduces the counts with repeated groups counted once; for the
+correction for the choice of modulus, the page recomputes the values of
+the standard code for every modulus from 2 to 200 and checks them against
+the published table, whose corrected counts it shows.
 
 The page is not part of the reproducibility pipeline and is not a source of
 published numbers: the scripts and CSV files of the main repository remain
