@@ -338,8 +338,14 @@ sup {
   flex: none;
 }
 
-.toc__short {
+/* Short chapter titles: the parts give the context, the full title is in
+   the tooltip, the step header and the contents. */
+.toc__full {
   display: none;
+}
+
+.toc__short {
+  display: inline;
 }
 
 .toc__btn.is-on {
@@ -353,6 +359,47 @@ sup {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--surface);
+}
+
+/* Parts of the page: a label over each group of chapters. */
+.toc__parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 0 0 12px;
+}
+
+.toc__part {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.toc .toc__part ol {
+  padding: 0;
+}
+
+.toc__plabel {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.toc__part.is-on .toc__plabel {
+  color: var(--ink);
+}
+
+.tocbtn {
+  padding: 7px 12px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .alert {
@@ -569,6 +616,30 @@ button.level__seg {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--surface);
+}
+
+/* Groups of steps inside a chapter. */
+.dots__groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+}
+
+.dots__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dots__group .dots {
+  margin: 0;
+}
+
+.dots__glabel {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .stepnav {
@@ -1718,6 +1789,83 @@ button.level__seg {
   border-top: 1px solid var(--line);
 }
 
+/* ---------- contents dialog ---------- */
+
+.toc2__lead {
+  color: var(--muted);
+}
+
+.toc2__part + .toc2__part {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.toc2__chapter {
+  margin: 10px 0 4px;
+  font-weight: 700;
+}
+
+.toc2__tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toc2__group {
+  margin: 6px 0 2px 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.toc2__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc2__step {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toc2__step:hover {
+  background: var(--surface-2);
+}
+
+.toc2__step.is-on {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.toc2__num {
+  flex: none;
+  min-width: 40px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc2__step.is-on .toc2__num {
+  color: inherit;
+}
+
 .vstate {
   display: inline-flex;
   align-items: center;
@@ -2227,12 +2375,30 @@ button.level__seg {
     font-size: 13px;
   }
 
-  .toc__full {
+  .toc__short {
     display: none;
   }
 
   .toc__btn.is-on .toc__short {
     display: inline;
+  }
+
+  .toc__parts {
+    gap: 4px 12px;
+    padding-bottom: 8px;
+  }
+
+  .toc__part {
+    flex: 0 1 auto;
+  }
+
+  .toc__plabel {
+    font-size: 10.5px;
+  }
+
+  .tocbtn {
+    padding: 6px 10px;
+    font-size: 12.5px;
   }
 
   .stage {
@@ -2377,6 +2543,7 @@ button.level__seg {
       </div>
       <div class="top__tools">
         <button type="button" class="verify" id="verifyBtn" hidden data-act="verify-open" aria-haspopup="dialog">…</button>
+        <button type="button" class="tocbtn" id="tocOpen" data-act="toc-open" aria-haspopup="dialog">Оглавление</button>
         <div class="lang" role="group" id="langGroup" aria-label="Язык">
           <button type="button" data-act="lang" data-lang="ru" lang="ru">RU</button>
           <button type="button" data-act="lang" data-lang="en" lang="en">EN</button>
@@ -2450,6 +2617,13 @@ button.level__seg {
     <button type="button" class="btn btn--primary" id="nextBtn" data-act="next">Дальше →</button>
   </div>
 </nav>
+
+<dialog class="vdlg" id="tocDialog" aria-labelledby="tocTitle">
+  <div class="vdlg__body" id="tocBody"></div>
+  <div class="vdlg__foot">
+    <button type="button" class="btn btn--primary" id="tocClose" data-act="toc-close">Закрыть</button>
+  </div>
+</dialog>
 
 <dialog class="vdlg" id="verifyDialog" aria-labelledby="vTitle">
   <div class="vdlg__body" id="verifyBody"></div>
@@ -6581,6 +6755,9 @@ button.level__seg {
 
       vControls: "Контрольные наборы «Обсуждения»",
       vControlsLead: "Расчёты глав {{chapter ncbi}}–{{chapter mc}} повторены в браузере и сравнены с контрольными файлами статьи, значение за значением.",
+      tocOpen: "Оглавление",
+      tocTitle: "Оглавление",
+      tocLead: "Части следуют разделам статьи. Нажмите на шаг, чтобы перейти к нему.",
       vcf_ncbiRegistry: "реестр таблиц кода: длина строк, стоп-кодоны, совпадение таблицы 1 со стандартным кодом",
       vcf_deficit: "пулы всех таблиц при двух моделях: суммы, дефицит, остаток",
       vcf_ketoAmino: "суммы и разности половин Кето и Амино для всех таблиц",
@@ -7060,6 +7237,9 @@ button.level__seg {
 
       vControls: "Control files of the Discussion",
       vControlsLead: "The calculations of chapters {{chapter ncbi}}–{{chapter mc}} are repeated in the browser and compared with the control files of the paper, value by value.",
+      tocOpen: "Contents",
+      tocTitle: "Contents",
+      tocLead: "The parts follow the sections of the paper. Click a step to go to it.",
       vcf_ncbiRegistry: "registry of code tables: string lengths, stop codons, table 1 against the standard code",
       vcf_deficit: "pools of all tables under two models: sums, deficit, remainder",
       vcf_ketoAmino: "sums and differences of the Keto and Amino halves for all tables",
@@ -8425,6 +8605,7 @@ button.level__seg {
       key: "ncbi",
       title: { ru: "Другие таблицы кода", en: "Other code tables" },
       short: { ru: "Другие коды", en: "Other codes" },
+      tag: { ru: "специфичность: природные коды", en: "specificity: natural codes" },
       steps: [
         {
           id: "10-1",
@@ -8622,6 +8803,7 @@ button.level__seg {
       key: "controls",
       title: { ru: "Позиция, модуль, представление", en: "Position, modulus, representation" },
       short: { ru: "Контроли", en: "Controls" },
+      tag: { ru: "контроли внутри кода", en: "controls within the code" },
       steps: [
         {
           id: "11-1",
@@ -8738,6 +8920,13 @@ button.level__seg {
       key: "mc",
       title: { ru: "Случайные коды", en: "Random codes" },
       short: { ru: "Случайные коды", en: "Random codes" },
+      tag: { ru: "статистика: случайные коды", en: "statistics: random codes" },
+      groups: [
+        { title: { ru: "Модель", en: "Model" }, steps: ["mcModel"] },
+        { title: { ru: "Основные сводки", en: "Main summaries" }, steps: ["mcCount", "mcIndep", "mcDist", "mcKeys"] },
+        { title: { ru: "Проверки устойчивости", en: "Robustness checks" }, steps: ["mcMet", "mcWeights", "mcModulus", "mcEqual"] },
+        { title: { ru: "Итог", en: "Summary" }, steps: ["mcLimits"] },
+      ],
       steps: [
         {
           id: "12-1",
@@ -8840,6 +9029,31 @@ button.level__seg {
         },
         {
           id: "12-5",
+          key: "mcKeys",
+          level: "key0",
+          levelSwitch: true,
+          kind: { ru: "статистическое сравнение: полная таблица", en: "statistical comparison: the full table" },
+          title: { ru: "Служебные кодоны в счёте", en: "Service codons counted" },
+          body: {
+            ru: [
+              "Что будет, если вернуть служебные кодоны в счёт? При Key 0 стоп-кодоны дают ноль, а ATG считается как та аминокислота, которая досталась его блоку. Среднее расстояние у стандартного кода {{f2 mcS4aObs}}, у случайных — {{f2 mcS4aMean}}; так же близких случайных кодов — {{mcS4aTail}} из миллиона.",
+              "При Key 1 сравнение устроено строже. Для каждого случайного кода заново выводится его собственное наименьшее назначение — по тем же условиям равенства и делимости. Поэтому делимости, которые создаёт сама процедура, появляются и в случайных кодах. Среднее расстояние {{f2 mcS4bObs}} против {{f2 mcS4bMean}}; так же близок примерно один случайный код из {{mcS4bOneIn}}.",
+              "Такое назначение находится у каждого случайного кода. Стоп-кодоны и ATG остаются на своих местах, по два в каждой половине. Если прибавить по единице каждому из них, половины останутся равными, а сумма таблицы вырастет на {{k1Coef}} (глава {{chapter key1}}). Числа {{k1Coef}} и 37 взаимно просты, поэтому такими шагами достигается любой остаток от деления на 37, и наименьшее неотрицательное назначение есть всегда. Ни один код не отброшен. У некоторых таблиц NCBI служебные кодоны расположены иначе, и совместного решения нет (глава {{chapter ncbi}}).",
+              "Отличие от случайных кодов сильнее всего в пуле без служебных кодонов. После повторного вывода Key 1 оно заметно слабее.",
+            ],
+            en: [
+              "What if the service codons are counted again? At Key 0 stop codons give zero, and ATG counts as the amino acid that landed in its block. The mean distance is {{f2 mcS4aObs}} for the standard code and {{f2 mcS4aMean}} for random codes; {{mcS4aTail}} codes in a million are as close.",
+              "At Key 1 the comparison is stricter. For every random code its own smallest assignment is derived anew — by the same conditions of balance and divisibility. So the divisibilities produced by the procedure itself appear in random codes too. The mean distance is {{f2 mcS4bObs}} against {{f2 mcS4bMean}}; about one random code in {{mcS4bOneIn}} is as close.",
+              "Such an assignment exists for every random code. The stop codons and ATG keep their places, two in each half. Adding one unit to each of them keeps the halves equal and raises the sum of the table by {{k1Coef}} (chapter {{chapter key1}}). The numbers {{k1Coef}} and 37 are coprime, so such steps reach any remainder on division by 37, and the smallest non-negative assignment always exists. No code is discarded. In some NCBI tables the service codons are placed differently, and there is no joint solution (chapter {{chapter ncbi}}).",
+              "The difference from random codes is strongest in the pool without service codons. After Key 1 is rederived it is clearly weaker.",
+            ],
+          },
+          scene: {
+            cell: "N", sets: "service", readout: "mcRun", stats: ["S4a", "S4b"], hist: "S4b", panel: "all",
+          },
+        },
+        {
+          id: "12-6",
           key: "mcMet",
           level: "pool",
           kind: { ru: "статистическое сравнение: дополнительная модель", en: "statistical comparison: an additional model" },
@@ -8862,7 +9076,7 @@ button.level__seg {
           },
         },
         {
-          id: "12-6",
+          id: "12-7",
           key: "mcWeights",
           level: "pool",
           kind: {
@@ -8890,7 +9104,7 @@ button.level__seg {
           },
         },
         {
-          id: "12-7",
+          id: "12-8",
           key: "mcModulus",
           level: "pool",
           kind: {
@@ -8915,31 +9129,6 @@ button.level__seg {
             ],
           },
           scene: { cell: "T", sets: "octet", readout: "mcModulus", panel: "all" },
-        },
-        {
-          id: "12-8",
-          key: "mcKeys",
-          level: "key0",
-          levelSwitch: true,
-          kind: { ru: "статистическое сравнение: полная таблица", en: "statistical comparison: the full table" },
-          title: { ru: "Служебные кодоны в счёте", en: "Service codons counted" },
-          body: {
-            ru: [
-              "Что будет, если вернуть служебные кодоны в счёт? При Key 0 стоп-кодоны дают ноль, а ATG считается как та аминокислота, которая досталась его блоку. Среднее расстояние у стандартного кода {{f2 mcS4aObs}}, у случайных — {{f2 mcS4aMean}}; так же близких случайных кодов — {{mcS4aTail}} из миллиона.",
-              "При Key 1 сравнение устроено строже. Для каждого случайного кода заново выводится его собственное наименьшее назначение — по тем же условиям равенства и делимости. Поэтому делимости, которые создаёт сама процедура, появляются и в случайных кодах. Среднее расстояние {{f2 mcS4bObs}} против {{f2 mcS4bMean}}; так же близок примерно один случайный код из {{mcS4bOneIn}}.",
-              "Такое назначение находится у каждого случайного кода. Стоп-кодоны и ATG остаются на своих местах, по два в каждой половине. Если прибавить по единице каждому из них, половины останутся равными, а сумма таблицы вырастет на {{k1Coef}} (глава {{chapter key1}}). Числа {{k1Coef}} и 37 взаимно просты, поэтому такими шагами достигается любой остаток от деления на 37, и наименьшее неотрицательное назначение есть всегда. Ни один код не отброшен. У некоторых таблиц NCBI служебные кодоны расположены иначе, и совместного решения нет (глава {{chapter ncbi}}).",
-              "Отличие от случайных кодов сильнее всего в пуле без служебных кодонов. После повторного вывода Key 1 оно заметно слабее.",
-            ],
-            en: [
-              "What if the service codons are counted again? At Key 0 stop codons give zero, and ATG counts as the amino acid that landed in its block. The mean distance is {{f2 mcS4aObs}} for the standard code and {{f2 mcS4aMean}} for random codes; {{mcS4aTail}} codes in a million are as close.",
-              "At Key 1 the comparison is stricter. For every random code its own smallest assignment is derived anew — by the same conditions of balance and divisibility. So the divisibilities produced by the procedure itself appear in random codes too. The mean distance is {{f2 mcS4bObs}} against {{f2 mcS4bMean}}; about one random code in {{mcS4bOneIn}} is as close.",
-              "Such an assignment exists for every random code. The stop codons and ATG keep their places, two in each half. Adding one unit to each of them keeps the halves equal and raises the sum of the table by {{k1Coef}} (chapter {{chapter key1}}). The numbers {{k1Coef}} and 37 are coprime, so such steps reach any remainder on division by 37, and the smallest non-negative assignment always exists. No code is discarded. In some NCBI tables the service codons are placed differently, and there is no joint solution (chapter {{chapter ncbi}}).",
-              "The difference from random codes is strongest in the pool without service codons. After Key 1 is rederived it is clearly weaker.",
-            ],
-          },
-          scene: {
-            cell: "N", sets: "service", readout: "mcRun", stats: ["S4a", "S4b"], hist: "S4b", panel: "all",
-          },
         },
         {
           id: "12-9",
@@ -9304,6 +9493,17 @@ button.level__seg {
     elementNames: elementNames,
     ncbiNames: ncbiNames,
     chapters: chapters,
+    // Parts of the page, after the sections of the paper; every chapter
+    // belongs to one part, in the order of the chapters.
+    parts: [
+      { title: { ru: "Как считаем", en: "How we count" }, chapters: ["counting", "pool"] },
+      {
+        title: { ru: "Результаты", en: "Results" },
+        chapters: ["axes", "octets", "key0", "pair", "key1", "conseq", "synthesis"],
+      },
+      { title: { ru: "Проверки", en: "Checks" }, chapters: ["ncbi", "controls", "mc"] },
+      { title: { ru: "Контекст и выводы", en: "Context and conclusions" }, chapters: ["prior", "outro"] },
+    ],
     links: {
       author: "https://www.facebook.com/trivoniz",
       preprint: "https://doi.org/10.5281/zenodo.20751290",
@@ -9837,15 +10037,29 @@ button.level__seg {
       '<span class="kind__value">' + pick(st.kind) + "</span></p>" +
       '<div class="story__text">' + bodyHTML(pick(st.body)) + "</div>";
 
-    var dots = '<ol class="dots" aria-label="' + t("dotsLabel") + '">';
-    ch.steps.forEach(function (other, k) {
+    function dot(other) {
       var on = other === st;
-      dots +=
+      var k = other.si;
+      return (
         '<li><button type="button" class="dots__btn' + (on ? " is-on" : "") + '" data-act="goto" data-index="' +
         steps.indexOf(other) + '"' + (on ? ' aria-current="step"' : "") + ' aria-label="' +
-        t("dotLabel", { k: k + 1, title: titleOf(other) }) + '">' + (k + 1) + "</button></li>";
-    });
-    $("storyDots").innerHTML = dots + "</ol>";
+        t("dotLabel", { k: k + 1, title: titleOf(other) }) + '">' + (k + 1) + "</button></li>"
+      );
+    }
+    var dots;
+    if (ch.groups) {
+      dots = '<div class="dots__groups" role="group" aria-label="' + t("dotsLabel") + '">';
+      ch.groups.forEach(function (g) {
+        dots +=
+          '<div class="dots__group"><span class="dots__glabel" aria-hidden="true">' + pick(g.title) + "</span>" +
+          '<ol class="dots" aria-label="' + pick(g.title) + '">' +
+          g.steps.map(function (key) { return dot(ch.steps[stepByKey[key].si]); }).join("") + "</ol></div>";
+      });
+      dots += "</div>";
+    } else {
+      dots = '<ol class="dots" aria-label="' + t("dotsLabel") + '">' + ch.steps.map(dot).join("") + "</ol>";
+    }
+    $("storyDots").innerHTML = dots;
 
     buildControls(st);
 
@@ -9863,19 +10077,82 @@ button.level__seg {
     doc.title = st.ci + 1 + "." + (st.si + 1) + " " + titleOf(st) + " — " + t("docTitle");
   }
 
+  // The chapters, grouped into the parts of the page (C.parts).
   function renderTOC() {
     var cur = steps[state.index].ci;
-    var html = "<ol>";
-    C.chapters.forEach(function (ch, ci) {
+    var html = '<div class="toc__parts">';
+    C.parts.forEach(function (part) {
+      var on = part.chapters.some(function (key) { return chapterByKey[key] === cur; });
       html +=
-        '<li><button type="button" class="toc__btn' + (ci === cur ? " is-on" : "") + '" data-act="goto" data-index="' +
-        steps.indexOf(ch.steps[0]) + '"' + (ci === cur ? ' aria-current="true"' : "") +
-        ' title="' + pick(ch.title) + '" aria-label="' + (ci + 1) + ". " + pick(ch.title) + '">' +
-        '<span class="toc__num">' + (ci + 1) + "</span>" +
-        '<span class="toc__full">' + pick(ch.title) + "</span>" +
-        '<span class="toc__short">' + pick(ch.short) + "</span></button></li>";
+        '<div class="toc__part' + (on ? " is-on" : "") + '" role="group" aria-label="' + pick(part.title) + '">' +
+        '<span class="toc__plabel" aria-hidden="true">' + pick(part.title) + "</span><ol>";
+      part.chapters.forEach(function (key) {
+        var ci = chapterByKey[key];
+        var ch = C.chapters[ci];
+        html +=
+          '<li><button type="button" class="toc__btn' + (ci === cur ? " is-on" : "") + '" data-act="goto" data-index="' +
+          steps.indexOf(ch.steps[0]) + '"' + (ci === cur ? ' aria-current="true"' : "") +
+          ' title="' + pick(ch.title) + '" aria-label="' + (ci + 1) + ". " + pick(ch.title) + '">' +
+          '<span class="toc__num">' + (ci + 1) + "</span>" +
+          '<span class="toc__full">' + pick(ch.title) + "</span>" +
+          '<span class="toc__short">' + pick(ch.short) + "</span></button></li>";
+      });
+      html += "</ol></div>";
     });
-    $("toc").innerHTML = html + "</ol>";
+    $("toc").innerHTML = html + "</div>";
+  }
+
+  // The contents: every step by part and chapter, with the groups of steps.
+  function renderContents() {
+    var cur = steps[state.index];
+    var html =
+      '<h2 class="vdlg__title" id="tocTitle">' + t("tocTitle") + '</h2><p class="toc2__lead">' + t("tocLead") + "</p>";
+    function stepItem(st) {
+      var on = st === cur;
+      return (
+        '<li><button type="button" class="toc2__step' + (on ? " is-on" : "") + '" data-act="goto" data-index="' +
+        steps.indexOf(st) + '"' + (on ? ' aria-current="step"' : "") + '><span class="toc2__num">' + (st.ci + 1) +
+        "." + (st.si + 1) + "</span><span>" + titleOf(st) + "</span></button></li>"
+      );
+    }
+    C.parts.forEach(function (part) {
+      html += '<section class="toc2__part"><h3>' + pick(part.title) + "</h3>";
+      part.chapters.forEach(function (key) {
+        var ch = C.chapters[chapterByKey[key]];
+        html +=
+          '<p class="toc2__chapter">' + (chapterByKey[key] + 1) + ". " + pick(ch.title) +
+          (ch.tag ? ' <span class="toc2__tag">' + pick(ch.tag) + "</span>" : "") + "</p>";
+        if (ch.groups) {
+          ch.groups.forEach(function (g) {
+            html += '<p class="toc2__group">' + pick(g.title) + '</p><ol class="toc2__steps">';
+            g.steps.forEach(function (stepKey) { html += stepItem(ch.steps[stepByKey[stepKey].si]); });
+            html += "</ol>";
+          });
+        } else {
+          html += '<ol class="toc2__steps">' + ch.steps.map(stepItem).join("") + "</ol>";
+        }
+      });
+      html += "</section>";
+    });
+    $("tocBody").innerHTML = html;
+  }
+
+  function openContents() {
+    renderContents();
+    var dlg = $("tocDialog");
+    if (dlg.showModal) dlg.showModal();
+    else dlg.setAttribute("open", "");
+    var on = $("tocBody").querySelector(".toc2__step.is-on");
+    if (on) {
+      if (on.scrollIntoView) on.scrollIntoView({ block: "center" });
+      on.focus();
+    }
+  }
+
+  function closeContents() {
+    var dlg = $("tocDialog");
+    if (dlg.close) dlg.close();
+    else dlg.removeAttribute("open");
   }
 
   /* ---------- controls of chapter 4 ---------- */
@@ -11848,6 +12125,7 @@ button.level__seg {
     html += "</tbody></table></div>" + '<p class="w__note">' + t("vTime") + "</p>";
     $("verifyBody").innerHTML = html;
     $("verifyClose").textContent = t("vClose");
+    $("tocClose").textContent = t("vClose");
   }
 
   function checkIntegrity() {
@@ -11919,6 +12197,7 @@ button.level__seg {
       '<a href="' + C.links.zenodo + '" rel="noopener">' + t("linkZenodo") + "</a>" +
       '<a href="' + C.links.viz + '" rel="noopener">' + t("linkViz") + "</a>";
     $("siteTitle").textContent = t("siteTitle");
+    $("tocOpen").textContent = t("tocOpen");
     $("skipLink").textContent = t("skip");
     $("langGroup").setAttribute("aria-label", t("langLabel"));
     Array.prototype.forEach.call($("langGroup").querySelectorAll("button"), function (btn) {
@@ -12049,7 +12328,12 @@ button.level__seg {
       case "prev": go(state.index - 1, true); break;
       case "next": go(state.index + 1, true); break;
       case "restart": go(0, true); break;
-      case "goto": go(Number(el.getAttribute("data-index")), true); break;
+      case "goto":
+        if ($("tocDialog").open) closeContents();
+        go(Number(el.getAttribute("data-index")), true);
+        break;
+      case "toc-open": openContents(); break;
+      case "toc-close": closeContents(); break;
       case "lang":
         state.lang = el.getAttribute("data-lang");
         savePref("gca-lang", state.lang);
@@ -12152,6 +12436,10 @@ button.level__seg {
     if (event.target === $("verifyDialog")) closeDialog();
   });
 
+  $("tocDialog").addEventListener("click", function (event) {
+    if (event.target === $("tocDialog")) closeContents();
+  });
+
   doc.addEventListener("change", function (event) {
     var el = event.target;
     if (el && el.tagName === "SELECT" && el.getAttribute("data-pick")) {
@@ -12188,7 +12476,7 @@ button.level__seg {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     var target = event.target;
     if (target && target.closest && target.closest("input, textarea, select, dialog, .ct")) return;
-    if ($("verifyDialog").open) return;
+    if ($("verifyDialog").open || $("tocDialog").open) return;
     if (event.key === "ArrowRight") go(state.index + 1, true);
     else if (event.key === "ArrowLeft") go(state.index - 1, true);
   });
