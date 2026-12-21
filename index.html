@@ -2046,6 +2046,10 @@ button.level__seg {
   border-radius: 8px;
 }
 
+.tscroll--full {
+  max-height: none;
+}
+
 .tscroll .tbl thead th {
   position: sticky;
   top: 0;
@@ -2174,6 +2178,20 @@ button.level__seg {
 
 .tbl--mc th[scope="row"] {
   min-width: 10em;
+}
+
+/* codons with a changed contribution, by octet and third letter */
+.w__title--next {
+  margin-top: 16px;
+}
+
+.tbl--parts th,
+.tbl--parts td {
+  text-align: left;
+}
+
+.tbl--parts .chg {
+  margin: 0;
 }
 
 .tbl--mc th[scope="row"] span {
@@ -2648,10 +2666,10 @@ button.level__seg {
 {
  "source": {
   "public_repository": "https://github.com/RuslanKhafizov/genetic-code-arithmetic",
-  "release": "v2.2.12",
-  "commit": "033bdfda04e4abdb5c74e8d6372332f0007248fb",
-  "commit_date": "2026-12-08",
-  "copied_on": "2026-12-08",
+  "release": "v3.2.1",
+  "commit": "ce8eb704793d4490b6d0731fa620d0e186a5292b",
+  "commit_date": "2026-12-19",
+  "copied_on": "2026-12-21",
   "preprint_doi": "10.5281/zenodo.20751290",
   "software_concept_doi": "10.5281/zenodo.20360037"
  },
@@ -4296,6 +4314,49 @@ button.level__seg {
     return own.join(";") === standardProfile(model).join(";");
   }
 
+  // How the smallest solution with equal halves reaches the smallest one with
+  // divisibility, and what the assignment changes against the standard code.
+  //   unit        growth of the full sum when every stop codon gets one unit
+  //               more and the halves stay equal (ATG gets sA - sK units)
+  //   repP, repN  how many times this is repeated up to the solution with
+  //               divisibility
+  //   parts       the codons whose contribution differs from the standard
+  //               code at Key 1, by octet and third letter, with the net change
+  // Null when the table has no unique joint solution.
+  function ncbiWhy(model, id, poolModel) {
+    var s = ncbiSolve(model, id, poolModel);
+    var assign = s.Mod.assign;
+    if (!assign) return null;
+    var code = ncbiCode(model, id, poolModel);
+    var k1 = GCA.assignFromKey(model, "key1");
+    var unit = 2 * s.sA;
+    function repeats(q) {
+      return unit === 0 || s.Bal[q].total === null ? null : (s.Mod[q].total - s.Bal[q].total) / unit;
+    }
+    var parts = [];
+    ["oct1", "oct2"].forEach(function (sec) {
+      model.ORDER.forEach(function (letter) {
+        var part = { key: sec + ":" + letter, sec: sec, letter: letter, codons: [], P: 0, N: 0 };
+        model.groupByKey[part.key].codons.forEach(function (c) {
+          var own = sumCode(model, [c], code, assign);
+          var std = GCA.sum(model, [c], k1);
+          if (own.P === std.P && own.N === std.N) return;
+          part.codons.push({ codon: c, P: own.P - std.P, N: own.N - std.N });
+          part.P += own.P - std.P;
+          part.N += own.N - std.N;
+        });
+        if (part.codons.length) parts.push(part);
+      });
+    });
+    return {
+      sK: s.sK, sA: s.sA, unit: unit,
+      balP: s.Bal.P.total, balN: s.Bal.N.total,
+      totalP: s.Mod.P.total, totalN: s.Mod.N.total,
+      repP: repeats("P"), repN: repeats("N"),
+      parts: parts,
+    };
+  }
+
   /* ---------- codon position, modulus, representation ---------- */
 
   // Keto minus Amino at the three codon positions of the pool of a code view.
@@ -5740,6 +5801,17 @@ button.level__seg {
       f["t" + id + "StartP"] = s.start.P;
       f["t" + id + "StartN"] = s.start.N;
     });
+    // The tables with the full sums of the standard code at Key 1 but with
+    // another pool (step "ncbiWhy").
+    f.whyTables = f.profileExtra.concat(f.totalsOnly).sort(function (a, b) { return a - b; });
+    var why = f.whyTables.map(function (id) { return ncbiWhy(model, id, 1); });
+    f.whyTwo = f.whyTables.filter(function (id, i) { return why[i].unit === 2; });
+    f.whyPmin = Math.min.apply(null, why.map(function (w) { return w.repP; }));
+    f.whyPmax = Math.max.apply(null, why.map(function (w) { return w.repP; }));
+    f.whyNmin = Math.min.apply(null, why.map(function (w) { return w.repN; }));
+    f.whyNmax = Math.max.apply(null, why.map(function (w) { return w.repN; }));
+    f.t12Oct1 = ncbiSolve(model, 12, 1).oct1;
+    f.t26Oct1 = ncbiSolve(model, 26, 1).oct1;
     f.symStops = tables(symmetricStops);
     f.costP = ncbiSolve(model, 1, 1).costP;
     f.costN = ncbiSolve(model, 1, 1).costN;
@@ -5797,6 +5869,49 @@ button.level__seg {
       // the sum of the structural Octet I.
       profileIsEq: same(f.profileM1, f.modEqM1) && same(f.profileM2, f.modEqM2),
       profileExtraBothModels: f.profileExtra.every(function (id) { return f.profileM2.indexOf(id) >= 0; }),
+      // Tables 12 and 26: the full sums and every group taken over the whole
+      // table coincide, the sums of both octets do not.
+      totalsOnlyGroups: f.totalsOnly.every(function (id) {
+        var own = profile(model, ncbiCode(model, id, 1), ncbiSolve(model, id, 1).Mod.assign);
+        var std = standardProfile(model);
+        return model.groups.every(function (g, i) {
+          if (g.sec === "all") return own[i] === std[i];
+          return g.letters.length < 4 || own[i] !== std[i];
+        });
+      }),
+      // Stop codons in Keto and in Amino, and the growth of the full sum.
+      whyStops: f.whyTables.map(function (id, i) { return [id, why[i].sK, why[i].sA, why[i].unit].join(" "); }),
+      whyBothModels: f.whyTables.every(function (id, i) {
+        return JSON.stringify(ncbiWhy(model, id, 2)) === JSON.stringify(why[i]);
+      }),
+      // A whole number of repeats below 37, and no multiple of 37 before.
+      whyFirst: why.every(function (w) {
+        return gcd(w.unit, MOD) === 1 && [["balP", "repP"], ["balN", "repN"]].every(function (pair) {
+          var n = w[pair[1]];
+          if (Math.floor(n) !== n || n <= 0 || n >= MOD) return false;
+          for (var k = 0; k < n; k++) {
+            if (mod(w[pair[0]] + k * w.unit, MOD) === 0) return false;
+          }
+          return mod(w[pair[0]] + n * w.unit, MOD) === 0;
+        });
+      }),
+      // The six tables with the whole profile: every changed contribution
+      // lies in {G} or {A} of Octet II, and each of the two cancels out.
+      whyTwoParts: f.profileExtra.every(function (id) {
+        var parts = why[f.whyTables.indexOf(id)].parts;
+        return same(parts.map(function (part) { return part.key; }).sort(), ["oct2:A", "oct2:G"]) &&
+          parts.every(function (part) { return part.P === 0 && part.N === 0; });
+      }),
+      // Tables 12 and 26: ATG gains exactly what CTG loses.
+      whyBetweenOctets: f.totalsOnly.every(function (id) {
+        var parts = why[f.whyTables.indexOf(id)].parts;
+        return parts.length === 2 && parts[0].key === "oct1:G" && parts[1].key === "oct2:G" &&
+          parts[0].codons.length === 1 && parts[0].codons[0].codon === "CTG" &&
+          parts[1].codons.length === 1 && parts[1].codons[0].codon === START &&
+          parts[0].P < 0 && parts[0].N < 0 &&
+          parts[0].P + parts[1].P === 0 && parts[0].N + parts[1].N === 0;
+      }),
+      whyCTG: [1].concat(f.totalsOnly).map(function (id) { return model.ncbiById[id].letters.CTG; }).join(""),
       // The step from equal halves to equal halves with divisibility costs
       // the standard pool the least, in protons and in neutrons separately.
       costSmallest: [1, 2].every(function (pm) {
@@ -6267,6 +6382,7 @@ button.level__seg {
   GCA.ncbiMetrics = ncbiMetrics;
   GCA.ncbiSolve = ncbiSolve;
   GCA.ncbiProfileSame = ncbiProfileSame;
+  GCA.ncbiWhy = ncbiWhy;
   GCA.positionAsymmetry = positionAsymmetry;
   GCA.primeScan = primeScan;
   GCA.repAnchors = repAnchors;
@@ -6342,6 +6458,8 @@ button.level__seg {
       capCustom: "уровень: пробное назначение",
 
       tblTitle: "Таблица стандартного кода",
+      tblTitleNcbi: "Таблица кода {id}",
+      tblTitleRandom: "Таблица случайного кода",
       tblAria: "Таблица 64 кодонов. Стрелки перемещают по кодонам.",
       qselLabel: "В клетках",
       q_P: "протоны",
@@ -6646,6 +6764,20 @@ button.level__seg {
       naEqDetail: "{n} и {t}",
       naProfile: "Все {{nGroups}} группы дают те же суммы, что стандартный код при Key 1",
       naSameKey: "Назначение то же, что у стандартного кода",
+      nwHint: "Стандартный код и таблицы с теми же полными суммами, Модель {m}. Нажмите на строку, чтобы показать таблицу.",
+      nwStops: "Стоп-кодонов: Кето · Амино",
+      nwUnit: "Рост за повтор",
+      nwBal: "Суммы при равных половинах: P · N",
+      nwRep: "Повторов: P · N",
+      nwPartsLine: "Кодоны, вклад которых отличается от стандартного кода при Key 1 (протоны / нейтроны):",
+      nwPart: "Часть таблицы",
+      nwPartName: "{o}, третья буква {x}",
+      nwChange: "Изменение вклада",
+      nwNet: "Вместе",
+      nwSame: "Вклады всех кодонов те же, что у стандартного кода при Key 1.",
+      nwNoAssign: "У этой таблицы нет единственного назначения с равенством и делимостью, поэтому вклады не сравниваются.",
+      nwTotals: "Полные суммы те же, что у стандартного кода при Key 1",
+      nwTotalsDetail: "{p} и {n}",
 
       ptTitle: "Шесть половин: {pos}",
       ptHalf: "Половина",
@@ -6824,6 +6956,8 @@ button.level__seg {
       capCustom: "level: trial assignment",
 
       tblTitle: "Table of the standard code",
+      tblTitleNcbi: "Code table {id}",
+      tblTitleRandom: "Table of a random code",
       tblAria: "Table of 64 codons. Arrow keys move between codons.",
       qselLabel: "In cells",
       q_P: "protons",
@@ -7128,6 +7262,20 @@ button.level__seg {
       naEqDetail: "{n} and {t}",
       naProfile: "All {{nGroups}} groups give the same sums as the standard code at Key 1",
       naSameKey: "The assignment is the same as for the standard code",
+      nwHint: "The standard code and the tables with the same full sums, Model {m}. Click a row to show the table.",
+      nwStops: "Stop codons: Keto · Amino",
+      nwUnit: "Growth per repeat",
+      nwBal: "Sums with equal halves: P · N",
+      nwRep: "Repeats: P · N",
+      nwPartsLine: "Codons whose contribution differs from the standard code at Key 1 (protons / neutrons):",
+      nwPart: "Part of the table",
+      nwPartName: "{o}, third letter {x}",
+      nwChange: "Change of the contribution",
+      nwNet: "Together",
+      nwSame: "All codons contribute the same as in the standard code at Key 1.",
+      nwNoAssign: "This table has no unique assignment with equal halves and divisibility, so the contributions are not compared.",
+      nwTotals: "The full sums are the same as in the standard code at Key 1",
+      nwTotalsDetail: "{p} and {n}",
 
       ptTitle: "Six halves: {pos}",
       ptHalf: "Half",
@@ -7696,13 +7844,13 @@ button.level__seg {
             ru: [
               "Теперь другое деление таблицы. В восьми клетках из шестнадцати третья буква не меняет аминокислоту: все четыре кодона клетки обозначают одно и то же. Эти {{cnt_se_oct1_ACGT}} кодона — Октет I, остальные восемь клеток — Октет II. Деление ввёл Ю. Б. Румер.",
               "В Октете I нет служебных кодонов, поэтому его суммы не зависят от назначений: P = {{se_oct1_ACGT_P}}, N = {{se_oct1_ACGT_N}}, T = {{se_oct1_ACGT_T}}, Δ = {{se_oct1_ACGT_D}}. Нуклонная сумма T кратна 37: {{se_oct1_ACGT_T}} = {{dec se_oct1_ACGT_T}}.",
-              "Все четыре числа делятся ещё и на 100. Эту «круглость» статья отмечает описательно: заранее выбранным критерием служит только делимость на 37.",
+              "Все четыре числа делятся ещё и на 100. Такую «круглость» статья тоже отмечает, но основной критерий, выбранный заранее, — делимость на 37.",
               "Переключите уровень под заголовком: числа Октета I не меняются.",
             ],
             en: [
               "Now a different division of the table. In eight cells out of sixteen the third letter does not change the amino acid: all four codons of the cell stand for the same thing. These {{cnt_se_oct1_ACGT}} codons are Octet I; the other eight cells are Octet II. The division was introduced by Yu. B. Rumer.",
               "Octet I holds no service codons, so its sums do not depend on any assignment: P = {{se_oct1_ACGT_P}}, N = {{se_oct1_ACGT_N}}, T = {{se_oct1_ACGT_T}}, Δ = {{se_oct1_ACGT_D}}. The nucleon sum T is a multiple of 37: {{se_oct1_ACGT_T}} = {{dec se_oct1_ACGT_T}}.",
-              "All four numbers are divisible by 100 as well. The paper notes this roundness descriptively: the only criterion chosen in advance is divisibility by 37.",
+              "All four numbers are divisible by 100 as well. The paper records such roundness too, but the main criterion chosen in advance is divisibility by 37.",
               "Switch the level under the heading: the numbers of Octet I do not change.",
             ],
           },
@@ -7776,12 +7924,12 @@ button.level__seg {
           body: {
             ru: [
               "Половина Пиримидины — кодоны, которые кончаются на C или T, — тоже не содержит служебных кодонов и от назначений не зависит. Её суммы: T = {{se_all_CT_T}}, P = {{se_all_CT_P}}, N = {{se_all_CT_N}}, Δ = {{se_all_CT_D}} = {{dec se_all_CT_D}}.",
-              "Заранее выбранному критерию здесь отвечает Δ. Ещё два свойства статья отмечает только описательно: N делится на 100, а T равно 2 в степени {{pyrExp}}.",
+              "Основному критерию, делимости на 37, здесь отвечает Δ. N делится на 100, то есть это тоже «круглое» число. А то, что T равно 2 в степени {{pyrExp}}, — дополнительное описательное наблюдение.",
               "Группы C и T — две равные половины Пиримидинов, поэтому их числа ровно вдвое меньше: Δ = {{se_all_C_D}} = {{dec se_all_C_D}}. Это масштабирование, а не отдельный результат.",
             ],
             en: [
               "The Pyrimidine half — codons ending in C or T — also holds no service codons and does not depend on any assignment. Its sums: T = {{se_all_CT_T}}, P = {{se_all_CT_P}}, N = {{se_all_CT_N}}, Δ = {{se_all_CT_D}} = {{dec se_all_CT_D}}.",
-              "Here it is Δ that meets the criterion chosen in advance. Two more properties are noted by the paper only descriptively: N is divisible by 100, and T equals 2 to the power {{pyrExp}}.",
+              "Here it is Δ that meets the main criterion, divisibility by 37. N is divisible by 100, so it is a round number as well. That T equals 2 to the power {{pyrExp}} is an additional descriptive observation.",
               "Groups C and T are two equal halves of Pyrimidine, so their numbers are exactly half as large: Δ = {{se_all_C_D}} = {{dec se_all_C_D}}. This is scaling, not a separate result.",
             ],
           },
@@ -8371,12 +8519,12 @@ button.level__seg {
           body: {
             ru: [
               "При Key 1 разность Δ = P − N одинакова у всех шести половин по третьей букве: {{k1_all_GT_D}} = {{dec k1_all_GT_D}}. В пуле эта разность равна числу атомов водорода в аминокислотах; при Key 1 в неё входит и единица, приписанная ATG (у стоп-кодонов P и N равны, и к Δ они ничего не добавляют). Для Кето, Амино, Сильных и Слабых равенство Δ следует из равенства по P и N. Для Пуринов и Пиримидинов равенство Δ условием не задавалось.",
-              "На уровне одной буквы: в Октете I у каждой из четырёх групп Δ = {{se_oct1_C_D}}, в Октете II при Key 1 — {{k1_oct2_G_D}} у каждой. У пиримидиновых групп C и T это значение от назначений не зависит. У пуриновой группы G в пуле было {{se_oct2_G_D}}; недостающую единицу добавляет ATG, которому Key 1 приписывает {{k1StartP}} протон и {{k1StartN}} нейтронов.",
+              "На уровне одной буквы: в Октете I у каждой из четырёх групп Δ = {{se_oct1_C_D}}, в Октете II при Key 1 — {{k1_oct2_G_D}} у каждой. У пиримидиновых групп C и T это значение от назначений не зависит. У пуриновой группы A оно такое же уже в пуле — из равенства C и T это не следует; стоп-кодоны с равными P и N его не меняют. У группы G в пуле было {{se_oct2_G_D}}; недостающую единицу добавляет ATG, которому Key 1 приписывает {{k1StartP}} протон и {{k1StartN}} нейтронов.",
               "Сумма по октетам даёт {{k1_all_G_D}} = {{dec k1_all_G_D}} у каждой из четырёх групп по одной букве. При Key 0 у группы G было {{k0_all_G_D}}. Переключайте уровень под заголовком и следите за группой G.",
             ],
             en: [
               "At Key 1 the difference Δ = P − N is the same for all six halves by third letter: {{k1_all_GT_D}} = {{dec k1_all_GT_D}}. In the pool this difference counts the hydrogen atoms of the amino acids; at Key 1 it also includes the unit assigned to ATG (stop codons have equal P and N and add nothing to Δ). For Keto, Amino, Strong and Weak the equality of Δ follows from their equality in P and N. For Purine and Pyrimidine the equality of Δ was not a condition.",
-              "At the one-letter level: in Octet I each of the four groups has Δ = {{se_oct1_C_D}}; in Octet II at Key 1 each has {{k1_oct2_G_D}}. For the pyrimidine groups C and T this value does not depend on any assignment. The purine group G had {{se_oct2_G_D}} in the pool; the missing unit is added by ATG, to which Key 1 assigns {{k1StartP}} proton and {{k1StartN}} neutrons.",
+              "At the one-letter level: in Octet I each of the four groups has Δ = {{se_oct1_C_D}}; in Octet II at Key 1 each has {{k1_oct2_G_D}}. For the pyrimidine groups C and T this value does not depend on any assignment. The purine group A has the same value already in the pool, which does not follow from the equality of C and T; stop codons with equal P and N do not change it. Group G had {{se_oct2_G_D}} in the pool; the missing unit is added by ATG, to which Key 1 assigns {{k1StartP}} proton and {{k1StartN}} neutrons.",
               "The sum over the octets gives {{k1_all_G_D}} = {{dec k1_all_G_D}} for each of the four one-letter groups. At Key 0 group G had {{k0_all_G_D}}. Switch the level under the heading and watch group G.",
             ],
           },
@@ -8754,13 +8902,13 @@ button.level__seg {
               "Добавим второе условие Key 1 — делимость протонной и нейтронной сумм всей таблицы на 37. Совместное решение есть не у всех: при Модели 1 его нет у таблиц {{list modNoneM1}}.",
               "Теперь равенство нейтронной суммы таблицы и суммы Октета I выполняется у {{modEqCountM1}} таблиц из {{modSolvedM1}} (при Модели 2 — у {{modEqCountM2}} из {{modSolvedM2}}). К таблицам со стандартным пулом добавляются {{list profileExtra}}. У этих {{nProfileExtra}} таблиц после назначения совпадают со стандартным кодом при Key 1 все четыре суммы во всех {{nGroups}} группах.",
               "Но сами назначения другие. У таблицы 2 стоп-кодон получает ({{t2StopP}}, {{t2StopN}}), а ATG — ({{t2StartP}}, {{t2StartN}}); у таблицы 10 — ({{t10StopP}}, {{t10StopN}}) и ({{t10StartP}}, {{t10StartN}}). Назначение стандартного кода — стоп-кодон ({{k1StopP}}, {{k1StopN}}), ATG ({{k1StartP}}, {{k1StartN}}) — получается только при стандартном пуле: у таблиц {{list sameKeyM1}} в Модели 1, {{list sameKeyM2}} в Модели 2.",
-              "Одни и те же итоговые суммы, таким образом, не выделяют стандартный код: таблицы {{list cheaper}} дают весь профиль групп даже при меньшем суммарном вкладе служебных кодонов. А у таблиц {{list totalsOnly}} совпадают только полные суммы, {{k1AllP}} и {{k1AllN}}, но не суммы отдельных групп. Выберите таблицу 10 и сравните панель групп с таблицей 1.",
+              "Одни и те же итоговые суммы, таким образом, не выделяют стандартный код: таблицы {{list cheaper}} дают весь профиль групп даже при меньшем суммарном вкладе служебных кодонов. А у таблиц {{list totalsOnly}} совпадают полные суммы, {{k1AllP}} и {{k1AllN}}, и суммы групп по всей таблице, но не суммы октетов; почему — на шаге {{step ncbiWhy}}. Выберите таблицу 10 и сравните панель групп с таблицей 1.",
             ],
             en: [
               "Add the second condition of Key 1 — divisibility of the proton and neutron sums of the whole table by 37. Not every table has a joint solution: under Model 1 tables {{list modNoneM1}} have none.",
               "The neutron sum of the table now equals the sum of Octet I for {{modEqCountM1}} of {{modSolvedM1}} tables (under Model 2, for {{modEqCountM2}} of {{modSolvedM2}}). Tables {{list profileExtra}} join those with the standard pool. For these {{nProfileExtra}} tables, after the assignment, all four sums in all {{nGroups}} groups coincide with the standard code at Key 1.",
               "But the assignments themselves differ. In table 2 a stop codon gets ({{t2StopP}}, {{t2StopN}}) and ATG gets ({{t2StartP}}, {{t2StartN}}); in table 10, ({{t10StopP}}, {{t10StopN}}) and ({{t10StartP}}, {{t10StartN}}). The assignment of the standard code — stop codon ({{k1StopP}}, {{k1StopN}}), ATG ({{k1StartP}}, {{k1StartN}}) — arises only with the standard pool: for tables {{list sameKeyM1}} under Model 1; {{list sameKeyM2}} under Model 2.",
-              "So the same final sums do not single out the standard code: tables {{list cheaper}} give the whole group profile with an even smaller total contribution of the service codons. And for tables {{list totalsOnly}} only the full sums, {{k1AllP}} and {{k1AllN}}, coincide, not the sums of the individual groups. Pick table 10 and compare the group panel with table 1.",
+              "So the same final sums do not single out the standard code: tables {{list cheaper}} give the whole group profile with an even smaller total contribution of the service codons. For tables {{list totalsOnly}} the full sums, {{k1AllP}} and {{k1AllN}}, and the sums of the groups taken over the whole table coincide, but the sums of the octets do not; step {{step ncbiWhy}} shows why. Pick table 10 and compare the group panel with table 1.",
             ],
           },
           scene: {
@@ -8770,6 +8918,32 @@ button.level__seg {
         },
         {
           id: "10-7",
+          key: "ncbiWhy",
+          level: "custom",
+          kind: { ru: "следствие условий подбора", en: "a consequence of the conditions" },
+          title: { ru: "Почему суммы совпадают", en: "Why the sums coincide" },
+          body: {
+            ru: [
+              "Почему у таких разных кодов получаются одни и те же полные суммы, {{k1AllP}} и {{k1AllN}}? Возьмём наименьшее назначение, при котором равны только половины, и добавим каждому стоп-кодону по единице, сохраняя это равенство. У таблиц {{list whyTwo}} в каждой половине по одному стоп-кодону: полная сумма вырастет на 2, а значение ATG не изменится. У таблицы 2 в каждой половине по два стоп-кодона, и сумма вырастет на 4. У таблиц {{list totalsOnly}}, как у стандартного кода, в Амино на один стоп-кодон больше, чем в Кето; чтобы половины остались равны, единицу получает и ATG, и сумма тоже растёт на 4.",
+              "Будем это повторять. Числа 2 и 4 взаимно просты с 37, поэтому на каждые 37 повторов подряд приходится ровно одна сумма, кратная 37. До {{k1AllP}} по протонам нужно от {{whyPmin}} до {{whyPmax}} повторов, до {{k1AllN}} по нейтронам — от {{whyNmin}} до {{whyNmax}}. Значит, у всех восьми таблиц {{k1AllP}} и {{k1AllN}} — первые достижимые кратные 37.",
+              "У таблиц {{list profileExtra}} совпадают и суммы всех {{nGroups}} групп. Вклады кодонов отличаются у них от стандартного кода при Key 1 только в двух частях Октета II: среди кодонов с третьей буквой G, которые входят в Кето, и с третьей буквой A, которые входят в Амино. Полные суммы те же, и половины равны, поэтому внутри каждой из двух частей изменения взаимно погашаются. А все группы составлены из таких частей — их восемь, по четыре третьи буквы в каждом октете.",
+              "У таблиц {{list totalsOnly}} изменения погашаются между октетами. Кодон CTG из Октета I читается там не как лейцин, а как серин (таблица 12) или аланин (таблица 26), и его вклад меньше. Ровно на столько же больше вклад ATG в Октете II. Оба кодона кончаются на G, поэтому суммы групп по всей таблице сохраняются, а суммы октетов — нет: нуклонная сумма восьми клеток Октета I равна {{t12Oct1}} и {{t26Oct1}} вместо {{se_oct1_ACGT_T}}.",
+            ],
+            en: [
+              "Why do such different codes end up with the same full sums, {{k1AllP}} and {{k1AllN}}? Take the smallest assignment at which only the halves are equal, and give every stop codon one unit more while keeping them equal. Tables {{list whyTwo}} have one stop codon in each half: the full sum grows by 2, and the value of ATG does not change. Table 2 has two stop codons in each half, and the sum grows by 4. In tables {{list totalsOnly}}, as in the standard code, Amino has one stop codon more than Keto; to keep the halves equal, ATG gets a unit as well, and the sum again grows by 4.",
+              "Now repeat this. Both 2 and 4 are coprime with 37, so every 37 repeats in a row contain exactly one sum that is a multiple of 37. Reaching {{k1AllP}} in protons takes from {{whyPmin}} to {{whyPmax}} repeats, and reaching {{k1AllN}} in neutrons takes from {{whyNmin}} to {{whyNmax}}. So in all eight tables {{k1AllP}} and {{k1AllN}} are the first multiples of 37 that can be reached.",
+              "In tables {{list profileExtra}} the sums of all {{nGroups}} groups coincide as well. Their codon contributions differ from the standard code at Key 1 only in two parts of Octet II: among the codons with third letter G, which belong to Keto, and with third letter A, which belong to Amino. The full sums are the same and the halves are equal, so within each of the two parts the changes cancel out. And all the groups are built from such parts; there are eight of them, four third letters in each octet.",
+              "In tables {{list totalsOnly}} the changes cancel between the octets. There the codon CTG of Octet I reads not as leucine but as serine (table 12) or alanine (table 26), and its contribution is smaller. The contribution of ATG in Octet II is larger by exactly the same amount. Both codons end in G, so the sums of the groups taken over the whole table are kept, while the sums of the octets are not: the nucleon sum of the eight cells of Octet I is {{t12Oct1}} and {{t26Oct1}} instead of {{se_oct1_ACGT_T}}.",
+            ],
+          },
+          scene: {
+            cell: "N", sets: "service", variant: "ncbi", amode: true, pick: ["table", "pmodel", "amode"],
+            tableStart: 10, amodeStart: "mod", readout: "ncbiWhy", listMode: "why",
+            panel: ["oct2:G", "oct2:A", "oct1:G"],
+          },
+        },
+        {
+          id: "10-8",
           key: "ncbiSum",
           level: "custom",
           kind: { ru: "вывод и его границы", en: "conclusion and its limits" },
@@ -9117,14 +9291,14 @@ button.level__seg {
               "Модуль 37 задан заранее, и оценки предыдущих шагов его выбора не учитывают. Дополнительная проверка модуль не закрепляет: в сводках числа делимостей и среднего расстояния число 37 заменяется каждым модулем от 2 до {{scanMax}}.",
               "При каждом модуле можно посчитать, какая доля кодов выглядит не менее необычно, чем данный код. Лучший модуль кода — тот, при котором эта доля наименьшая. Его находят у каждого кода — и у стандартного, и у каждого случайного. Поправленная оценка считает случайные коды, которые при своём лучшем модуле выглядят не менее необычно, чем стандартный код при своём.",
               "По числу делимостей лучшим модулем стандартного кода остаётся 37; с поправкой не слабее него {{scanS2Corr}} случайных кодов из миллиона. По среднему расстоянию лучшим оказывается {{scanSenseBest}}: все четыре величины {{nOct1Groups}} групп Октета I кратны {{scanSenseBest}} (шаг {{step modControl}}). С поправкой не слабее — {{scanSenseCorr}} из миллиона. Обе оценки — около трёх тысячных.",
-              "При модулях от 2 до {{scanMid}} поправленные результаты — {{scanS2Corr100}} и {{scanSenseCorr100}} из миллиона, при простых модулях до {{scanPrimeMax}} — {{scanS2CorrPrime}} и {{scanSenseCorrPrime}}; при закреплённом метионине — того же порядка. Поправка учитывает только выбор модуля, но не выбор групп, пула, представления молекул и самих сводок.",
+              "При модулях от 2 до {{scanMid}} поправленные результаты — {{scanS2Corr100}} и {{scanSenseCorr100}} из миллиона, при простых модулях до {{scanPrimeMax}} — {{scanS2CorrPrime}} и {{scanSenseCorrPrime}}. Если метионин закреплён, на всех модулях от 2 до {{scanMax}} получаются {{scanMetS2Corr}} и {{scanMetSenseCorr}} при тех же лучших модулях, а на других наборах — значения того же порядка. Поправка учитывает только выбор модуля, но не выбор групп, пула, представления молекул и самих сводок.",
               "Этот расчёт страница не повторяет: каждый из миллиона кодов пришлось бы проверить при каждом модуле, и всё это дважды. Страница пересчитывает значения сводок стандартного кода при каждом модуле и сверяет с опубликованной таблицей значения при 37 и при лучшем модуле.",
             ],
             en: [
               "The modulus 37 is set in advance, and the estimates of the previous steps do not account for its choice. An additional check does not fix the modulus: in the summaries of the number of divisibilities and of the mean distance, 37 is replaced by every modulus from 2 to {{scanMax}}.",
               "For each modulus one can count what share of codes looks at least as unusual as a given code. The best modulus of a code is the one with the smallest share. It is found for every code — the standard one and each random one. The corrected estimate counts the random codes that, under their own best modulus, look at least as unusual as the standard code under its own.",
               "By the number of divisibilities the best modulus of the standard code is still 37; with the correction, {{scanS2Corr}} random codes in a million are no weaker. By the mean distance the best one is {{scanSenseBest}}: all four quantities of the {{nOct1Groups}} groups of Octet I are multiples of {{scanSenseBest}} (step {{step modControl}}). With the correction, {{scanSenseCorr}} in a million are no weaker. Both estimates are about three in a thousand.",
-              "With moduli from 2 to {{scanMid}} the corrected results are {{scanS2Corr100}} and {{scanSenseCorr100}} in a million; with prime moduli up to {{scanPrimeMax}}, {{scanS2CorrPrime}} and {{scanSenseCorrPrime}}; with methionine fixed, of the same order. The correction accounts only for the choice of modulus, not for the choice of groups, pool, molecular representation or the summaries themselves.",
+              "With moduli from 2 to {{scanMid}} the corrected results are {{scanS2Corr100}} and {{scanSenseCorr100}} in a million; with prime moduli up to {{scanPrimeMax}}, {{scanS2CorrPrime}} and {{scanSenseCorrPrime}}. With methionine fixed, all moduli from 2 to {{scanMax}} give {{scanMetS2Corr}} and {{scanMetSenseCorr}} with the same best moduli, and the other sets give values of the same order. The correction accounts only for the choice of modulus, not for the choice of groups, pool, molecular representation or the summaries themselves.",
               "The page does not repeat this calculation: every one of the million codes would have to be checked under every modulus, and all of it twice. The page recomputes the values of the standard code's summaries under every modulus and checks those at 37 and at the best modulus against the published table.",
             ],
           },
@@ -9144,14 +9318,14 @@ button.level__seg {
               "Ещё одна проверка сужает перестановки. Метионин закреплён за ATG, а каждая другая аминокислота может перейти только в блок того же размера: двухкодоновая — в двухкодоновый, шестикодоновая — в шестикодоновый. Изолейцин остаётся на месте, потому что только у него три кодона. У триптофана один кодон, а вторая однокодоновая аминокислота, метионин, закреплена за ATG.",
               "Групповые суммы тогда зависят лишь от двух выборов: какие {{eqTwoCT}} из {{eqTwo}} двухкодоновых аминокислот займут блоки с третьей буквой C или T и какая из {{eqSix}} шестикодоновых займёт блок серина. Остальные перестановки сумм не меняют. Поэтому все перестановки делятся на {{eqClasses}} равновероятных класса, по {{big eqPerClass}} в каждом, и вероятности считаются точно — перебором классов, без случайных чисел. Страница перебирает их сама и сверяет с опубликованной таблицей.",
               "Во всех классах одинаковы протонная и нейтронная суммы всего пула, разности Кето и Амино, назначение Key 1 и нуклонная сумма Октета I: в Октет I входят по четыре кодона каждой аминокислоты с четырьмя или шестью кодонами. Значит, при любой такой перестановке сохраняется и равенство нейтронной суммы таблицы при Key 1 с суммой Октета I. Из {{eqS2Values}} величин девяти главных групп постоянны {{eqS2Const}}, в том числе {{eqS2ConstDiv}} из {{eqS2Div}} делимостей стандартного кода. Число делимостей в классах — {{eqS2Min}}, {{mcS2Obs}} или {{eqS2Max}}.",
-              "Не слабее стандартного кода оказываются {{eqS2Tail}} из {{eqClasses}} классов по числу делимостей, {{eqSenseTail}} — по среднему расстоянию и {{eqPosTail}} — по среднему без точных попаданий. По группам без служебных кодонов, при Key 0 и при Key 1 — {{eqS3Tail}}, {{eqKey0Tail}} и {{eqKey1Tail}}; составное событие выполняется во всех классах. При таких перестановках стандартный код не выделяется ни по одной сводке.",
+              "Не слабее стандартного кода оказываются {{eqS2Tail}} из {{eqClasses}} классов по числу делимостей, {{eqSenseTail}} — по среднему расстоянию и {{eqPosTail}} — по среднему без точных попаданий. По группам без служебных кодонов, при Key 0 и при Key 1 — {{eqS3Tail}}, {{eqKey0Tail}} и {{eqKey1Tail}}; составное событие выполняется во всех классах, потому что обе его суммы не меняются. При таких перестановках стандартный код не выделяется ни по одной сводке.",
               "Обе модели с закреплённым метионином различаются лишь одним: разрешены ли перестановки между блоками разного размера, которые меняют число кодонов у аминокислот. Значит, редкость, найденная на предыдущих шагах, зависит от таких перестановок.",
             ],
             en: [
               "One more check narrows the permutations. Methionine is fixed at ATG, and every other amino acid may move only to a block of the same size: a two-codon one to a two-codon block, a six-codon one to a six-codon block. Isoleucine stays in place because it alone has three codons. Tryptophan has one codon, and the other amino acid with one codon, methionine, is fixed at ATG.",
               "The group sums then depend on just two choices: which {{eqTwoCT}} of the {{eqTwo}} two-codon amino acids take the blocks with third letter C or T, and which of the {{eqSix}} six-codon ones takes the block of serine. The other permutations do not change the sums. So all permutations fall into {{eqClasses}} equally likely classes of {{big eqPerClass}} each, and the probabilities are computed exactly — by going through the classes, without random numbers. The page goes through them itself and checks the result against the published table.",
               "In all classes the proton and neutron sums of the entire pool, the Keto and Amino differences, the assignment Key 1 and the nucleon sum of Octet I are the same: Octet I holds four codons of every amino acid with four or six codons. Hence under any such permutation the neutron sum of the table at Key 1 still equals the sum of Octet I. Of the {{eqS2Values}} values of the nine main groups, {{eqS2Const}} are constant, including {{eqS2ConstDiv}} of the {{eqS2Div}} divisibilities of the standard code. The number of divisibilities in the classes is {{eqS2Min}}, {{mcS2Obs}} or {{eqS2Max}}.",
-              "No weaker than the standard code are {{eqS2Tail}} of the {{eqClasses}} classes by the number of divisibilities, {{eqSenseTail}} by the mean distance and {{eqPosTail}} by the mean without exact hits. By the groups without service codons, at Key 0 and at Key 1: {{eqS3Tail}}, {{eqKey0Tail}} and {{eqKey1Tail}}; the compound event holds in all classes. Under such permutations the standard code does not stand out by any summary.",
+              "No weaker than the standard code are {{eqS2Tail}} of the {{eqClasses}} classes by the number of divisibilities, {{eqSenseTail}} by the mean distance and {{eqPosTail}} by the mean without exact hits. By the groups without service codons, at Key 0 and at Key 1: {{eqS3Tail}}, {{eqKey0Tail}} and {{eqKey1Tail}}; the compound event holds in all classes, because neither of its two sums changes. Under such permutations the standard code does not stand out by any summary.",
               "The two models with methionine fixed differ in one thing only: whether permutations between blocks of different sizes, which change the number of codons of the amino acids, are allowed. So the rarity found in the previous steps depends on such permutations.",
             ],
           },
@@ -9252,7 +9426,7 @@ button.level__seg {
                 list: [
                   "<b>Молекулы целиком.</b> В прежних работах аминокислоту часто делят на общую для всех часть ({{blockT}} нуклона) и боковую цепь, и многие суммы берутся только по боковым цепям. Пролин при этом требует особого приёма: его общая часть содержит {{proBlock}} нуклона, и Щербак условно переносит один нуклон из боковой цепи; в совместной работе с Макуковым этот приём назван activation key. Полное число нуклонов пролина не меняется: {{proSide}} + {{proBlock}} = {{proSideKey}} + {{blockT}} = {{ProT}}. Статья считает молекулы целиком, и такого вопроса не возникает.",
                   "<b>Один способ счёта и одна система групп.</b> Прежние работы считают и по кодонам, и сокращённо и параллельно пользуются несколькими схемами группировки кодонов. Негади, например, считал атомы водорода в боковых цепях отдельно для октетов Румера и для четырёх групп с одинаковой третьей буквой; четыре аминокислоты при этом учитывались в заряженной форме. Статья считает только по кодонам и в одной системе групп: октеты Румера и оси третьей буквы.",
-                  "<b>Протоны и нейтроны раздельно.</b> Прежние результаты, которые разбирает статья, относятся к полному числу нуклонов T или к его делению на общую часть и боковую цепь. Раздельные суммы протонов и нейтронов боковых цепей приводил Ракочевич, а Мишич предложила повторить свой анализ, заменив число нуклонов числом протонов. Статья последовательно считает P, N и разность Δ = P − N; это показывает связи, которых в одной сумме T не видно.",
+                  "<b>Протоны и нейтроны раздельно.</b> Прежние результаты, которые разбирает статья, относятся к полному числу нуклонов T или к его делению на общую часть и боковую цепь. Раздельные суммы протонов и нейтронов боковых цепей приводил Ракочевич, а Мишич упомянула подсчёт протонов как один из возможных вариантов аналогичного анализа. Статья последовательно считает P, N и разность Δ = P − N; это показывает связи, которых в одной сумме T не видно.",
                   "<b>Служебные кодоны.</b> У Щербака и в его совместной работе с Макуковым стоп-кодоны дают ноль, а ATG считается кодоном метионина — как при Key 0. В статье значения служебных кодонов не выбираются заранее, а выводятся из условий (глава {{chapter key1}}). Стоп-кодон при Key 1 получает {{k1StopP}} + {{k1StopN}} = {{k1StopT}} нуклона — столько же, сколько в варианте Панова и Филатова. Но назначения разные: там ATG остаётся метионином ({{MetT}} нуклонов), а при Key 1 у ATG {{k1StartT}} нуклон, и протоны с нейтронами заданы по отдельности.",
                   "<b>Другие коды.</b> Прежние работы рассматривают вариант, в котором TGA читается как цистеин. Статья сравнивает стандартный код со всеми {{nNcbiAlt}} другими таблицами реестра (глава {{chapter ncbi}}).",
                 ],
@@ -9264,7 +9438,7 @@ button.level__seg {
                 list: [
                   "<b>Whole molecules.</b> Earlier work often splits an amino acid into a part common to all ({{blockT}} nucleons) and a side chain, and many sums are taken over side chains only. Proline then needs a special device: its common part has {{proBlock}} nucleons, and Shcherbak notionally moves one nucleon from the side chain; in joint work with Makukov this device was called the activation key. The total nucleon number of proline does not change: {{proSide}} + {{proBlock}} = {{proSideKey}} + {{blockT}} = {{ProT}}. The paper counts whole molecules, and the question does not arise.",
                   "<b>One way of counting and one system of groups.</b> Earlier work counts both by codons and in the contracted way, and uses several schemes for grouping codons side by side. Négadi, for example, counted hydrogen atoms in side chains separately for Rumer's octets and for the four groups with the same third letter, taking four amino acids in charged form. The paper counts only by codons and in one system of groups: Rumer's octets and the axes of the third letter.",
-                  "<b>Protons and neutrons separately.</b> The earlier results discussed in the paper refer to the total nucleon number T or to its split into the common part and the side chain. Rakočević gave separate proton and neutron sums for the side chains, and Mišić proposed repeating her own analysis with proton counts in place of nucleon counts. The paper consistently counts P, N and the difference Δ = P − N; this shows links that cannot be seen in the sum T alone.",
+                  "<b>Protons and neutrons separately.</b> The earlier results discussed in the paper refer to the total nucleon number T or to its split into the common part and the side chain. Rakočević gave separate proton and neutron sums for the side chains, and Mišić mentioned proton counts as one possible basis for a similar analysis. The paper consistently counts P, N and the difference Δ = P − N; this shows links that cannot be seen in the sum T alone.",
                   "<b>Service codons.</b> In Shcherbak's calculations and his joint work with Makukov stop codons give zero, and ATG counts as a codon of methionine — as at Key 0. In the paper the values of the service codons are not chosen in advance but derived from conditions (chapter {{chapter key1}}). A stop codon at Key 1 gets {{k1StopP}} + {{k1StopN}} = {{k1StopT}} nucleons — as many as in the option of Panov and Filatov. But the assignments differ: there ATG remains methionine ({{MetT}} nucleons), while at Key 1 ATG has {{k1StartT}} nucleon, and protons and neutrons are set separately.",
                   "<b>Other codes.</b> Earlier work considers a variant in which TGA reads as cysteine. The paper compares the standard code with all {{nNcbiAlt}} other tables of the registry (chapter {{chapter ncbi}}).",
                 ],
@@ -9337,17 +9511,19 @@ button.level__seg {
               "Сравнение со случайными кодами оценивает расстановку аминокислот при закреплённом устройстве кода. Оно не описывает, как возникло само это устройство.",
               "Модуль 37 взят из прежних работ, но эти работы нашли его на самом стандартном коде, а сводки выбраны после изучения наблюдаемой структуры. Номинальные оценки не отвечают на вопрос, насколько вероятно найти какую-нибудь арифметическую закономерность, если искать по разным группам, модулям и показателям. Поправка на выбор модуля от 2 до {{scanMax}} даёт для числа делимостей и среднего расстояния {{scanS2Corr}} и {{scanSenseCorr}} кодов из миллиона (шаг {{step mcModulus}}); поиск по группам и показателям в неё не входит.",
               "Повторяющиеся соотношения получают в сводках дополнительный вес. Если группы одинакового или пропорционального состава учитывать один раз, нетипичность сохраняется (шаг {{step mcWeights}}); другие схемы весов не проверялись.",
+              "«Круглость» зависит от десятичной записи, а делимость — нет: число кратно 100, если оно делится и на 4, и на 25. На половины и четверти Октета I приходятся ровно половина и четверть его сумм, поэтому кратность 25 у них сохраняется. Такие повторы — не отдельные свидетельства, но на сравнение модулей они влияют (шаги {{step modControl}} и {{step mcModulus}}). Статистическую значимость самой «круглости» статья не оценивала.",
               "Если метионин закреплён, а аминокислоты переставляются только между блоками одинакового размера, число делимостей в девяти главных группах не меньше стандартного в {{eqS2Tail}} из {{eqClasses}} классов, а среднее расстояние не больше стандартного — в {{eqSenseTail}} (шаг {{step mcEqual}}). Редкость обоих показателей зависит от того, разрешены ли перестановки между блоками разного размера.",
               "Сравнение с таблицами NCBI ограничено самим реестром и правилами учёта кодонов с двойной ролью. Вероятностного смысла у числа совпадений нет, а после назначений разные коды могут давать один и тот же профиль групп.",
-              "Статья называет и следующий шаг. В модели Фриленда и Хёрста ошибки трансляции обходятся стандартному коду в среднем дешевле, чем большинству случайных кодов с теми же блоками. Можно проверить, остаётся ли близость к кратным 37 такой же редкой, если сравнивать стандартный код только с заданной долей случайных кодов с наименьшей стоимостью ошибок.",
+              "Случайные коды не отбирались по устойчивости к ошибкам трансляции. Между тем Фриленд и Хёрст показали, что в их модели такая ошибка в среднем обходится стандартному коду дешевле, чем подавляющему большинству случайных кодов с теми же блоками. Оценки статьи не показывают, как часто среди столь же устойчивых кодов среднее расстояние до кратных 37 не превышает значения стандартного кода.",
             ],
             en: [
               "The comparison with random codes assesses the placement of amino acids for a fixed layout of the code. It does not describe how that layout itself arose.",
               "The modulus 37 comes from earlier work, but that work found it in the standard code itself, and the summaries were chosen after the observed structure had been studied. The nominal estimates do not answer how likely it is to find some arithmetic regularity when searching over various groups, moduli and measures. The correction for the choice of modulus from 2 to {{scanMax}} gives {{scanS2Corr}} and {{scanSenseCorr}} codes in a million for the number of divisibilities and the mean distance (step {{step mcModulus}}); the search over groups and measures is not included in it.",
               "Repeated relations receive extra weight in the summaries. When groups of identical or proportional composition are counted once, the atypicality persists (step {{step mcWeights}}); other weighting schemes were not examined.",
+              "Roundness depends on decimal notation, while divisibility does not: a number is a multiple of 100 if it is divisible by both 4 and 25. The halves and quarters of Octet I carry exactly a half and a quarter of its sums, so divisibility by 25 is kept in them. Such repeats are not separate evidence, but they affect the comparison of moduli (steps {{step modControl}} and {{step mcModulus}}). The paper did not assess the statistical significance of roundness itself.",
               "With methionine fixed and the amino acids permuted only among blocks of equal size, the number of divisibilities in the nine main groups is at least the standard one in {{eqS2Tail}} of the {{eqClasses}} classes, and the mean distance is at most the standard one in {{eqSenseTail}} (step {{step mcEqual}}). The rarity of both measures depends on whether permutations between blocks of different sizes are allowed.",
               "The comparison with the NCBI tables is limited to the registry itself and to the rules for double-role codons. The number of matches has no probabilistic meaning, and after the assignments different codes can give one and the same group profile.",
-              "The paper also names a next step. In the model of Freeland and Hurst, translation errors cost the standard code less on average than most random codes with the same blocks. One can test whether the closeness to multiples of 37 remains equally rare when the standard code is compared only with a fixed share of random codes with the lowest error cost.",
+              "The random codes were not selected for robustness to translation errors. Freeland and Hurst showed that in their model such an error costs the standard code less on average than the vast majority of random codes with the same blocks. The estimates of the paper do not show how often codes that are just as robust have a mean distance to multiples of 37 no larger than that of the standard code.",
             ],
           },
           scene: { cell: "N", sets: "pool", readout: "mcSummary", panel: "all" },
@@ -9416,16 +9592,18 @@ button.level__seg {
           body: {
             ru: [
               "Найденные закономерности связывают химическое устройство таблицы кода с нуклонным составом аминокислот. Их значения зависят сразу от двух вещей: от состава молекул и от того, каким кодонам они соответствуют.",
-              "Основное согласование видно уже в пуле без назначений: нейтронная сумма {{poolN}} = {{dec poolN}}, протонная {{poolP}} = {{dec poolP}}, а различие половин Кето и Амино сводится к одной паре молекул. Key 1 показывает, что эти исходные отношения можно согласовать в полной таблице при явно заданных условиях.",
+              "Основное согласование видно уже в пуле без назначений: нейтронная сумма {{poolN}} = {{dec poolN}}, протонная {{poolP}} = {{dec poolP}}, а различие половин Кето и Амино сводится к одной паре молекул: {{kaN}} нейтронов и {{kaP}} протонов. И протонная сумма пула, и эти {{kaP}} протонов на единицу меньше нечётных кратных 37 — это наименьшее отклонение, которое допускает чётность протонных чисел. Key 1 показывает, что эти исходные отношения можно согласовать в полной таблице при явно заданных условиях.",
               "Проверки уточняют, где эта структура выделяется, — они собраны в таблице под кодом. Эти проверки не дают вероятности случайного происхождения кода.",
-              "Поиск биологических механизмов, которые могли бы объяснить найденные связи, остаётся делом дальнейших исследований: такие гипотезы должны давать проверяемые предсказания сверх уже известных числовых соотношений.",
+              "Для биологического истолкования одной редкости мало. Гипотезы, которые связывают эти делимости и равенства с работой или происхождением кода, должны давать проверяемые предсказания сверх уже известных числовых соотношений.",
+              "Итак, закономерности связывают нуклонный состав аминокислот, распределение кодонов между ними и расположение служебных кодонов. Поиск механизмов, которые могли бы объяснить эти связи, остаётся делом дальнейших исследований.",
               "Полный текст, данные и программы — в препринте и в репозитории статьи; ссылки над заголовком.",
             ],
             en: [
               "The regularities found link the chemical layout of the code table with the nucleon composition of the amino acids. Their values depend on two things at once: the composition of the molecules and the codons they correspond to.",
-              "The main agreement is already visible in the pool without assignments: the neutron sum is {{poolN}} = {{dec poolN}}, the proton sum {{poolP}} = {{dec poolP}}, and the difference between the Keto and Amino halves reduces to one pair of molecules. Key 1 shows that these original relations can be reconciled in the full table under explicitly stated conditions.",
+              "The main agreement is already visible in the pool without assignments: the neutron sum is {{poolN}} = {{dec poolN}}, the proton sum {{poolP}} = {{dec poolP}}, and the difference between the Keto and Amino halves reduces to one pair of molecules: {{kaN}} neutrons and {{kaP}} protons. Both the proton sum of the pool and these {{kaP}} protons are one below odd multiples of 37 — the smallest deviation that the even proton numbers allow. Key 1 shows that these original relations can be reconciled in the full table under explicitly stated conditions.",
               "The checks specify where this structure stands out — they are gathered in the table below the code. These checks do not give a probability that the code arose by chance.",
-              "The search for biological mechanisms that could explain the links found is left to further research: such hypotheses must give testable predictions beyond the numerical relations already known.",
+              "Rarity alone is not enough for a biological interpretation. Hypotheses that link these divisibilities and equalities to the functioning or origin of the code should give testable predictions beyond the numerical relations already known.",
+              "So the regularities link the nucleon composition of the amino acids, the distribution of codons among them and the placement of the service codons. The search for mechanisms that could explain these links is left to further research.",
               "The full text, the data and the programs are in the preprint and in the repository of the paper; the links are above the title.",
             ],
           },
@@ -9942,6 +10120,14 @@ button.level__seg {
     );
   }
 
+  // The heading of the codon table: other tables of the registry and random
+  // codes are not the standard code.
+  function tableTitle(lv) {
+    if (lv.variant === "ncbi" && lv.table !== 1) return t("tblTitleNcbi", { id: lv.table });
+    if (lv.variant === "random") return t("tblTitleRandom");
+    return t("tblTitle");
+  }
+
   function levelNow(lv) {
     if (lv.variant === "ncbi") {
       var info = {
@@ -10001,6 +10187,7 @@ button.level__seg {
       '<p class="level__now">' + levelNow(lv) + "</p>" +
       '<p class="level__note">' + t("lvNote") + "</p></div>";
     $("levelBox").innerHTML = html;
+    $("tblTitle").textContent = tableTitle(lv);
     $("tblLevel").textContent = levelCaption(lv);
     $("pnlLevel").textContent = levelCaption(lv);
   }
@@ -11183,6 +11370,11 @@ button.level__seg {
       : '<span class="muted">' + t("no") + "</span>";
   }
 
+  // A change with its sign: "+27", "−27" or "0".
+  function signed(x) {
+    return (x > 0 ? "+" : "") + GCA.fmtInt(x);
+  }
+
   function numInline(x) {
     return '<span class="numi">' + GCA.fmtInt(x) + (x !== 0 && x % GCA.MOD === 0 ? mark37() : "") + "</span>";
   }
@@ -11195,6 +11387,11 @@ button.level__seg {
 
   function aaShort(product) {
     return product === "STOP" ? t("wordStop") : M.aa[product].three;
+  }
+
+  // How a table reads the codon; a codon with two roles shows both.
+  function reading(code, codon) {
+    return aaShort(code.info[codon].product) + (code.dual[codon] ? " / " + t("wordStop") : "");
   }
 
   function quantityHead() {
@@ -11230,8 +11427,8 @@ button.level__seg {
         '<p class="w__line">' + t("niDiff", { n: nCodons(changed.length) }) + '</p><ul class="chg">' +
         changed
           .map(function (c) {
-            var to = aaShort(code.info[c].product) + (code.dual[c] ? " / " + t("wordStop") : "");
-            return '<li><span class="cd">' + c + "</span> " + aaShort(M.codon[c].product) + " → <b>" + to + "</b></li>";
+            return '<li><span class="cd">' + c + "</span> " + aaShort(M.codon[c].product) + " → <b>" + reading(code, c) +
+              "</b></li>";
           })
           .join("") +
         "</ul>";
@@ -11273,6 +11470,13 @@ button.level__seg {
         else cells = [x.assign.stop ? pairText(x.assign.stop) : "—", pairText(x.assign.start), GCA.fmtInt(x.nDiff)];
         return cells.concat(pref === "Mod" ? [tick(GCA.ncbiProfileSame(M, id, pm, "Mod"))] : []);
       };
+    } else if (mode === "why") {
+      head = [t("nwStops"), t("nwUnit"), t("nwBal"), t("nwRep")];
+      row = function (id) {
+        var w = GCA.ncbiWhy(M, id, pm);
+        return [w.sK + " · " + w.sA, GCA.fmtInt(w.unit), numInline(w.balP) + " · " + numInline(w.balN),
+          w.repP + " · " + w.repN];
+      };
     } else {
       head = [t("mxDef"), t("mxKa"), t("mxProfile"), t("mxKey")];
       row = function (id) {
@@ -11284,20 +11488,22 @@ button.level__seg {
         ];
       };
     }
+    var ids = mode === "why" ? [1].concat(F.whyTables) : M.ncbi.map(function (tb) { return tb.id; });
     var html =
-      '<p class="w__note">' + t("nlHint", { m: pm }) + "</p>" +
-      '<div class="tscroll"><table class="tbl tbl--ncbi"><thead><tr><th scope="col">' + t("nlTable") + "</th>";
+      '<p class="w__note">' + t(mode === "why" ? "nwHint" : "nlHint", { m: pm }) + "</p>" +
+      '<div class="tscroll' + (mode === "why" ? " tscroll--full" : "") +
+      '"><table class="tbl tbl--ncbi"><thead><tr><th scope="col">' + t("nlTable") + "</th>";
     head.forEach(function (h) {
       html += '<th scope="col">' + h + "</th>";
     });
     html += "</tr></thead><tbody>";
-    M.ncbi.forEach(function (tb) {
-      var on = tb.id === state.table;
+    ids.forEach(function (id) {
+      var on = id === state.table;
       html +=
         '<tr class="' + (on ? "is-cur" : "") + '"><th scope="row"><button type="button" class="rowbtn" data-act="pick" ' +
-        'data-pick="table" data-value="' + tb.id + '" aria-pressed="' + on + '"><b>' + tb.id + "</b> " +
-        tableName(tb.id) + "</button></th>";
-      row(tb.id).forEach(function (c) {
+        'data-pick="table" data-value="' + id + '" aria-pressed="' + on + '"><b>' + id + "</b> " +
+        tableName(id) + "</button></th>";
+      row(id).forEach(function (c) {
         html += "<td>" + c + "</td>";
       });
       html += "</tr>";
@@ -11307,6 +11513,47 @@ button.level__seg {
 
   function wNcbiList(st) {
     return '<div class="w">' + ncbiListHTML(st.scene.listMode) + "</div>";
+  }
+
+  // The tables with the full sums of the standard code; then, for the selected
+  // table, the codons whose contribution differs from the standard code at
+  // Key 1, by octet and third letter.
+  function wNcbiWhy(st, lv) {
+    var why = GCA.ncbiWhy(M, state.table, state.pmodel);
+    function change(x) {
+      return '<span class="numi">' + signed(x.P) + " / " + signed(x.N) + "</span>";
+    }
+    var html =
+      '<div class="w">' + ncbiListHTML(st.scene.listMode) + '<h4 class="w__title w__title--next">' +
+      t("niTitle", { id: state.table, name: tableName(state.table) }) + "</h4>";
+    if (!why) return html + '<p class="w__line">' + t("nwNoAssign") + "</p></div>";
+    if (!why.parts.length) {
+      html += '<p class="w__line">' + t("nwSame") + "</p>";
+    } else {
+      html +=
+        '<p class="w__line">' + t("nwPartsLine") + '</p><table class="tbl tbl--parts"><thead><tr><th scope="col">' +
+        t("nwPart") + '</th><th scope="col">' + t("nwChange") + '</th><th scope="col">' + t("nwNet") +
+        "</th></tr></thead><tbody>";
+      why.parts.forEach(function (part) {
+        html +=
+          '<tr><th scope="row">' + t("nwPartName", { o: sectionName(part.sec), x: part.letter }) + '</th><td><ul class="chg">' +
+          part.codons
+            .map(function (x) {
+              var to = lv.code.changed[x.codon] ? " → " + reading(lv.code, x.codon) : "";
+              return '<li><span class="cd">' + x.codon + "</span>" + to + " " + change(x) + "</li>";
+            })
+            .join("") +
+          "</ul></td><td>" + change(part) + "</td></tr>";
+      });
+      html += "</tbody></table>";
+    }
+    return (
+      html + '<ul class="conds">' +
+      condHTML(why.totalP === F.k1AllP && why.totalN === F.k1AllN, t("nwTotals"),
+        t("nwTotalsDetail", { p: why.totalP, n: why.totalN })) +
+      condHTML(GCA.ncbiProfileSame(M, state.table, state.pmodel, "Mod"), t("naProfile")) +
+      "</ul></div>"
+    );
   }
 
   // Both procedures for the selected table, then the list of all tables.
@@ -11858,6 +12105,7 @@ button.level__seg {
       case "ncbiInfo": html = wNcbiInfo(st, lv); break;
       case "ncbiList": html = wNcbiList(st, lv); break;
       case "ncbiAssign": html = wNcbiAssign(st, lv); break;
+      case "ncbiWhy": html = wNcbiWhy(st, lv); break;
       case "posTable": html = wPosTable(st, lv); break;
       case "primeBars": html = wPrimeBars(st, lv); break;
       case "repTable": html = wRepTable(st, lv); break;
@@ -12208,7 +12456,6 @@ button.level__seg {
     $("toc").setAttribute("aria-label", t("tocLabel"));
     $("story").setAttribute("aria-label", t("storyLabel"));
     $("stepnav").setAttribute("aria-label", t("navLabel"));
-    $("tblTitle").textContent = t("tblTitle");
     $("pnlTitle").textContent = t("pnlTitle");
 
     $("foot").hidden = true;
